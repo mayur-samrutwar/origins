@@ -2,7 +2,7 @@
 
 Origins simulates how lightning and solar UV affect early Earth's atmosphere, then tracks individual collisions between nitrogen and oxygen species.
 
-[**Run a collision in your browser**](https://mrsr.in/projects/origins) · [Lightning, UV and saved runs](https://mrsr.in/projects/origins/study)
+[**Run a collision**](https://mrsr.in/projects/origins) · [**Run a batch**](https://mrsr.in/projects/origins/batch) · [Lightning, UV and saved runs](https://mrsr.in/projects/origins/study)
 
 ## Results
 
@@ -20,4 +20,4 @@ python3.12 -m venv .venv
 .venv/bin/python trial.py shock runs/pulse --energy 1000 --radius 5.5 --width 2
 ```
 
-[Collision setup and tests](GUIDE.md) · [Results and limitations](REPORT.md) · [Data sources](SOURCES.md)
+[Setup](GUIDE.md) · [Batch tests and timings](BATCH.md) · [Results and limitations](REPORT.md) · [Data sources](SOURCES.md)

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origins · Batch collision simulator</title>
+<meta name="description" content="Run a reproducible sample of N + O₂ collisions on your own device. Compare lightning pulses, vibration and time limits. Inspect individual trajectories and export every result.">
+<style>/*STYLE*/</style></head>
+<body>
+<header><div class="row shell">
+<!--brand-->
+<nav aria-label="Origins"><a href="/projects/origins">Collision lab</a><a href="/projects/origins/batch" aria-current="page">Batch runs</a><a href="/projects/origins/study">Study &amp; replays</a><a href="https://github.com/mayur-samrutwar/origins">GitHub ↗</a></nav>
+<a class="rightnote" href="/projects">← mrsr.in</a>
+</div></header>
+<main class="shell">
+<div class="title"><div><div class="eyebrow">Early Earth chemistry &nbsp; / &nbsp; N + O₂</div>
+<h1>How often does NO form?</h1></div><span class="tag">Runs on this device</span></div>
+<noscript>Enable JavaScript to run collisions in your browser.</noscript>
+<div class="split">
+<div class="panel">
+<div class="row wrap"><div class="switch"><button id="gas" aria-pressed="true">Gas history</button><button id="cloud" aria-pressed="false" disabled>Collisions</button></div>
+<span id="chartkey"></span></div>
+<canvas id="chart" role="img" aria-label="Temperature of the gas as the shock passes"></canvas>
+<div class="legend" id="legend"></div>
+<div class="under"><span id="aboutplot"></span> <a id="inspect" hidden target="_blank" rel="noopener noreferrer">Replay ↗</a></div>
+</div>
+<form class="card" id="setup">
+<fieldset id="fields">
+<div class="row"><h2>Batch settings</h2><button type="button" class="textbtn" id="fresh">New seed ↻</button></div>
+<div class="matrix">
+<label>Collisions<select id="count"><option value="64">64</option><option selected value="256">256</option><option value="1024">1,024</option><option value="4096">4,096</option><option value="8192">8,192</option><option value="32768">32,768</option><option value="65536">65,536</option></select></label>
+<label>First seed<input id="seed" type="number" min="0" max="4294967295" step="1" required inputmode="numeric"></label>
+<label>Lightning heating<select id="pulse"><option value="0">Impulse</option><option value="2">2 μs pulse</option></select></label>
+<label>Initial O₂ vibration<select id="levels"><option value="0">Classical</option><option value="1">Thermal levels</option></select></label>
+<label>Time limit<select id="horizon"><option value="1200">1.2 ps</option><option value="5000">5 ps</option></select></label>
+<label>CPU workers<select id="workers"></select></label>
+</div>
+<p id="hint" class="caption"></p>
+<button id="start" type="submit">Run batch →</button>
+</fieldset>
+<button type="button" id="cancel" hidden>Stop batch</button>
+<p class="caption" id="status" role="status">Two time steps per encounter · 0.05 and 0.025 fs</p>
+</form></div>
+<section class="card second" id="summary">
+<div class="row wrap"><h2 id="title">Batch results</h2><div class="row"><button class="export" id="link" disabled>Copy setup</button><button class="export" id="download" disabled>Export CSV ↓</button></div></div>
+<progress id="progress" aria-label="Completed collisions" max="1" value="0"></progress>
+<div class="tiles">
+<div>Completed<b id="completed">—</b></div><div>Bound NO<b id="bound">—</b></div><div>No exchange<b id="departed">—</b></div>
+<div>Unresolved<b id="unknown">—</b></div><div>Disagreements<b id="conflict">—</b></div><div>Failed checks<b id="failed">—</b></div>
+</div>
+<div class="row wrap"><p id="fraction">Choose a sample size, then run a batch. No outcomes are preselected.</p><p id="speed"></p></div>
+<p class="caption" id="provenance"></p>
+<div id="records" hidden>
+<div class="row wrap" id="toolrow"><label>View <select id="filter"><option value="all">All outcomes</option></select></label><div class="row"><button id="prev" aria-label="Previous page">←</button><small id="number"></small><button id="next" aria-label="Next page">→</button></div></div>
+<div class="tablebox"><table><thead><tr><th>Seed</th><th>Outcome</th><th>Gas · K</th><th>Energy · eV</th><th>Offset · Å</th><th>Contact · fs</th><th>Trajectory</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="caption">Contact time uses the finer step. Each replay recomputes both trajectories in a new tab.</p>
+</div>
+</section>
+<p class="scope">Each draw starts with a nitrogen atom approaching O₂. The gas history sets the temperature distribution. These are independent three-atom encounters. The fraction measures how often an incoming pair exchanges partners. It cannot predict NO production per flash.</p>
+<p class="scope">Both runs must pass energy and momentum checks, sustain N–O contact for at least 20 fs and leave the same bound pair. A finer step changed the oxygen partner in 4 of 339 matches in our <a href="https://github.com/mayur-samrutwar/origins/blob/main/BATCH.md">65,536-draw test</a>. Timeouts, disagreements and failures stay in the denominator. The interval describes sampling uncertainty only. At 1,200 K the fitted model predicted 2.98× the laboratory rate estimate. <a href="https://github.com/mayur-samrutwar/origins/blob/main/GUIDE.md">Methods and limits</a></p>
+<footer><span>Origins 0.2 &nbsp; / &nbsp; <a href="/projects/origins">Collision lab</a></span><span>Varga et al. · ChemPotPy · <a href="/projects/origins/LICENSE.txt">Apache 2.0</a></span></footer>
+</main>
+<script>/*CODE*/</script>
+</body></html>

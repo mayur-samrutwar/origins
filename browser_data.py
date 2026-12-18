@@ -1,6 +1,6 @@
 """Export only the data needed for browser N + O2 dynamics from the pinned sources."""
 from pathlib import Path
-import re,json
+import re,json,csv
 import numpy as np
 
 def model_inputs():
@@ -47,5 +47,14 @@ def lab_inputs():
             m=json.loads(str(a['meta']))
             states[i]=dict(x=a['xyz_A'][0].ravel().tolist(),v=a['initial_v'].ravel().tolist(),
                 spin=int(m['surface'][4]),energy=m['incoming_eV'],b=m['offset_A'],T=m['T_K'])
-    d=json.loads(Path('evidence/inputs/shock_N_O2.json').read_text())
-    return dict(states=states,T=d['T'],cdf=d['cdf'])
+    def gas(source,trace):
+        d=json.loads(Path('evidence',source).read_text())
+        with Path('evidence',trace).open() as f:
+            rows=list(csv.DictReader(f))
+        if ([float(q['T_K']) for q in rows]!=d['T'] or
+                [float(q['time_s']) for q in rows]!=d['location']):
+            raise ValueError('Gas history and incident distribution are not aligned')
+        return dict(T=d['T'],cdf=d['cdf'],time=d['location'],
+                    bar=[float(q['bar']) for q in rows],crossings_kg=d['total'])
+    return dict(states=states,**gas('inputs/shock_N_O2.json','flash/primary.csv'),
+                pulse2=gas('transfer/pulse2_input.json','transfer/pulse2_trace.csv'))

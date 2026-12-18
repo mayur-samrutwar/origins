@@ -1,0 +1,39 @@
+{
+  "node": "v22.22.0",
+  "arch": "arm64",
+  "platform": "darwin",
+  "solver": "54bee1dddedb8f38",
+  "seed": 20261218,
+  "count": 512,
+  "workers": 4,
+  "baseline": "4a79b5c6aba99e9e32f351fa385af86701015a41",
+  "times_s": {
+    "original": [
+      19.117068624999998,
+      20.949435958000002,
+      25.251689208999995
+    ],
+    "compiled": [
+      5.168800708999999,
+      5.025911250000001,
+      6.696557874999999
+    ],
+    "batch": [
+      1.9688112089999996,
+      1.9342011249999995,
+      2.6134707910000072
+    ]
+  },
+  "digest": "71639a2ddd9ab292516c237f41b34dc1d2468caf08b9cfd57f649f800448a11d",
+  "outcomes": {
+    "departed": 508,
+    "exchange": 2,
+    "unresolved": 2
+  },
+  "integration_force_calls": 9899358,
+  "median_s": {
+    "original": 20.949435958000002,
+    "compiled": 5.168800708999999,
+    "batch": 1.9688112089999996
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "config": {
+    "count": 65536,
+    "seed": 20300000,
+    "workers": 4,
+    "pulse": 2,
+    "levels": true,
+    "horizon": 5000
+  },
+  "solver": "54bee1dddedb8f38",
+  "done": 65536,
+  "counts": {
+    "exchange": 339,
+    "departed": 65185,
+    "unresolved": 9,
+    "conflict": 3,
+    "drift": 0,
+    "error": 0
+  },
+  "status": "complete",
+  "seconds": 211.409760917,
+  "CI95": [
+    0.004651769078314036,
+    0.00575169610628061
+  ]
+}

@@ -7,12 +7,12 @@
 <body>
 <header><div class="row shell">
 <!--brand-->
-<nav aria-label="Origins"><a href="/projects/origins" aria-current="page">Collision lab</a><a href="/projects/origins/study">Study &amp; replays</a><a href="https://github.com/mayur-samrutwar/origins">GitHub ↗</a></nav>
+<nav aria-label="Origins"><a href="/projects/origins" aria-current="page">Collision lab</a><a href="/projects/origins/batch">Batch runs</a><a href="/projects/origins/study">Study &amp; replays</a><a href="https://github.com/mayur-samrutwar/origins">GitHub ↗</a></nav>
 <a class="rightnote" href="/projects">← mrsr.in</a>
 </div></header>
 <main class="shell">
 <div class="title"><div><div class="eyebrow">Early Earth chemistry &nbsp; / &nbsp; N + O₂</div>
-<h1>Will a new bond form?</h1></div><span class="tag">Runs in your browser</span></div>
+<h1>Will a new bond form?</h1></div><a class="tag" href="/projects/origins/batch">Run a batch →</a></div>
 <noscript>Enable JavaScript to calculate a trajectory. <a href="https://github.com/mayur-samrutwar/origins/blob/main/REPORT.md">Read the report</a></noscript>
 <div class="split">
 <!--stage-->
@@ -30,6 +30,13 @@
 <div class="row"><label for="offset">Impact parameter</label><output id="ang" for="offset"></output></div>
 <input type="range" id="offset" min="0" max="5.999" step="0.001" aria-describedby="offset-help">
 <p class="caption" id="offset-help">0 Å is head-on. Larger offsets give a glancing approach.</p>
+<details id="gas-settings"><summary>Gas, vibration and time limit</summary>
+<div class="conditions">
+<label>Heating<select id="pulse"><option value="0">Impulse</option><option value="2">2 μs pulse</option></select></label>
+<label>O₂ vibration<select id="levels"><option value="0">Classical</option><option value="1">Thermal levels</option></select></label>
+<label>Time limit<select id="horizon"><option value="1200">1.2 ps</option><option value="5000">5 ps</option></select></label>
+</div>
+<p class="caption">Changing heating or vibration resamples the starting state using the same seed for random draws. For a selected example it starts a new random draw.</p></details>
 <button id="run">Run collision →</button>
 </fieldset>
 <div id="verdict" aria-live="polite"><h2>Calculating trajectory…</h2></div>
@@ -42,7 +49,7 @@
 <div class="card"><h2>Run details</h2><div class="metrics" id="metrics"></div>
 <a class="textbtn" href="/projects/origins/study">Explore lightning, solar UV and validation →</a></div>
 </div>
-<p class="scope">The opening example was selected because it formed nitric oxide. Try a random collision to sample the modeled gas behind a lightning shock. Blue is nitrogen, orange is oxygen. Lines show proximity. A positive result requires at least 20 fs of N–O contact within 1.55 Å and a bound pair after the other oxygen departs. Both time steps must agree on the partner.</p>
+<p class="scope">Example #248 was selected because it formed nitric oxide. Try a random collision to sample the modeled gas behind a lightning shock. Blue is nitrogen, orange is oxygen. Lines show proximity. A positive result requires at least 20 fs of N–O contact within 1.55 Å and a bound pair after the other oxygen departs. Both time steps must agree on the partner.</p>
 <p class="scope">This classical model uses fitted energy surfaces. At 1,200 K the predicted reaction rate was 2.98× the laboratory estimate. Nitric oxide can form without life. <a href="https://github.com/mayur-samrutwar/origins/blob/main/GUIDE.md">Methods and limits</a></p>
 <footer><span>Origins 0.2 &nbsp; / &nbsp; <a href="/projects">Mayur Samrutwar</a></span><span>Surfaces adapted from <a href="https://doi.org/10.1063/5.0039771">Varga et al.</a> via <a href="https://github.com/shuyinan/chempotpy/tree/c1a0e5b2afff84828019a2b19a4fb012ecf8704a">ChemPotPy</a> · <a href="/projects/origins/LICENSE.txt">Apache 2.0</a></span></footer>
 </main>

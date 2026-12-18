@@ -1,0 +1,39 @@
+.panel{display:flex;flex-direction:column;background:radial-gradient(ellipse at 40% 40%,#173e45,#081d24);color:#e2f0ed;padding:20px 22px;border-radius:17px;min-height:422px}
+.switch{display:flex;gap:3px;border-radius:10px;border:1px solid #ffffff2b;padding:3px}
+.switch button{color:#d4e7e5;background:none;border:none;font-size:13px;padding:6px 11px}
+.switch button[aria-pressed=true]{color:#14342f;background:#b4efdb;border-radius:7px}
+#chartkey{font:12px var(--mono);color:#c6ddda}
+#chart{width:100%;height:266px;margin:15px 0 6px;flex:1 0 250px}
+#chart.selectable{cursor:crosshair}
+.panel .legend,.under{font-size:12px;color:#c6ddda}
+.under{margin-top:14px;min-height:36px}
+.under a{color:#b4efdb}
+.matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 12px}
+.matrix label{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.matrix select,.matrix input{margin:0;width:100%;min-width:0;height:40px;border:1px solid #cad8d3;background:#f7faf8;border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums;font-weight:500;padding:8px 5px}
+.matrix input{cursor:text}
+#hint{min-height:37px}
+#start,#cancel{border:0;color:white;background:var(--green);width:100%;font-size:15px;padding:11px;margin-top:13px}
+#start:hover{background:#094f44}
+#cancel{background:#993f24}
+#fields:disabled #start{display:none}
+#status{padding-top:4px;text-align:center}
+#summary{padding:20px 24px}
+#summary button{font-size:13px;padding:7px 10px}
+progress{display:block;height:7px;width:100%;border:none;border-radius:8px;background:#e1ece8;margin:16px 0 18px;accent-color:var(--green)}
+progress::-webkit-progress-bar{background:#e1ece8;border-radius:8px}
+progress::-webkit-progress-value{background:var(--green);border-radius:8px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;color:var(--muted);font-size:13px}
+.tiles b{font-size:clamp(19px,2vw,27px);display:block;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.tiles #bound,#fraction{color:var(--green)}
+#fraction{font-weight:550;font-size:14px}
+#speed{font:13px var(--mono)}
+#toolrow{margin-top:19px;border-top:1px solid var(--hair);padding-top:15px}
+th:nth-child(2),td:nth-child(2){text-align:left}
+td{padding:10px 8px}
+tr.hit{background:#edf8f4}
+#summary a{font-weight:600}
+@media(max-width:940px){.matrix{gap:12px 7px}.matrix select,.matrix input{font-size:13px}.panel{padding:17px}.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.panel{min-height:305px;padding:15px}#chart{height:185px;flex-basis:185px}.under{margin-top:7px}.switch button{padding:6px 8px}#summary{padding:16px}.tiles{gap:10px;font-size:12px}#speed{margin-top:0}#chartkey{font-size:11px}.matrix{margin:12px 0;gap:8px 12px}#hint{min-height:0}}
+
+@media(max-width:400px){.tiles{grid-template-columns:repeat(2,1fr)}.tiles b{font-size:18px}.matrix{gap:8px}.matrix label{font-size:12px}}

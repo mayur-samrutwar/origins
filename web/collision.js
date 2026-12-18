@@ -3,7 +3,7 @@
 // inputs/pes/LICENSE), Varga et al., doi:10.1063/5.0039771. Changed gradient
 // evaluation to reverse accumulation and corrected the doublet angular term.
 // Same ordering, units and stopping rules as origins/verlet.f90 and scatter.py.
-function collisionEngine(model) {
+function collisionEngine(model,polynomial=null) {
   const conv=0.009648533202185009, mass=[15.999,15.999,14.007];
   const pairs=[[0,1],[0,2],[1,2]], mu=mass[2]*2*mass[0]/(2*mass[0]+mass[2]);
   const vec=n=>new Float64Array(n);
@@ -16,6 +16,28 @@ function collisionEngine(model) {
     const a=.5299*Math.sqrt(c8/c6)+2.20;
     return [c6,c8,a**6,a**8];
   });
+  // Kept as an independent, readable reference for bitwise parity tests.
+  if(!polynomial)polynomial=function reference(t,weights,g){
+    p[0]=1; p[1]=t[2]+t[1]; p[2]=t[0]; p[3]=t[2]*t[1];
+    for(let i=4;i<p.length;i++){
+      const q=terms[i-4];
+      let v=p[q[0]]*p[q[1]];
+      for(let j=2;j<q.length;j++)v-=p[q[j]];
+      p[i]=v;
+    }
+    g.fill(0);
+    let many=0;
+    for(let i=0;i<index.length;i++){
+      many+=p[index[i]]*weights[i];
+      g[index[i]]=weights[i];
+    }
+    for(let i=p.length-1;i>=4;i--){
+      const q=terms[i-4],a=q[0],b=q[1],v=g[i];
+      g[a]+=v*p[b]; g[b]+=v*p[a];
+      for(let j=2;j<q.length;j++)g[q[j]]-=v;
+    }
+    return many;
+  };
   function evaluate(spin,x,grad) {
     const S=model[spin];
     let energy=348.643;
@@ -39,7 +61,8 @@ function collisionEngine(model) {
         }
         e*=-S.de; der*=-S.de*(-2*d/c[11]-1/c[10]);
       }
-      const [c6,c8,a6,a8]=dispersion[i],z=r/bohr,z2=z*z,z6=z2*z2*z2,z8=z6*z2;
+      const D=dispersion[i],c6=D[0],c8=D[1],a6=D[2],a8=D[3];
+      const z=r/bohr,z2=z*z,z6=z2*z2*z2,z8=z6*z2;
       const D6=z6+a6,D8=z8+a8;
       energy+=e-627.509541*(c6/D6+2*c8/D8);
       radial[i]=der+627.509541*(6*c6*z6/(D6*D6)+16*c8*z8/(D8*D8))/r;
@@ -47,25 +70,7 @@ function collisionEngine(model) {
       dt[i]=t[i]*(-1/S.a[i]-2*d/S.ab[i]);
     }
     // Permutation-invariant three-body expansion. Both oxygens are equivalent.
-    p[0]=1; p[1]=t[2]+t[1]; p[2]=t[0]; p[3]=t[2]*t[1];
-    for(let i=4;i<p.length;i++){
-      const q=terms[i-4];
-      let v=p[q[0]]*p[q[1]];
-      for(let j=2;j<q.length;j++)v-=p[q[j]];
-      p[i]=v;
-    }
-    g.fill(0);
-    let many=0;
-    for(let i=0;i<index.length;i++){
-      many+=p[index[i]]*S.weights[i];
-      g[index[i]]=S.weights[i];
-    }
-    energy+=many;
-    for(let i=p.length-1;i>=4;i--){
-      const q=terms[i-4],a=q[0],b=q[1],v=g[i];
-      g[a]+=v*p[b]; g[b]+=v*p[a];
-      for(let j=2;j<q.length;j++)g[q[j]]-=v;
-    }
+    energy+=polynomial(t,S.weights,g);
     radial[0]+=g[2]*dt[0];
     radial[1]+=(g[1]+g[3]*t[2])*dt[1];
     radial[2]+=(g[1]+g[3]*t[1])*dt[2];
@@ -78,13 +83,10 @@ function collisionEngine(model) {
       radial[1]+=patch*(-2*(b-1.25)/.01-2*(1/c-cos/b)*d/.002);
       radial[2]+=patch*(-2*(c-1.25)/.01-2*(1/b-cos/c)*d/.002);
     }
-    grad.fill(0);
+    const f0=radial[0]/(kcal*R[0]),f1=radial[1]/(kcal*R[1]),f2=radial[2]/(kcal*R[2]);
     for(let i=0;i<3;i++){
-      const j=3*pairs[i][0],k=3*pairs[i][1],f=radial[i]/(kcal*R[i]);
-      for(let n=0;n<3;n++){
-        const v=f*(x[j+n]-x[k+n]);
-        grad[j+n]+=v; grad[k+n]-=v;
-      }
+      const u=f0*(x[i]-x[i+3]),v=f1*(x[i]-x[i+6]),w=f2*(x[i+3]-x[i+6]);
+      grad[i]=u+v; grad[i+3]=-u+w; grad[i+6]=-v-w;
     }
     return energy/kcal;
   }
@@ -115,10 +117,10 @@ function collisionEngine(model) {
     }
     return r2>=36 && dot>0;
   }
-  function integrate(state,h,trace=true){
+  function integrate(state,h,trace=true,horizon=1200){
     const x=Float64Array.from(state.x),v=Float64Array.from(state.v),grad=vec(9);
     const coeff=mass.map(m=>.5*h*conv/m),spin=state.spin;
-    const time=[],frames=[],distances=[],stride=Math.round(.5/h),limit=Math.round(1200/h);
+    const time=[],frames=[],distances=[],stride=Math.round(.5/h),limit=Math.round(horizon/h);
     const contacts=[0,1].map(partner=>({partner,min:Infinity,start:null,longest:-1,first:null}));
     const p0=vec(3);
     let initial=0,drift=0,dp=0,step=0;
@@ -178,8 +180,9 @@ function collisionEngine(model) {
       quality:drift<=.003 && dp<1e-8,departed,old_final_A:final[0],final_NO_A:final[c.partner+1]};
     return {m,x:frames,time,r:distances.map(row=>[row[1+c.partner],row[0]])};
   }
-  function run(state){
-    const coarse=integrate(state,.05,false).m,fine=integrate(state,.025);
+  function run(state,trace=true,horizon=1200){
+    if(horizon!==1200 && horizon!==5000)throw Error('Unsupported time horizon.');
+    const coarse=integrate(state,.05,false,horizon).m,fine=integrate(state,.025,trace,horizon);
     const m=fine.m;
     let result='unresolved';
     if(!m.quality || !coarse.quality)result='drift';

@@ -8,9 +8,26 @@
 
 Adjusting the energy or impact parameter keeps the oxygen molecule’s initial geometry, internal velocity and approach azimuth fixed. The impact parameter is the miss distance for a straight flight from the 6 Å launch surface. Changing the multiplicity selects the doublet, quartet or sextet surface. Edited trials do not represent an unbiased sample.
 
-The worker uses velocity Verlet at 0.05 and 0.025 fs with a 1,200 fs limit. Both runs must pass conservation checks and agree on the oxygen partner for an exchange. The player and XYZ export show the finer run sampled every 0.5 fs plus contact onsets and the endpoint. The analysis checks every integration step. Small floating-point differences can grow in long encounters. Agreement between step sizes alone cannot validate the underlying force model.
+The worker uses velocity Verlet at 0.05 and 0.025 fs with a default 1,200 fs limit. Open **Gas, vibration and time limit** for the 5,000 fs extension. Both runs must pass conservation checks and agree on the oxygen partner for an exchange. The player and XYZ export show the finer run sampled every 0.5 fs plus contact onsets and the endpoint. The analysis checks every integration step. Small floating-point differences can grow in long encounters. Agreement between step sizes alone cannot validate the underlying force model.
 
 To rebuild the static site from this checkout, run `python build_view.py` then `python build_site.py runs/site/projects/origins`. Serve `runs/site` as the web root with directory index support. The study page contains the saved lightning, UV and collision calculations. `tests/test_browser.py` compares the worker with compiled Fortran, using Node.js 22 and no npm packages.
+
+## Run a batch
+
+[Batch runs](https://mrsr.in/projects/origins/batch) calculates 64 to 65,536 independent N + O₂ encounters on your device. Choose the gas history, initial vibration, time limit and number of workers, then press **Run batch**. Larger samples take longer and may use significant battery power. Closing the tab stops the calculation.
+
+- **Gas history** shows a saved neutral parcel at 5.5 mm for 1 kJ/m. The 2 μs pulse uses the [finite-pulse distribution](evidence/transfer/pulse2_input.json). The [impulsive case](evidence/inputs/shock_N_O2.json) uses the original incident distribution. Temperatures are sampled in proportion to local N + O₂ crossing opportunities integrated over pressure release. Pressure and time identify the parcel state. The collision itself is isolated.
+- **Thermal levels** draws a harmonic vibrational quantum number from the thermal geometric distribution and samples a uniform phase. The level spacing is 0.197252 eV from the model's O₂ curvature and reduced mass. The energy starts at the selected level plus half a quantum. This variant leaves the incident velocity, molecular axis and transverse internal velocity unchanged for a given seed and pulse. The subsequent trajectory is classical and can lose vibrational zero-point energy.
+- **Copy setup** saves the last submitted settings in a URL. A shared link fills the form without running it. Draw number `i` uses the first seed plus `i` modulo 2³², starting at zero. Reuse the seed to compare scenarios using the same random variates. Avoid overlapping seed ranges when combining independent samples. Parallel execution changes completion order only.
+- **Collisions** shows energy versus impact parameter. Select a point or filter the results table to replay a seed. **Export CSV** saves both step sizes, the seed, model identifier, source state and per-step diagnostics. The solver identifier hashes the worker source and its input data. A stopped run includes only completed rows and omits the interval. Faster trials can finish first, so a partial fraction would be biased.
+
+To repeat a batch using the same worker after building the site, run
+
+```sh
+node browser_batch.cjs runs/site/projects/origins/worker.js runs/example.csv --count 1024 --seed 20261218 --pulse 2 --levels --horizon 5000 --workers 4
+```
+
+The numeric pulse is in microseconds and the horizon is in femtoseconds. Omit `--levels` for classical vibration. See [batch validation](BATCH.md) for the larger experiments, timing protocol and native cross-checks.
 
 ## Start with a replay
 

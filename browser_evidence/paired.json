@@ -1,0 +1,71 @@
+{
+  "node": "v22.22.0",
+  "arch": "arm64",
+  "platform": "darwin",
+  "solver": "54bee1dddedb8f38",
+  "seed": 20261218,
+  "count": 8192,
+  "workers": 4,
+  "runs": [
+    {
+      "key": "0_0_1200",
+      "study": true,
+      "seed": 20261218,
+      "pulse": 0,
+      "levels": false,
+      "horizon": 1200,
+      "seconds": 28.982521625,
+      "outcomes": {
+        "departed": 8113,
+        "exchange": 45,
+        "unresolved": 34
+      },
+      "digest": "9f9fb71272e10b2573c7095338614c95ce6670d7bce565d26d118d3b24b4e686"
+    },
+    {
+      "key": "0_0_5000",
+      "study": true,
+      "seed": 20261218,
+      "pulse": 0,
+      "levels": false,
+      "horizon": 5000,
+      "seconds": 27.854400625000004,
+      "outcomes": {
+        "departed": 8146,
+        "exchange": 45,
+        "unresolved": 1
+      },
+      "digest": "3b155e77f2de43b3ebbc9bf6e90101ed56494c2e96220994f63f323eb53bffd6"
+    },
+    {
+      "key": "2_0_5000",
+      "study": true,
+      "seed": 20261218,
+      "pulse": 2,
+      "levels": false,
+      "horizon": 5000,
+      "seconds": 27.183002166000005,
+      "outcomes": {
+        "departed": 8146,
+        "exchange": 45,
+        "unresolved": 1
+      },
+      "digest": "ec3f603f4154acf19c9c5a1bf55e0059d265dec2056e31c0943994fb56189fba"
+    },
+    {
+      "key": "2_1_5000",
+      "study": true,
+      "seed": 20261218,
+      "pulse": 2,
+      "levels": true,
+      "horizon": 5000,
+      "seconds": 30.855652915999993,
+      "outcomes": {
+        "departed": 8146,
+        "exchange": 45,
+        "unresolved": 1
+      },
+      "digest": "fc3ab37f218ad60c01b55b3268d64f86a3b8d76f8f4fa7f08a814016d4c35f4c"
+    }
+  ]
+}

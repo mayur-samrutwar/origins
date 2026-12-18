@@ -35,3 +35,13 @@ body.pending .stage,body.pending .second{opacity:.55}
   fieldset label{font-size:13px}
   .hint{right:10px}
 }
+
+a.tag{color:var(--green);font-weight:600;text-decoration:none}
+a.tag:hover{background:#e3f1ea}
+#gas-settings{font-size:13px;margin:9px 0 15px;color:var(--green)}
+#gas-settings summary{cursor:pointer;font-weight:550}
+.conditions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}
+.conditions label{font-size:12px}
+.conditions select{display:block;margin:4px 0;width:100%;font-size:12px;padding:6px 2px}
+@media(max-width:760px){nav a{padding-inline:2px;font-size:12px}}
+@media(max-width:390px){nav a{font-size:11px}}
