@@ -1,0 +1,1803 @@
+{
+  "units": "cm^3 molecule^-1 s^-1",
+  "observable": "first inward carbon passage to 2.60 A by 4 ps",
+  "seed": 4072591,
+  "models_sha256": "e43f38f28118be50af84b9ddda7440b0c12b53b00b454ae50bca7d0828547584",
+  "primary_model": "forces",
+  "passes_both_comparisons": false,
+  "summary": {
+    "stage3": {
+      "endpoint_exponent": -0.19429802530936688,
+      "paired95": [
+        -0.2284601532133303,
+        -0.16013589740540346
+      ],
+      "mean_fold_error": 1.6285280034935865,
+      "inside_prefactor_range": 0,
+      "electronic_pass": false,
+      "max_relative_change_2.9_A": 0.013763271726307647
+    },
+    "energy": {
+      "endpoint_exponent": -0.20482553164119127,
+      "paired95": [
+        -0.2374344460632195,
+        -0.17221661721916304
+      ],
+      "mean_fold_error": 1.493327443423766,
+      "inside_prefactor_range": 0,
+      "electronic_pass": true,
+      "max_relative_change_2.9_A": 0.01125635439360928
+    },
+    "forces": {
+      "endpoint_exponent": -0.1976397736166382,
+      "paired95": [
+        -0.2301106130567718,
+        -0.1651689341765046
+      ],
+      "mean_fold_error": 1.4940942857882658,
+      "inside_prefactor_range": 0,
+      "electronic_pass": true,
+      "max_relative_change_2.9_A": 0.01119942196531798
+    }
+  },
+  "paired": [
+    {
+      "T_K": 292,
+      "fresh_centers": {
+        "status_changes": 1354,
+        "new": 678,
+        "lost": 237,
+        "delta_k": 3.068576017542938e-12,
+        "paired95": [
+          2.657378517394748e-12,
+          3.479773517691128e-12
+        ]
+      },
+      "added_forces": {
+        "status_changes": 304,
+        "new": 85,
+        "lost": 92,
+        "delta_k": -4.870755583401489e-14,
+        "paired95": [
+          -2.3014955275336864e-13,
+          1.3273444108533885e-13
+        ]
+      },
+      "total": {
+        "status_changes": 1384,
+        "new": 692,
+        "lost": 258,
+        "delta_k": 3.0198684617089234e-12,
+        "paired95": [
+          2.6007884607721936e-12,
+          3.438948462645653e-12
+        ]
+      }
+    },
+    {
+      "T_K": 298,
+      "fresh_centers": {
+        "status_changes": 1337,
+        "new": 654,
+        "lost": 234,
+        "delta_k": 2.9523258812073437e-12,
+        "paired95": [
+          2.5430126395105695e-12,
+          3.361639122904118e-12
+        ]
+      },
+      "added_forces": {
+        "status_changes": 304,
+        "new": 75,
+        "lost": 100,
+        "delta_k": -1.7573368340519905e-13,
+        "paired95": [
+          -3.579826525819659e-13,
+          6.515285771567803e-15
+        ]
+      },
+      "total": {
+        "status_changes": 1330,
+        "new": 639,
+        "lost": 244,
+        "delta_k": 2.776592197802145e-12,
+        "paired95": [
+          2.368295413708643e-12,
+          3.1848889818956466e-12
+        ]
+      }
+    },
+    {
+      "T_K": 500,
+      "fresh_centers": {
+        "status_changes": 664,
+        "new": 390,
+        "lost": 80,
+        "delta_k": 2.82262749273957e-12,
+        "paired95": [
+          2.4369393318131926e-12,
+          3.208315653665947e-12
+        ]
+      },
+      "added_forces": {
+        "status_changes": 112,
+        "new": 31,
+        "lost": 34,
+        "delta_k": -2.7315749929737774e-14,
+        "paired95": [
+          -1.7119638815126473e-13,
+          1.165648882917892e-13
+        ]
+      },
+      "total": {
+        "status_changes": 665,
+        "new": 391,
+        "lost": 84,
+        "delta_k": 2.7953117428098322e-12,
+        "paired95": [
+          2.407541464589653e-12,
+          3.1830820210300114e-12
+        ]
+      }
+    },
+    {
+      "T_K": 714,
+      "fresh_centers": {
+        "status_changes": 405,
+        "new": 258,
+        "lost": 47,
+        "delta_k": 2.295823158941297e-12,
+        "paired95": [
+          1.9242099531557905e-12,
+          2.6674363647268034e-12
+        ]
+      },
+      "added_forces": {
+        "status_changes": 52,
+        "new": 20,
+        "lost": 6,
+        "delta_k": 1.523294986975268e-13,
+        "paired95": [
+          4.359999370582209e-14,
+          2.610590036892315e-13
+        ]
+      },
+      "total": {
+        "status_changes": 416,
+        "new": 268,
+        "lost": 43,
+        "delta_k": 2.4481526576388237e-12,
+        "paired95": [
+          2.07299874173313e-12,
+          2.8233065735445172e-12
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "T_K": 292,
+      "model": "stage3",
+      "n": 32768,
+      "primary": {
+        "hits": 4731,
+        "unresolved": 398,
+        "k": 3.2919349521532064e-11,
+        "if_all_unresolved_cross": 3.568872198180891e-11,
+        "wilson95": [
+          3.206116471813799e-11,
+          3.379654341707503e-11
+        ],
+        "upper95_with_unresolved": 3.659490971137547e-11
+      },
+      "fit": 5.702756049175403e-11,
+      "ratio": 0.577253335714616,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.0001208186149597168,
+        "p99_eV": 0.00032573938369750977,
+        "max_eV": 0.0006042718887329102,
+        "max_end_eV": 0.0004513263702392578,
+        "median_max_height_A": 0.16599275916814804,
+        "median_max_stretch_A": 0.06985974311828613
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 4731,
+          "unresolved": 398,
+          "k": 3.2919349521532064e-11,
+          "if_all_unresolved_cross": 3.568872198180891e-11,
+          "wilson95": [
+            3.206116471813799e-11,
+            3.379654341707503e-11
+          ],
+          "upper95_with_unresolved": 3.659490971137547e-11
+        },
+        "2.90": {
+          "hits": 4732,
+          "unresolved": 398,
+          "k": 3.292630774379407e-11,
+          "if_all_unresolved_cross": 3.5695680204070915e-11,
+          "wilson95": [
+            3.206804592093991e-11,
+            3.3803577027535465e-11
+          ],
+          "upper95_with_unresolved": 3.660193831370752e-11
+        },
+        "3.12": {
+          "hits": 4758,
+          "unresolved": 398,
+          "k": 3.310722152260612e-11,
+          "if_all_unresolved_cross": 3.587659398288297e-11,
+          "wilson95": [
+            3.224696182742191e-11,
+            3.398644626587435e-11
+          ],
+          "upper95_with_unresolved": 3.678467777937796e-11
+        },
+        "3.65": {
+          "hits": 7390,
+          "unresolved": 347,
+          "k": 5.142126251619572e-11,
+          "if_all_unresolved_cross": 5.383576564111046e-11,
+          "wilson95": [
+            5.0396887778137075e-11,
+            5.2460308821643636e-11
+          ],
+          "upper95_with_unresolved": 5.489122848842803e-11
+        },
+        "4.00": {
+          "hits": 11006,
+          "unresolved": 173,
+          "k": 7.658219421559542e-11,
+          "if_all_unresolved_cross": 7.778596666692178e-11,
+          "wilson95": [
+            7.542067559345324e-11,
+            7.775248576295659e-11
+          ],
+          "upper95_with_unresolved": 7.896056419337572e-11
+        },
+        "5.00": {
+          "hits": 15650,
+          "unresolved": 36,
+          "k": 1.088961784003333e-10,
+          "if_all_unresolved_cross": 1.0914667440176537e-10,
+          "wilson95": [
+            1.0766372988115273e-10,
+            1.1012982426557387e-10
+          ],
+          "upper95_with_unresolved": 1.1038040952375967e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 398,
+      "replayed_crossings": 58,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 4789,
+        "unresolved": 1,
+        "k": 3.332292641272819e-11,
+        "if_all_unresolved_cross": 3.332988463499019e-11,
+        "wilson95": [
+          3.2460296243389016e-11,
+          3.420447106103986e-11
+        ],
+        "upper95_with_unresolved": 3.421150390985371e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 4.551429958548397,
+      "elapsed_s": 4.668922665994614,
+      "steps": 275847621
+    },
+    {
+      "T_K": 292,
+      "model": "energy",
+      "n": 32768,
+      "primary": {
+        "hits": 5172,
+        "unresolved": 345,
+        "k": 3.5987925539075e-11,
+        "if_all_unresolved_cross": 3.8388512219465734e-11,
+        "wilson95": [
+          3.509701195080255e-11,
+          3.689712883310335e-11
+        ],
+        "upper95_with_unresolved": 3.9321134656220625e-11
+      },
+      "fit": 5.702756049175403e-11,
+      "ratio": 0.6310619852707661,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.00012093782424926758,
+        "p99_eV": 0.0003248643875122066,
+        "max_eV": 0.0005776882171630859,
+        "max_end_eV": 0.0004850625991821289,
+        "median_max_height_A": 0.16948295384645462,
+        "median_max_stretch_A": 0.06984394788742065
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 5172,
+          "unresolved": 345,
+          "k": 3.5987925539075e-11,
+          "if_all_unresolved_cross": 3.8388512219465734e-11,
+          "wilson95": [
+            3.509701195080255e-11,
+            3.689712883310335e-11
+          ],
+          "upper95_with_unresolved": 3.9321134656220625e-11
+        },
+        "2.90": {
+          "hits": 5172,
+          "unresolved": 345,
+          "k": 3.5987925539075e-11,
+          "if_all_unresolved_cross": 3.8388512219465734e-11,
+          "wilson95": [
+            3.509701195080255e-11,
+            3.689712883310335e-11
+          ],
+          "upper95_with_unresolved": 3.9321134656220625e-11
+        },
+        "3.12": {
+          "hits": 5189,
+          "unresolved": 345,
+          "k": 3.610621531752904e-11,
+          "if_all_unresolved_cross": 3.8506801997919777e-11,
+          "wilson95": [
+            3.521408785720691e-11,
+            3.7016604752158804e-11
+          ],
+          "upper95_with_unresolved": 3.944054384259812e-11
+        },
+        "3.65": {
+          "hits": 7662,
+          "unresolved": 296,
+          "k": 5.33138989714603e-11,
+          "if_all_unresolved_cross": 5.537353276101293e-11,
+          "wilson95": [
+            5.227613422453412e-11,
+            5.436589158260365e-11
+          ],
+          "upper95_with_unresolved": 5.643897742569969e-11
+        },
+        "4.00": {
+          "hits": 10965,
+          "unresolved": 125,
+          "k": 7.629690710285333e-11,
+          "if_all_unresolved_cross": 7.716668488560359e-11,
+          "wilson95": [
+            7.513649971509926e-11,
+            7.746615429755453e-11
+          ],
+          "upper95_with_unresolved": 7.833908747172029e-11
+        },
+        "5.00": {
+          "hits": 15236,
+          "unresolved": 40,
+          "k": 1.0601547438386442e-10,
+          "if_all_unresolved_cross": 1.062938032743445e-10,
+          "wilson95": [
+            1.0478515772145639e-10,
+            1.0724766373466057e-10
+          ],
+          "upper95_with_unresolved": 1.0752616793420864e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 345,
+      "replayed_crossings": 68,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 5240,
+        "unresolved": 0,
+        "k": 3.6461084652891145e-11,
+        "if_all_unresolved_cross": 3.6461084652891145e-11,
+        "wilson95": [
+          3.556533599970982e-11,
+          3.737501208603534e-11
+        ],
+        "upper95_with_unresolved": 3.737501208603534e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 4.484870874788612,
+      "elapsed_s": 4.5133668328635395,
+      "steps": 271825220
+    },
+    {
+      "T_K": 292,
+      "model": "forces",
+      "n": 32768,
+      "primary": {
+        "hits": 5165,
+        "unresolved": 334,
+        "k": 3.5939217983240986e-11,
+        "if_all_unresolved_cross": 3.82632642187497e-11,
+        "wilson95": [
+          3.504880521981152e-11,
+          3.6847931871257987e-11
+        ],
+        "upper95_with_unresolved": 3.91946979451215e-11
+      },
+      "fit": 5.702756049175403e-11,
+      "ratio": 0.6302078797222558,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.00012087821960449219,
+        "p99_eV": 0.00032389163970947266,
+        "max_eV": 0.0005776882171630859,
+        "max_end_eV": 0.0004993081092834473,
+        "median_max_height_A": 0.16955367475748062,
+        "median_max_stretch_A": 0.06987202167510986
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 5165,
+          "unresolved": 334,
+          "k": 3.5939217983240986e-11,
+          "if_all_unresolved_cross": 3.82632642187497e-11,
+          "wilson95": [
+            3.504880521981152e-11,
+            3.6847931871257987e-11
+          ],
+          "upper95_with_unresolved": 3.91946979451215e-11
+        },
+        "2.90": {
+          "hits": 5165,
+          "unresolved": 334,
+          "k": 3.5939217983240986e-11,
+          "if_all_unresolved_cross": 3.82632642187497e-11,
+          "wilson95": [
+            3.504880521981152e-11,
+            3.6847931871257987e-11
+          ],
+          "upper95_with_unresolved": 3.91946979451215e-11
+        },
+        "3.12": {
+          "hits": 5183,
+          "unresolved": 334,
+          "k": 3.606446598395703e-11,
+          "if_all_unresolved_cross": 3.8388512219465734e-11,
+          "wilson95": [
+            3.5172766558654134e-11,
+            3.697443717113752e-11
+          ],
+          "upper95_with_unresolved": 3.9321134656220625e-11
+        },
+        "3.65": {
+          "hits": 7673,
+          "unresolved": 280,
+          "k": 5.339043941634233e-11,
+          "if_all_unresolved_cross": 5.533874164970292e-11,
+          "wilson95": [
+            5.235214510031579e-11,
+            5.444294365270775e-11
+          ],
+          "upper95_with_unresolved": 5.640396445562712e-11
+        },
+        "4.00": {
+          "hits": 10959,
+          "unresolved": 130,
+          "k": 7.625515776928131e-11,
+          "if_all_unresolved_cross": 7.715972666334159e-11,
+          "wilson95": [
+            7.509491377185547e-11,
+            7.742425136122425e-11
+          ],
+          "upper95_with_unresolved": 7.833210434358015e-11
+        },
+        "5.00": {
+          "hits": 15235,
+          "unresolved": 38,
+          "k": 1.0600851616160241e-10,
+          "if_all_unresolved_cross": 1.062729286075585e-10,
+          "wilson95": [
+            1.0477820560811476e-10,
+            1.0724070103473987e-10
+          ],
+          "upper95_with_unresolved": 1.0750528037621232e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 1,
+        "new": 1,
+        "lost": 0,
+        "delta_k": 8.906524495362723e-13,
+        "paired95": [
+          -8.549942880666382e-13,
+          2.6362991871391828e-12
+        ]
+      },
+      "replayed_n": 334,
+      "replayed_crossings": 57,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 5222,
+        "unresolved": 1,
+        "k": 3.633583665217511e-11,
+        "if_all_unresolved_cross": 3.634279487443711e-11,
+        "wilson95": [
+          3.544136258256125e-11,
+          3.724851886446176e-11
+        ],
+        "upper95_with_unresolved": 3.725554636512187e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 4.477157791610807,
+      "elapsed_s": 4.501761458348483,
+      "steps": 271854948,
+      "half_n": 2048,
+      "half_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "half_guard": 0,
+      "half_drift": {
+        "median_eV": 4.3585896492004395e-05,
+        "p99_eV": 0.0001097637414932251,
+        "max_eV": 0.00015497207641601562,
+        "max_end_eV": 0.00011479854583740234,
+        "median_max_height_A": 0.17019518464803696,
+        "median_max_stretch_A": 0.0705377459526062
+      },
+      "matched_drift": {
+        "median_eV": 0.0001224428415298462,
+        "p99_eV": 0.00033279955387115467,
+        "max_eV": 0.00047010183334350586,
+        "max_end_eV": 0.00029790401458740234,
+        "median_max_height_A": 0.17021188139915466,
+        "median_max_stretch_A": 0.07051801681518555
+      }
+    },
+    {
+      "T_K": 298,
+      "model": "stage3",
+      "n": 32768,
+      "primary": {
+        "hits": 4673,
+        "unresolved": 414,
+        "k": 3.28481401020998e-11,
+        "if_all_unresolved_cross": 3.5758289899289904e-11,
+        "wilson95": [
+          3.198571894485548e-11,
+          3.372986023760089e-11
+        ],
+        "upper95_with_unresolved": 3.6670743295371595e-11
+      },
+      "fit": 5.66e-11,
+      "ratio": 0.580355832192576,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.00012324750423431396,
+        "p99_eV": 0.0003316199779510496,
+        "max_eV": 0.0006053447723388672,
+        "max_end_eV": 0.0004254579544067383,
+        "median_max_height_A": 0.16729190200567245,
+        "median_max_stretch_A": 0.07057428359985352
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 4673,
+          "unresolved": 414,
+          "k": 3.28481401020998e-11,
+          "if_all_unresolved_cross": 3.5758289899289904e-11,
+          "wilson95": [
+            3.198571894485548e-11,
+            3.372986023760089e-11
+          ],
+          "upper95_with_unresolved": 3.6670743295371595e-11
+        },
+        "2.90": {
+          "hits": 4673,
+          "unresolved": 414,
+          "k": 3.28481401020998e-11,
+          "if_all_unresolved_cross": 3.5758289899289904e-11,
+          "wilson95": [
+            3.198571894485548e-11,
+            3.372986023760089e-11
+          ],
+          "upper95_with_unresolved": 3.6670743295371595e-11
+        },
+        "3.12": {
+          "hits": 4699,
+          "unresolved": 414,
+          "k": 3.303090313284121e-11,
+          "if_all_unresolved_cross": 3.594105293003131e-11,
+          "wilson95": [
+            3.2166443089014313e-11,
+            3.39146193085894e-11
+          ],
+          "upper95_with_unresolved": 3.6855364227304465e-11
+        },
+        "3.65": {
+          "hits": 7332,
+          "unresolved": 366,
+          "k": 5.153917466907677e-11,
+          "if_all_unresolved_cross": 5.411191579412889e-11,
+          "wilson95": [
+            5.0507288801964807e-11,
+            5.258597765267582e-11
+          ],
+          "upper95_with_unresolved": 5.517634967783545e-11
+        },
+        "4.00": {
+          "hits": 10940,
+          "unresolved": 189,
+          "k": 7.69010598581151e-11,
+          "if_all_unresolved_cross": 7.822960650465841e-11,
+          "wilson95": [
+            7.572948016377392e-11,
+            7.808161091592908e-11
+          ],
+          "upper95_with_unresolved": 7.94149700615145e-11
+        },
+        "5.00": {
+          "hits": 15606,
+          "unresolved": 33,
+          "k": 1.0969999452886144e-10,
+          "if_all_unresolved_cross": 1.0993196299095631e-10,
+          "wilson95": [
+            1.0845513916790997e-10,
+            1.1094613198400502e-10
+          ],
+          "upper95_with_unresolved": 1.1117819009620085e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 414,
+      "replayed_crossings": 81,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 4754,
+        "unresolved": 0,
+        "k": 3.341751723633265e-11,
+        "if_all_unresolved_cross": 3.341751723633265e-11,
+        "wilson95": [
+          3.2548774119365436e-11,
+          3.4305425848742275e-11
+        ],
+        "upper95_with_unresolved": 3.4305425848742275e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 4.561508332844824,
+      "elapsed_s": 4.611586041748524,
+      "steps": 273579294
+    },
+    {
+      "T_K": 298,
+      "model": "energy",
+      "n": 32768,
+      "primary": {
+        "hits": 5093,
+        "unresolved": 335,
+        "k": 3.5800465983307146e-11,
+        "if_all_unresolved_cross": 3.8155297340936816e-11,
+        "wilson95": [
+          3.490618995445605e-11,
+          3.6713348857303586e-11
+        ],
+        "upper95_with_unresolved": 3.909147992362255e-11
+      },
+      "fit": 5.66e-11,
+      "ratio": 0.6325170668428824,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.00012314319610595703,
+        "p99_eV": 0.00032988160848617537,
+        "max_eV": 0.0006026625633239746,
+        "max_end_eV": 0.0004242062568664551,
+        "median_max_height_A": 0.17054225504398346,
+        "median_max_stretch_A": 0.07058602571487427
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 5093,
+          "unresolved": 335,
+          "k": 3.5800465983307146e-11,
+          "if_all_unresolved_cross": 3.8155297340936816e-11,
+          "wilson95": [
+            3.490618995445605e-11,
+            3.6713348857303586e-11
+          ],
+          "upper95_with_unresolved": 3.909147992362255e-11
+        },
+        "2.90": {
+          "hits": 5093,
+          "unresolved": 335,
+          "k": 3.5800465983307146e-11,
+          "if_all_unresolved_cross": 3.8155297340936816e-11,
+          "wilson95": [
+            3.490618995445605e-11,
+            3.6713348857303586e-11
+          ],
+          "upper95_with_unresolved": 3.909147992362255e-11
+        },
+        "3.12": {
+          "hits": 5117,
+          "unresolved": 335,
+          "k": 3.596917031937614e-11,
+          "if_all_unresolved_cross": 3.8324001677005804e-11,
+          "wilson95": [
+            3.5073141215917145e-11,
+            3.688376671751697e-11
+          ],
+          "upper95_with_unresolved": 3.9261803660461736e-11
+        },
+        "3.65": {
+          "hits": 7648,
+          "unresolved": 285,
+          "k": 5.376044842731849e-11,
+          "if_all_unresolved_cross": 5.576381241813776e-11,
+          "wilson95": [
+            5.271275815501069e-11,
+            5.482253506834383e-11
+          ],
+          "upper95_with_unresolved": 5.683902529556325e-11
+        },
+        "4.00": {
+          "hits": 10897,
+          "unresolved": 122,
+          "k": 7.659879792265816e-11,
+          "if_all_unresolved_cross": 7.745637829767554e-11,
+          "wilson95": [
+            7.542841151656867e-11,
+            7.777822655346755e-11
+          ],
+          "upper95_with_unresolved": 7.863896483563884e-11
+        },
+        "5.00": {
+          "hits": 15209,
+          "unresolved": 38,
+          "k": 1.0690934363638689e-10,
+          "if_all_unresolved_cross": 1.0717645883516279e-10,
+          "wilson95": [
+            1.0566661927770165e-10,
+            1.0815400431984812e-10
+          ],
+          "upper95_with_unresolved": 1.0842129274260308e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 335,
+      "replayed_crossings": 50,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 5143,
+        "unresolved": 0,
+        "k": 3.615193335011755e-11,
+        "if_all_unresolved_cross": 3.615193335011755e-11,
+        "wilson95": [
+          3.5254012969114e-11,
+          3.7068378179467466e-11
+        ],
+        "upper95_with_unresolved": 3.7068378179467466e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 4.543003583792597,
+      "elapsed_s": 4.565527375321835,
+      "steps": 269490008
+    },
+    {
+      "T_K": 298,
+      "model": "forces",
+      "n": 32768,
+      "primary": {
+        "hits": 5068,
+        "unresolved": 329,
+        "k": 3.562473229990195e-11,
+        "if_all_unresolved_cross": 3.7937387573514366e-11,
+        "wilson95": [
+          3.4732289866688066e-11,
+          3.6535822776660656e-11
+        ],
+        "upper95_with_unresolved": 3.887146879404523e-11
+      },
+      "fit": 5.66e-11,
+      "ratio": 0.629412231447031,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.00012302398681640625,
+        "p99_eV": 0.0003314012289047238,
+        "max_eV": 0.0006130337715148926,
+        "max_end_eV": 0.00041997432708740234,
+        "median_max_height_A": 0.17051969468593597,
+        "median_max_stretch_A": 0.07060080766677856
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 5069,
+          "unresolved": 328,
+          "k": 3.563176164723816e-11,
+          "if_all_unresolved_cross": 3.7937387573514366e-11,
+          "wilson95": [
+            3.473924572316048e-11,
+            3.654292396692469e-11
+          ],
+          "upper95_with_unresolved": 3.887146879404523e-11
+        },
+        "2.90": {
+          "hits": 5069,
+          "unresolved": 328,
+          "k": 3.563176164723816e-11,
+          "if_all_unresolved_cross": 3.7937387573514366e-11,
+          "wilson95": [
+            3.473924572316048e-11,
+            3.654292396692469e-11
+          ],
+          "upper95_with_unresolved": 3.887146879404523e-11
+        },
+        "3.12": {
+          "hits": 5094,
+          "unresolved": 328,
+          "k": 3.5807495330643354e-11,
+          "if_all_unresolved_cross": 3.811312125691957e-11,
+          "wilson95": [
+            3.4913146116938716e-11,
+            3.6720449741557355e-11
+          ],
+          "upper95_with_unresolved": 3.9048897973984595e-11
+        },
+        "3.65": {
+          "hits": 7641,
+          "unresolved": 285,
+          "k": 5.3711242995965034e-11,
+          "if_all_unresolved_cross": 5.57146069867843e-11,
+          "wilson95": [
+            5.2663894400457794e-11,
+            5.4772999495741666e-11
+          ],
+          "upper95_with_unresolved": 5.678950474439184e-11
+        },
+        "4.00": {
+          "hits": 10904,
+          "unresolved": 120,
+          "k": 7.664800335401161e-11,
+          "if_all_unresolved_cross": 7.749152503435656e-11,
+          "wilson95": [
+            7.54774219929792e-11,
+            7.782761540421207e-11
+          ],
+          "upper95_with_unresolved": 7.867423924203338e-11
+        },
+        "5.00": {
+          "hits": 15207,
+          "unresolved": 35,
+          "k": 1.0689528494171448e-10,
+          "if_all_unresolved_cross": 1.0714131209848174e-10,
+          "wilson95": [
+            1.0565257318314692e-10,
+            1.0813993632092998e-10
+          ],
+          "upper95_with_unresolved": 1.0838612359932268e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 329,
+      "replayed_crossings": 49,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 5117,
+        "unresolved": 0,
+        "k": 3.596917031937614e-11,
+        "if_all_unresolved_cross": 3.596917031937614e-11,
+        "wilson95": [
+          3.5073141215917145e-11,
+          3.688376671751697e-11
+        ],
+        "upper95_with_unresolved": 3.688376671751697e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 4.310258874669671,
+      "elapsed_s": 4.3349550841376185,
+      "steps": 269675162,
+      "half_n": 2048,
+      "half_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "half_guard": 0,
+      "half_drift": {
+        "median_eV": 4.470348358154297e-05,
+        "p99_eV": 0.00011418163776397704,
+        "max_eV": 0.00017303228378295898,
+        "max_end_eV": 0.00014853477478027344,
+        "median_max_height_A": 0.17053303122520447,
+        "median_max_stretch_A": 0.0711478590965271
+      },
+      "matched_drift": {
+        "median_eV": 0.00012376904487609863,
+        "p99_eV": 0.00033861756324768063,
+        "max_eV": 0.00048214197158813477,
+        "max_end_eV": 0.00034159421920776367,
+        "median_max_height_A": 0.1704685464501381,
+        "median_max_stretch_A": 0.07111328840255737
+      }
+    },
+    {
+      "T_K": 500,
+      "model": "stage3",
+      "n": 32768,
+      "primary": {
+        "hits": 3225,
+        "unresolved": 171,
+        "k": 2.936443117446811e-11,
+        "if_all_unresolved_cross": 3.092142892046316e-11,
+        "wilson95": [
+          2.8416137090803658e-11,
+          3.034081450486423e-11
+        ],
+        "upper95_with_unresolved": 3.191994398029011e-11
+      },
+      "fit": 4.6736646510782246e-11,
+      "ratio": 0.628295638791578,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.0002066493034362793,
+        "p99_eV": 0.0005629235506057725,
+        "max_eV": 0.0010061264038085938,
+        "max_end_eV": 0.0007542967796325684,
+        "median_max_height_A": 0.20284637063741684,
+        "median_max_stretch_A": 0.09272849559783936
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 3225,
+          "unresolved": 171,
+          "k": 2.936443117446811e-11,
+          "if_all_unresolved_cross": 3.092142892046316e-11,
+          "wilson95": [
+            2.8416137090803658e-11,
+            3.034081450486423e-11
+          ],
+          "upper95_with_unresolved": 3.191994398029011e-11
+        },
+        "2.90": {
+          "hits": 3231,
+          "unresolved": 171,
+          "k": 2.941906267432758e-11,
+          "if_all_unresolved_cross": 3.097606042032264e-11,
+          "wilson95": [
+            2.846996548541726e-11,
+            3.039623630234891e-11
+          ],
+          "upper95_with_unresolved": 3.1975337620342807e-11
+        },
+        "3.12": {
+          "hits": 3404,
+          "unresolved": 171,
+          "k": 3.0994270920275794e-11,
+          "if_all_unresolved_cross": 3.255126866627085e-11,
+          "wilson95": [
+            3.00224470382694e-11,
+            3.199380195499723e-11
+          ],
+          "upper95_with_unresolved": 3.357211937903146e-11
+        },
+        "3.65": {
+          "hits": 6885,
+          "unresolved": 143,
+          "k": 6.268964608874819e-11,
+          "if_all_unresolved_cross": 6.399169683539903e-11,
+          "wilson95": [
+            6.138376675576148e-11,
+            6.401580201985819e-11
+          ],
+          "upper95_with_unresolved": 6.532761681177884e-11
+        },
+        "4.00": {
+          "hits": 9963,
+          "unresolved": 75,
+          "k": 9.071560551665914e-11,
+          "if_all_unresolved_cross": 9.13984992649026e-11,
+          "wilson95": [
+            8.923650842891306e-11,
+            9.220840889312506e-11
+          ],
+          "upper95_with_unresolved": 9.289435002126038e-11
+        },
+        "5.00": {
+          "hits": 14596,
+          "unresolved": 13,
+          "k": 1.3290022865815086e-10,
+          "if_all_unresolved_cross": 1.3301859690784637e-10,
+          "wilson95": [
+            1.3129664501493663e-10,
+            1.3450762897232458e-10
+          ],
+          "upper95_with_unresolved": 1.3462612350908792e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 171,
+      "replayed_crossings": 13,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 3238,
+        "unresolved": 0,
+        "k": 2.948279942416364e-11,
+        "if_all_unresolved_cross": 2.948279942416364e-11,
+        "wilson95": [
+          2.8532766569868274e-11,
+          3.04608937753459e-11
+        ],
+        "upper95_with_unresolved": 3.04608937753459e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 3.237705333158374,
+      "elapsed_s": 3.2836978337727487,
+      "steps": 215472269
+    },
+    {
+      "T_K": 500,
+      "model": "energy",
+      "n": 32768,
+      "primary": {
+        "hits": 3535,
+        "unresolved": 144,
+        "k": 3.218705866720768e-11,
+        "if_all_unresolved_cross": 3.349821466383509e-11,
+        "wilson95": [
+          3.119855579457937e-11,
+          3.320298905949974e-11
+        ],
+        "upper95_with_unresolved": 3.453167385960444e-11
+      },
+      "fit": 4.6736646510782246e-11,
+      "ratio": 0.688689948256815,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.0002066493034362793,
+        "p99_eV": 0.000560561418533325,
+        "max_eV": 0.0010304450988769531,
+        "max_end_eV": 0.0007855892181396484,
+        "median_max_height_A": 0.2058621570467949,
+        "median_max_stretch_A": 0.0927150547504425
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 3535,
+          "unresolved": 144,
+          "k": 3.218705866720768e-11,
+          "if_all_unresolved_cross": 3.349821466383509e-11,
+          "wilson95": [
+            3.119855579457937e-11,
+            3.320298905949974e-11
+          ],
+          "upper95_with_unresolved": 3.453167385960444e-11
+        },
+        "2.90": {
+          "hits": 3537,
+          "unresolved": 144,
+          "k": 3.2205269167160833e-11,
+          "if_all_unresolved_cross": 3.351642516378825e-11,
+          "wilson95": [
+            3.121651505740833e-11,
+            3.3221446527370205e-11
+          ],
+          "upper95_with_unresolved": 3.455012426649218e-11
+        },
+        "3.12": {
+          "hits": 3688,
+          "unresolved": 144,
+          "k": 3.3580161913624306e-11,
+          "if_all_unresolved_cross": 3.489131791025172e-11,
+          "wilson95": [
+            3.2572724813642774e-11,
+            3.461469993894251e-11
+          ],
+          "upper95_with_unresolved": 3.5942858933891664e-11
+        },
+        "3.65": {
+          "hits": 7043,
+          "unresolved": 123,
+          "k": 6.412827558504772e-11,
+          "if_all_unresolved_cross": 6.524822133216696e-11,
+          "wilson95": [
+            6.28112837107714e-11,
+            6.5465206790103e-11
+          ],
+          "upper95_with_unresolved": 6.659335304741853e-11
+        },
+        "4.00": {
+          "hits": 9909,
+          "unresolved": 69,
+          "k": 9.022392201792387e-11,
+          "if_all_unresolved_cross": 9.085218426630783e-11,
+          "wilson95": [
+            8.874716120496812e-11,
+            9.171450438818545e-11
+          ],
+          "upper95_with_unresolved": 9.234560058649857e-11
+        },
+        "5.00": {
+          "hits": 14364,
+          "unresolved": 9,
+          "k": 1.3078781066358446e-10,
+          "if_all_unresolved_cross": 1.3086975791337368e-10,
+          "wilson95": [
+            1.2918715033184448e-10,
+            1.3239278289428317e-10
+          ],
+          "upper95_with_unresolved": 1.3247483050344905e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 144,
+      "replayed_crossings": 14,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 3549,
+        "unresolved": 1,
+        "k": 3.231453216687979e-11,
+        "if_all_unresolved_cross": 3.232363741685637e-11,
+        "wilson95": [
+          3.132427274533802e-11,
+          3.333218922363708e-11
+        ],
+        "upper95_with_unresolved": 3.334141761861506e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 3.6591018340550363,
+      "elapsed_s": 3.6873556249774992,
+      "steps": 213045925
+    },
+    {
+      "T_K": 500,
+      "model": "forces",
+      "n": 32768,
+      "primary": {
+        "hits": 3532,
+        "unresolved": 148,
+        "k": 3.215974291727794e-11,
+        "if_all_unresolved_cross": 3.350731991381167e-11,
+        "wilson95": [
+          3.117161708921229e-11,
+          3.317530266881767e-11
+        ],
+        "upper95_with_unresolved": 3.454089907499069e-11
+      },
+      "fit": 4.6736646510782246e-11,
+      "ratio": 0.688105487197474,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.00020691752433776855,
+        "p99_eV": 0.0005606806278228758,
+        "max_eV": 0.001034379005432129,
+        "max_end_eV": 0.0008054971694946289,
+        "median_max_height_A": 0.20589211583137512,
+        "median_max_stretch_A": 0.09273368120193481
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 3532,
+          "unresolved": 148,
+          "k": 3.215974291727794e-11,
+          "if_all_unresolved_cross": 3.350731991381167e-11,
+          "wilson95": [
+            3.117161708921229e-11,
+            3.317530266881767e-11
+          ],
+          "upper95_with_unresolved": 3.454089907499069e-11
+        },
+        "2.90": {
+          "hits": 3534,
+          "unresolved": 148,
+          "k": 3.2177953417231096e-11,
+          "if_all_unresolved_cross": 3.3525530413764826e-11,
+          "wilson95": [
+            3.118957620093077e-11,
+            3.319376028779863e-11
+          ],
+          "upper95_with_unresolved": 3.455934943411741e-11
+        },
+        "3.12": {
+          "hits": 3689,
+          "unresolved": 148,
+          "k": 3.358926716360088e-11,
+          "if_all_unresolved_cross": 3.493684416013461e-11,
+          "wilson95": [
+            3.25817081782636e-11,
+            3.4623924939671395e-11
+          ],
+          "upper95_with_unresolved": 3.5988966990556294e-11
+        },
+        "3.65": {
+          "hits": 7045,
+          "unresolved": 122,
+          "k": 6.414648608500087e-11,
+          "if_all_unresolved_cross": 6.525732658214354e-11,
+          "wilson95": [
+            6.282935529557691e-11,
+            6.548355193599692e-11
+          ],
+          "upper95_with_unresolved": 6.66025243040203e-11
+        },
+        "4.00": {
+          "hits": 9921,
+          "unresolved": 62,
+          "k": 9.033318501764282e-11,
+          "if_all_unresolved_cross": 9.089771051619073e-11,
+          "wilson95": [
+            8.885590308034108e-11,
+            9.182426289700907e-11
+          ],
+          "upper95_with_unresolved": 9.23913307650558e-11
+        },
+        "5.00": {
+          "hits": 14364,
+          "unresolved": 9,
+          "k": 1.3078781066358446e-10,
+          "if_all_unresolved_cross": 1.3086975791337368e-10,
+          "wilson95": [
+            1.2918715033184448e-10,
+            1.3239278289428317e-10
+          ],
+          "upper95_with_unresolved": 1.3247483050344905e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 148,
+      "replayed_crossings": 8,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 3540,
+        "unresolved": 0,
+        "k": 3.223258491709057e-11,
+        "if_all_unresolved_cross": 3.223258491709057e-11,
+        "wilson95": [
+          3.124345414034048e-11,
+          3.3249132540487197e-11
+        ],
+        "upper95_with_unresolved": 3.3249132540487197e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 3.6671286672353745,
+      "elapsed_s": 3.688429916743189,
+      "steps": 213199661,
+      "half_n": 2048,
+      "half_change": {
+        "status_changes": 2,
+        "new": 2,
+        "lost": 0,
+        "delta_k": 2.9136799925053625e-13,
+        "paired95": [
+          -1.1234138223452865e-13,
+          6.950773807356011e-13
+        ]
+      },
+      "half_guard": 0,
+      "half_drift": {
+        "median_eV": 6.532669067382812e-05,
+        "p99_eV": 0.00017503499984741208,
+        "max_eV": 0.0002567172050476074,
+        "max_end_eV": 0.00017249584197998047,
+        "median_max_height_A": 0.20574110001325607,
+        "median_max_stretch_A": 0.09337878227233887
+      },
+      "matched_drift": {
+        "median_eV": 0.00020745396614074707,
+        "p99_eV": 0.000567543506622314,
+        "max_eV": 0.0007944107055664062,
+        "max_end_eV": 0.0006564855575561523,
+        "median_max_height_A": 0.20586371421813965,
+        "median_max_stretch_A": 0.09336262941360474
+      }
+    },
+    {
+      "T_K": 714,
+      "model": "stage3",
+      "n": 32768,
+      "primary": {
+        "hits": 2543,
+        "unresolved": 79,
+        "k": 2.7669565370557903e-11,
+        "if_all_unresolved_cross": 2.8529138970351092e-11,
+        "wilson95": [
+          2.6654282384262013e-11,
+          2.8720154378109774e-11
+        ],
+        "upper95_with_unresolved": 2.959417140999156e-11
+      },
+      "fit": 4.096454265113376e-11,
+      "ratio": 0.6754515876376348,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.0002988278865814209,
+        "p99_eV": 0.0007933771610260008,
+        "max_eV": 0.0014570951461791992,
+        "max_end_eV": 0.0010259151458740234,
+        "median_max_height_A": 0.23351570218801498,
+        "median_max_stretch_A": 0.11208313703536987
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 2548,
+          "unresolved": 79,
+          "k": 2.7723968762949878e-11,
+          "if_all_unresolved_cross": 2.8583542362743064e-11,
+          "wilson95": [
+            2.6707750333247353e-11,
+            2.8775480459764437e-11
+          ],
+          "upper95_with_unresolved": 2.964947937505545e-11
+        },
+        "2.90": {
+          "hits": 2578,
+          "unresolved": 79,
+          "k": 2.805038911730172e-11,
+          "if_all_unresolved_cross": 2.8909962717094907e-11,
+          "wilson95": [
+            2.7028582474485493e-11,
+            2.910741250236634e-11
+          ],
+          "upper95_with_unresolved": 2.9981303716845426e-11
+        },
+        "3.12": {
+          "hits": 2938,
+          "unresolved": 78,
+          "k": 3.196743336952384e-11,
+          "if_all_unresolved_cross": 3.281612629083863e-11,
+          "wilson95": [
+            3.088162536544755e-11,
+            3.30875398174848e-11
+          ],
+          "upper95_with_unresolved": 3.394921171843085e-11
+        },
+        "3.65": {
+          "hits": 6768,
+          "unresolved": 64,
+          "k": 7.364043194177581e-11,
+          "if_all_unresolved_cross": 7.433679536439308e-11,
+          "wilson95": [
+            7.208996661417085e-11,
+            7.521542603900707e-11
+          ],
+          "upper95_with_unresolved": 7.591714464916903e-11
+        },
+        "4.00": {
+          "hits": 9490,
+          "unresolved": 31,
+          "k": 1.0325763875996638e-10,
+          "if_all_unresolved_cross": 1.0359493979279662e-10,
+          "wilson95": [
+            1.0151551648060084e-10,
+            1.0501734645299704e-10
+          ],
+          "upper95_with_unresolved": 1.053562969778695e-10
+        },
+        "5.00": {
+          "hits": 14172,
+          "unresolved": 9,
+          "k": 1.542009753958107e-10,
+          "if_all_unresolved_cross": 1.5429890150211627e-10,
+          "wilson95": [
+            1.5229139342547086e-10,
+            1.5611619979942982e-10
+          ],
+          "upper95_with_unresolved": 1.5621425857339797e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 79,
+      "replayed_crossings": 6,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 2549,
+        "unresolved": 0,
+        "k": 2.7734849441428273e-11,
+        "if_all_unresolved_cross": 2.7734849441428273e-11,
+        "wilson95": [
+          2.6718444063469778e-11,
+          2.878654553567002e-11
+        ],
+        "upper95_with_unresolved": 2.878654553567002e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 2.7508371667936444,
+      "elapsed_s": 2.798177415970713,
+      "steps": 181431342
+    },
+    {
+      "T_K": 714,
+      "model": "energy",
+      "n": 32768,
+      "primary": {
+        "hits": 2754,
+        "unresolved": 81,
+        "k": 2.9965388529499204e-11,
+        "if_all_unresolved_cross": 3.0846723486249177e-11,
+        "wilson95": [
+          2.891161142599273e-11,
+          3.1053933429387357e-11
+        ],
+        "upper95_with_unresolved": 3.19493304485789e-11
+      },
+      "fit": 4.096454265113376e-11,
+      "ratio": 0.7314957421761882,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.00029841065406799316,
+        "p99_eV": 0.000795204639434814,
+        "max_eV": 0.0014537572860717773,
+        "max_end_eV": 0.0009388923645019531,
+        "median_max_height_A": 0.23574191331863403,
+        "median_max_stretch_A": 0.11209970712661743
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 2755,
+          "unresolved": 81,
+          "k": 2.9976269207977596e-11,
+          "if_all_unresolved_cross": 3.0857604164727575e-11,
+          "wilson95": [
+            2.892231428798243e-11,
+            3.106498937352566e-11
+          ],
+          "upper95_with_unresolved": 3.196038305351758e-11
+        },
+        "2.90": {
+          "hits": 2785,
+          "unresolved": 81,
+          "k": 3.030268956232944e-11,
+          "if_all_unresolved_cross": 3.1184024519079414e-11,
+          "wilson95": [
+            2.9243419601782384e-11,
+            3.139664824356575e-11
+          ],
+          "upper95_with_unresolved": 3.229194249629372e-11
+        },
+        "3.12": {
+          "hits": 3130,
+          "unresolved": 78,
+          "k": 3.405652363737563e-11,
+          "if_all_unresolved_cross": 3.490521655869043e-11,
+          "wilson95": [
+            3.2938682513487345e-11,
+            3.520817344602129e-11
+          ],
+          "upper95_with_unresolved": 3.606930197782211e-11
+        },
+        "3.65": {
+          "hits": 6864,
+          "unresolved": 61,
+          "k": 7.468497707570171e-11,
+          "if_all_unresolved_cross": 7.53486984628838e-11,
+          "wilson95": [
+            7.312625471123819e-11,
+            7.626798333022786e-11
+          ],
+          "upper95_with_unresolved": 7.693673179994201e-11
+        },
+        "4.00": {
+          "hits": 9463,
+          "unresolved": 22,
+          "k": 1.0296386044104972e-10,
+          "if_all_unresolved_cross": 1.0320323536757441e-10,
+          "wilson95": [
+            1.0122325122747373e-10,
+            1.0472212394066809e-10
+          ],
+          "upper95_with_unresolved": 1.0496267614753867e-10
+        },
+        "5.00": {
+          "hits": 13989,
+          "unresolved": 6,
+          "k": 1.5220981123426446e-10,
+          "if_all_unresolved_cross": 1.5227509530513484e-10,
+          "wilson95": [
+            1.5030352366902496e-10,
+            1.5412220803445141e-10
+          ],
+          "upper95_with_unresolved": 1.5418758875016236e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 81,
+      "replayed_crossings": 10,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 2764,
+        "unresolved": 0,
+        "k": 3.007419531428315e-11,
+        "if_all_unresolved_cross": 3.007419531428315e-11,
+        "wilson95": [
+          2.9018641935035288e-11,
+          3.116449098162482e-11
+        ],
+        "upper95_with_unresolved": 3.116449098162482e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 3.342895666602999,
+      "elapsed_s": 3.3698420003056526,
+      "steps": 180555169
+    },
+    {
+      "T_K": 714,
+      "model": "forces",
+      "n": 32768,
+      "primary": {
+        "hits": 2768,
+        "unresolved": 83,
+        "k": 3.011771802819673e-11,
+        "if_all_unresolved_cross": 3.102081434190349e-11,
+        "wilson95": [
+          2.906145531161138e-11,
+          3.120871282956073e-11
+        ],
+        "upper95_with_unresolved": 3.2126167288906795e-11
+      },
+      "fit": 4.096454265113376e-11,
+      "ratio": 0.7352143116716372,
+      "inside_prefactor_range": false,
+      "guard": 0,
+      "drift": {
+        "median_eV": 0.0002989768981933594,
+        "p99_eV": 0.0007948446273803693,
+        "max_eV": 0.0014520883560180664,
+        "max_end_eV": 0.0009027719497680664,
+        "median_max_height_A": 0.23576180636882782,
+        "median_max_stretch_A": 0.11209332942962646
+      },
+      "surfaces": {
+        "2.75": {
+          "hits": 2769,
+          "unresolved": 83,
+          "k": 3.012859870667512e-11,
+          "if_all_unresolved_cross": 3.103169502038189e-11,
+          "wilson95": [
+            2.9072158760226192e-11,
+            3.1219768187073925e-11
+          ],
+          "upper95_with_unresolved": 3.2137219249557834e-11
+        },
+        "2.90": {
+          "hits": 2799,
+          "unresolved": 83,
+          "k": 3.0455019061026966e-11,
+          "if_all_unresolved_cross": 3.135811537473373e-11,
+          "wilson95": [
+            2.9393281539508265e-11,
+            3.1551409591631895e-11
+          ],
+          "upper95_with_unresolved": 3.246875950542462e-11
+        },
+        "3.12": {
+          "hits": 3136,
+          "unresolved": 83,
+          "k": 3.4121807708246e-11,
+          "if_all_unresolved_cross": 3.502490402195277e-11,
+          "wilson95": [
+            3.3002987143035724e-11,
+            3.527442165324092e-11
+          ],
+          "upper95_with_unresolved": 3.6190726267547174e-11
+        },
+        "3.65": {
+          "hits": 6872,
+          "unresolved": 64,
+          "k": 7.477202250352887e-11,
+          "if_all_unresolved_cross": 7.546838592614613e-11,
+          "wilson95": [
+            7.321261762632059e-11,
+            7.63556908641695e-11
+          ],
+          "upper95_with_unresolved": 7.705732054294019e-11
+        },
+        "4.00": {
+          "hits": 9471,
+          "unresolved": 19,
+          "k": 1.0305090586887688e-10,
+          "if_all_unresolved_cross": 1.0325763875996638e-10,
+          "wilson95": [
+            1.0130984760660837e-10,
+            1.0480959801055749e-10
+          ],
+          "upper95_with_unresolved": 1.0501734645299704e-10
+        },
+        "5.00": {
+          "hits": 13990,
+          "unresolved": 6,
+          "k": 1.5222069191274287e-10,
+          "if_all_unresolved_cross": 1.5228597598361322e-10,
+          "wilson95": [
+            1.5031438567063744e-10,
+            1.5413310483896695e-10
+          ],
+          "upper95_with_unresolved": 1.5419848551012639e-10
+        }
+      },
+      "cpu_n": 256,
+      "cpu_device": "CPU",
+      "cpu_change": {
+        "status_changes": 0,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "replayed_n": 83,
+      "replayed_crossings": 6,
+      "replayed_guard": 0,
+      "followed": {
+        "hits": 2774,
+        "unresolved": 0,
+        "k": 3.01830020990671e-11,
+        "if_all_unresolved_cross": 3.01830020990671e-11,
+        "wilson95": [
+          2.912567662909872e-11,
+          3.1275044348841396e-11
+        ],
+        "upper95_with_unresolved": 3.1275044348841396e-11
+      },
+      "device": "Apple M3 Pro",
+      "kernel_s": 3.3819744996726513,
+      "elapsed_s": 3.4073176248930395,
+      "steps": 180545274,
+      "half_n": 2048,
+      "half_change": {
+        "status_changes": 3,
+        "new": 0,
+        "lost": 0,
+        "delta_k": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ]
+      },
+      "half_guard": 0,
+      "half_drift": {
+        "median_eV": 8.90195369720459e-05,
+        "p99_eV": 0.00022977948188781738,
+        "max_eV": 0.00031745433807373047,
+        "max_end_eV": 0.00024330615997314453,
+        "median_max_height_A": 0.23542089760303497,
+        "median_max_stretch_A": 0.11289262771606445
+      },
+      "matched_drift": {
+        "median_eV": 0.0003008842468261719,
+        "p99_eV": 0.000831249952316284,
+        "max_eV": 0.0010527372360229492,
+        "max_end_eV": 0.0006750822067260742,
+        "median_max_height_A": 0.23546486347913742,
+        "median_max_stretch_A": 0.11290395259857178
+      }
+    }
+  ]
+}

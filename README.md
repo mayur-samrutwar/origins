@@ -6,6 +6,7 @@ Explore possible early Earth atmospheres, sunlight and lightning.
 
 ## Results
 
+- [Quantum forces](FORCES.md) — The new interaction model passed three tests on fresh collision geometries. Predicted capture rates were still 26–37% low.
 - [Flexible methyl collisions](FLEXIBLE.md) — The larger basis raised the predicted capture rate. The flexible model was still 37–46% low and failed both quantum accuracy checks.
 - [Methyl orientation](CAPTURE.md) — The temperature trend improved, but all 11 rates were too low. A separate [helium test](HELIUM.md) tracked energy transfer in 147,456 collisions.
 - [Ethane benchmark](ETHANE.md) — The unfitted model overpredicted all 11 helium measurements by 11–49%. **One** prediction fell within the reported error band.
