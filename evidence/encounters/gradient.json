@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "key": "hydrogen",
+      "twice_spin": 0,
+      "baseline_s": 0.1691359579563141,
+      "in_core_s": 0.15720687480643392,
+      "reused_s": 0.07584562478587031,
+      "max_in_core_delta_eV_A": 0.0,
+      "max_reused_delta_eV_A": 2.408482826052667e-13,
+      "finite_difference_eV_A": 8.949373718046708e-09
+    },
+    {
+      "key": "hydrogen",
+      "twice_spin": 2,
+      "baseline_s": 0.17279179207980633,
+      "in_core_s": 0.14683633297681808,
+      "reused_s": 0.07726562535390258,
+      "max_in_core_delta_eV_A": 0.0,
+      "max_reused_delta_eV_A": 2.404914703347404e-13,
+      "finite_difference_eV_A": 1.9081391587492973e-08
+    },
+    {
+      "key": "methyl",
+      "twice_spin": 0,
+      "baseline_s": 1.6193930003792048,
+      "in_core_s": 1.397324959281832,
+      "reused_s": 0.7766707497648895,
+      "max_in_core_delta_eV_A": 0.0,
+      "max_reused_delta_eV_A": 7.992594859789592e-13,
+      "finite_difference_eV_A": 3.8600328392773294e-08
+    },
+    {
+      "key": "methyl",
+      "twice_spin": 2,
+      "baseline_s": 1.4831011667847633,
+      "in_core_s": 1.310488250106573,
+      "reused_s": 0.6718206661753356,
+      "max_in_core_delta_eV_A": 0.0,
+      "max_reused_delta_eV_A": 5.138096695579023e-13,
+      "finite_difference_eV_A": 6.594621455027119e-08
+    }
+  ],
+  "ratio": 1.8805266006102033
+}

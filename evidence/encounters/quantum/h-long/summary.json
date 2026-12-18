@@ -1,0 +1,75 @@
+{
+  "trial": 17,
+  "source": {
+    "pair": [
+      "CH3",
+      "H"
+    ],
+    "key": "hydrogen",
+    "trials": 512,
+    "requested": 512,
+    "seed": 420,
+    "radius_A": 8.0,
+    "temperature_K": 290.5,
+    "pair_seconds": 20362828.974777512,
+    "seconds": 3600.0,
+    "events_sha256": "4380169875476c2168584bc9bc9d09121b346fc1bdf78260a803466434f0a3cf",
+    "summary_sha256": "81ce9a76d9f352d6483ada159f26564f863dc071f0836a816be004c100d93c46",
+    "modes_sha256": "bd8321921a9ff2dfe6d3e4343e31fdbe790fdf788ab57a1cb24530eded3001bf",
+    "numpy": "2.5.5",
+    "first_size": 4,
+    "species": "CHHHH",
+    "expected_gas_crossings": 104469.37287293948,
+    "state_sha256": "9431b9ad3a6a3f4a8b28456d15b97753c5308ed0ae9c06ecafe94236bc3cab78"
+  },
+  "steps": 5000,
+  "dt_fs": 0.2,
+  "duration_fs": 1000.0,
+  "spin": 0,
+  "initial_impact_A": 0.8933350760898171,
+  "initial_energy_eV": 0.10278037012209754,
+  "method": "CASSCF(2,2)",
+  "basis": "6-31g*",
+  "device": "CPU",
+  "pyscf": "2.15.0",
+  "gpu_builds": 0,
+  "gpu_s": 0.0,
+  "elapsed_s": 997.4064987078309,
+  "events": [
+    {
+      "atoms": [
+        0,
+        2
+      ],
+      "kind": "stretch",
+      "inter": false,
+      "entries": 1,
+      "min_A": 0.8832376423633919,
+      "max_A": 1.4741061441484984,
+      "start_fs": 853.0,
+      "end_fs": 857.0,
+      "duration_fs": 4.0,
+      "active_at_end": false
+    },
+    {
+      "atoms": [
+        0,
+        4
+      ],
+      "kind": "approach",
+      "inter": true,
+      "entries": 51,
+      "min_A": 0.802831733000737,
+      "max_A": 8.000362994615301,
+      "start_fs": 734.2,
+      "end_fs": 742.2,
+      "duration_fs": 8.0,
+      "active_at_end": false
+    }
+  ],
+  "max_abs_drift_eV": 0.011895590666654243,
+  "closest_A": 0.8028317330007371,
+  "peak_W_CH": 0.9845219744064526,
+  "max_JK_error_Eh": 0.0,
+  "reuse_derivatives": true
+}

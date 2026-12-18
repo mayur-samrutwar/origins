@@ -4,6 +4,8 @@
 
 The baseline calculations use the [near-surface gas](ATMOSPHERE.md) at 0.5 km, 290.5 K and about 0.944 bar. The GPU follows individual atoms. A separate stochastic model follows populations of known species. The two share environmental inputs. An hour in the stochastic model gives no information about the precise path of any atom.
 
+The [encounter study](ENCOUNTERS.md) checks the original close pairs and uses the one-hour population history to draw fresh incoming pairs. The electronic trajectories start from saved coordinates and velocities. They do not alter the hour-long calculation.
+
 ## Molecular dynamics
 
 The new [trajectory](evidence/long/parcel/summary.json) follows 65,536 molecules together in one 140.71 nm periodic cube. With 138,681 atoms, 5,000 steps of 0.2 fs span 1 ps. The [previous trajectory](evidence/planet/large-gpu/summary.json) followed 95,000 atoms for 0.1 ps. Both use seed 420, the same source gas, thermal preparation and all eight members of [ANI-1xnr](https://www.nature.com/articles/s41557-023-01427-3). Increasing the box changes the initial draw. All atoms move without restraints or a thermostat. Photons are absent from these trajectories.

@@ -2,10 +2,11 @@
 
 Explore possible early Earth atmospheres, sunlight and lightning.
 
-[**One hour of chemistry**](https://mrsr.in/projects/origins/time) · [GPU trajectory](https://mrsr.in/projects/origins/long) · [Global atmosphere](https://mrsr.in/projects/origins/atmosphere) · [Collision lab](https://mrsr.in/projects/origins)
+[**Molecular encounters**](https://mrsr.in/projects/origins/encounters) · [One hour](https://mrsr.in/projects/origins/time) · [GPU trajectory](https://mrsr.in/projects/origins/long) · [Atmosphere](https://mrsr.in/projects/origins/atmosphere) · [Collision lab](https://mrsr.in/projects/origins)
 
 ## Results
 
+- [Electronic checks](ENCOUNTERS.md) — The gas model supplied reactants for 2,048 independent encounters. Two selected singlet trajectories showed transient C–H and C–C bonding. Both matched triplets stayed apart. No stable product was established.
 - [Molecular dynamics](TIMESCALES.md#molecular-dynamics) — 138,681 atoms moved together for 1 ps. Eight pairs of starting molecules came within 2.5 Å. **No new bond candidates appeared.** A separate 20 fs test reached one million atoms.
 - [Gas kinetics](TIMESCALES.md#stochastic-gas-chemistry) — 32 one-hour runs in 1 nL of modeled sunlit gas ended with 71–99 ethane molecules. Dark and methane-free controls gave zero ethane. The network already includes this pathway.
 - [Atmosphere](ATMOSPHERE.md) — 900 cells held 2.25 × 10⁴⁴ atoms as species counts. One second of modeled sunlight gave 5.86 × 10³¹ molecular breakups.

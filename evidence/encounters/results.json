@@ -1,0 +1,522 @@
+{
+  "screen": {
+    "oxygen": {
+      "trials": 512,
+      "completed": 509,
+      "failed": [
+        244,
+        473,
+        485
+      ],
+      "close": 225,
+      "entry": 224,
+      "persistent": 222,
+      "max_spread_eV_A": 11.05429056745415,
+      "max_drift_eV": 0.05107483524283829
+    },
+    "methyl": {
+      "trials": 512,
+      "completed": 512,
+      "failed": [],
+      "close": 128,
+      "entry": 70,
+      "persistent": 65,
+      "max_spread_eV_A": 2.6485797334167946,
+      "max_drift_eV": 0.005751460058413205
+    },
+    "hydrogen": {
+      "trials": 512,
+      "completed": 512,
+      "failed": [],
+      "close": 71,
+      "entry": 71,
+      "persistent": 71,
+      "max_spread_eV_A": 15.266661401241773,
+      "max_drift_eV": 0.08059115400363503
+    },
+    "hydroxyl": {
+      "trials": 512,
+      "completed": 512,
+      "failed": [],
+      "close": 223,
+      "entry": 193,
+      "persistent": 191,
+      "max_spread_eV_A": 5.006255377067347,
+      "max_drift_eV": 0.002918292675057277
+    }
+  },
+  "quantum": {
+    "h-singlet": {
+      "trial": 17,
+      "fs": 320.0,
+      "time_of_peak_fs": 187.4,
+      "initial_W": 4.071789762548174e-13,
+      "peak_W": 0.9739877210532715,
+      "final_W": 0.7759883304887156,
+      "last_50_fs_W_range": [
+        0.6581751129451681,
+        0.9688973508445513
+      ],
+      "first_A": 8.000362994615301,
+      "minimum_A": 0.8333599825302888,
+      "final_A": 1.7150168090293254,
+      "entries": 9,
+      "longest_fs": 6.6000000000000005,
+      "max_drift_eV": 0.009543484361074661,
+      "checks": 3202,
+      "max_JK_error_Eh": 1.2256862191861728e-13
+    },
+    "h-triplet": {
+      "trial": 17,
+      "fs": 320.0,
+      "time_of_peak_fs": 127.0,
+      "initial_W": 3.6147387335016135e-13,
+      "peak_W": 0.006698505599780246,
+      "final_W": 8.28567755275909e-18,
+      "last_50_fs_W_range": [
+        4.628214402015705e-19,
+        1.8302519239096558e-16
+      ],
+      "first_A": 8.000362994615301,
+      "minimum_A": 2.763114648976457,
+      "final_A": 12.677402817282683,
+      "entries": 0,
+      "longest_fs": 0,
+      "max_drift_eV": 8.851573170431948e-05,
+      "checks": 3202,
+      "max_JK_error_Eh": 1.3589129821411916e-13
+    },
+    "h-wide": {
+      "trial": 1,
+      "fs": 320.0,
+      "time_of_peak_fs": 254.8,
+      "initial_W": 3.82300281654906e-14,
+      "peak_W": 3.754651186540232e-07,
+      "final_W": 1.3019778961903139e-07,
+      "last_50_fs_W_range": [
+        1.0668521423246363e-07,
+        3.030578815841194e-07
+      ],
+      "first_A": 8.009963000483786,
+      "minimum_A": 5.877897313370788,
+      "final_A": 5.976947512802665,
+      "entries": 0,
+      "longest_fs": 0,
+      "max_drift_eV": 0.00018197000213149295,
+      "checks": 3202,
+      "max_JK_error_Eh": 1.4033219031261979e-13
+    },
+    "h-half": {
+      "trial": 17,
+      "fs": 320.0,
+      "time_of_peak_fs": 187.4,
+      "initial_W": 4.071789762548174e-13,
+      "peak_W": 0.9739624274847618,
+      "final_W": 0.7751665812230729,
+      "last_50_fs_W_range": [
+        0.6600422811276245,
+        0.9694119578229577
+      ],
+      "first_A": 8.000362994615301,
+      "minimum_A": 0.8323582279570043,
+      "final_A": 1.7161024093371768,
+      "entries": 9,
+      "longest_fs": 6.7,
+      "max_drift_eV": 0.0023976556369689206,
+      "checks": 0,
+      "max_JK_error_Eh": 0.0
+    },
+    "cc-singlet": {
+      "trial": 53,
+      "fs": 160.0,
+      "time_of_peak_fs": 70.8,
+      "initial_W": 0.053152837078751465,
+      "peak_W": 1.2777135460316686,
+      "final_W": 0.9535492214930973,
+      "last_50_fs_W_range": [
+        0.720826876692494,
+        1.230507323012623
+      ],
+      "first_A": 3.0253214141158478,
+      "minimum_A": 1.2884286593584235,
+      "final_A": 1.8493708033345002,
+      "entries": 2,
+      "longest_fs": 27.8,
+      "max_drift_eV": 0.0017130503638327355,
+      "checks": 1602,
+      "max_JK_error_Eh": 1.9184653865522705e-13
+    },
+    "cc-triplet": {
+      "trial": 53,
+      "fs": 160.0,
+      "time_of_peak_fs": 10.0,
+      "initial_W": 0.02143900748948287,
+      "peak_W": 0.026963233236964097,
+      "final_W": 1.0420574266070737e-08,
+      "last_50_fs_W_range": [
+        1.0420574266070737e-08,
+        1.5483555912188845e-05
+      ],
+      "first_A": 3.0253214141158478,
+      "minimum_A": 2.8960790095584135,
+      "final_A": 6.745186765020435,
+      "entries": 0,
+      "longest_fs": 0,
+      "max_drift_eV": 0.0005306118837324902,
+      "checks": 1602,
+      "max_JK_error_Eh": 1.7497114868092467e-13
+    },
+    "cc-half": {
+      "trial": 53,
+      "fs": 100.0,
+      "time_of_peak_fs": 70.8,
+      "initial_W": 0.053152837078751465,
+      "peak_W": 1.2774719031890087,
+      "final_W": 0.7347720319810557,
+      "last_50_fs_W_range": [
+        0.6649778306400039,
+        1.2774719031890087
+      ],
+      "first_A": 3.0253214141158478,
+      "minimum_A": 1.2884252776829395,
+      "final_A": 2.237714801014054,
+      "entries": 1,
+      "longest_fs": 25.3,
+      "max_drift_eV": 0.00032804843613121193,
+      "checks": 0,
+      "max_JK_error_Eh": 0.0
+    },
+    "direct-singlet": {
+      "trial": 53,
+      "fs": 460.0,
+      "time_of_peak_fs": 436.6,
+      "initial_W": 3.805316393437421e-11,
+      "peak_W": 1.312174051380288,
+      "final_W": 0.6085270288149116,
+      "last_50_fs_W_range": [
+        0.5331405181975784,
+        1.312174051380288
+      ],
+      "first_A": 8.005057279708852,
+      "minimum_A": 1.241737319987074,
+      "final_A": 2.41225233215689,
+      "entries": 2,
+      "longest_fs": 22.200000000000003,
+      "max_drift_eV": 0.0015295453099497536,
+      "checks": 4602,
+      "max_JK_error_Eh": 1.865174681370263e-13
+    },
+    "direct-triplet": {
+      "trial": 53,
+      "fs": 460.0,
+      "time_of_peak_fs": 279.0,
+      "initial_W": 3.794568599473511e-11,
+      "peak_W": 0.0076791808430242215,
+      "final_W": 6.252078499513386e-05,
+      "last_50_fs_W_range": [
+        6.252078499513386e-05,
+        0.0002945008357000377
+      ],
+      "first_A": 8.005057279708852,
+      "minimum_A": 3.309996425895628,
+      "final_A": 5.1954024639003595,
+      "entries": 0,
+      "longest_fs": 0,
+      "max_drift_eV": 0.00037586105145237525,
+      "checks": 4602,
+      "max_JK_error_Eh": 1.6253665080512292e-13
+    },
+    "h-long": {
+      "trial": 17,
+      "fs": 1000.0,
+      "time_of_peak_fs": 689.8000000000001,
+      "initial_W": 4.071789762548174e-13,
+      "peak_W": 0.9845219744064526,
+      "final_W": 0.8348092684630835,
+      "last_50_fs_W_range": [
+        0.7539506990873199,
+        0.9589014307327461
+      ],
+      "first_A": 8.000362994615301,
+      "minimum_A": 0.8028317330007371,
+      "final_A": 1.602975987527496,
+      "entries": 51,
+      "longest_fs": 8.0,
+      "max_drift_eV": 0.011895590666654243,
+      "checks": 0,
+      "max_JK_error_Eh": 0.0
+    }
+  },
+  "clock": {
+    "oxygen": {
+      "clock_events": {
+        "CH3 + O => H2CO + H": 372,
+        "CH3 + O => HCO + H2": 282
+      },
+      "estimated_crossings": 7276.301342365034,
+      "events_per_estimated_crossing": 0.08988082945275996
+    },
+    "methyl": {
+      "clock_events": {
+        "CH3 + CH3 => C2H6": 73
+      },
+      "estimated_crossings": 1256.233656133386,
+      "events_per_estimated_crossing": 0.05811020875263743
+    },
+    "hydrogen": {
+      "clock_events": {
+        "CH3 + H => CH4": 5877
+      },
+      "estimated_crossings": 104469.37287293948,
+      "events_per_estimated_crossing": 0.05625572202053784
+    },
+    "hydroxyl": {
+      "clock_events": {
+        "CH4 + OH => CH3 + H2O": 6611
+      },
+      "estimated_crossings": 1679773632.273057,
+      "events_per_estimated_crossing": 3.935649347617182e-06
+    }
+  },
+  "comparisons": {
+    "mixed.json": [
+      {
+        "dt_fs": 0.2,
+        "trials": 256,
+        "channels": {
+          "oxygen": {
+            "compared": 64,
+            "stopped": [],
+            "persistent": 26,
+            "retained": 26,
+            "gained": [],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.0003497945764823207,
+            "median_peak_drift_eV": 0.0003497945764823207
+          },
+          "methyl": {
+            "compared": 64,
+            "stopped": [],
+            "persistent": 12,
+            "retained": 12,
+            "gained": [],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.00036194191254135255,
+            "median_peak_drift_eV": 0.00036194191254135255
+          },
+          "hydrogen": {
+            "compared": 64,
+            "stopped": [],
+            "persistent": 7,
+            "retained": 7,
+            "gained": [],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.00021149619565352662,
+            "median_peak_drift_eV": 0.00021149619565352662
+          },
+          "hydroxyl": {
+            "compared": 64,
+            "stopped": [],
+            "persistent": 23,
+            "retained": 23,
+            "gained": [],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.00044262085684398933,
+            "median_peak_drift_eV": 0.0004426208568442114
+          }
+        }
+      },
+      {
+        "dt_fs": 0.1,
+        "trials": 256,
+        "channels": {
+          "oxygen": {
+            "compared": 64,
+            "stopped": [],
+            "persistent": 26,
+            "retained": 26,
+            "gained": [],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.0003497945764823207,
+            "median_peak_drift_eV": 8.914487058619969e-05
+          },
+          "methyl": {
+            "compared": 64,
+            "stopped": [],
+            "persistent": 11,
+            "retained": 11,
+            "gained": [],
+            "lost": [
+              2
+            ],
+            "original_median_peak_drift_eV": 0.00036194191254135255,
+            "median_peak_drift_eV": 9.256607060614819e-05
+          },
+          "hydrogen": {
+            "compared": 64,
+            "stopped": [],
+            "persistent": 8,
+            "retained": 7,
+            "gained": [
+              59
+            ],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.00021149619565352662,
+            "median_peak_drift_eV": 5.824306866253348e-05
+          },
+          "hydroxyl": {
+            "compared": 64,
+            "stopped": [],
+            "persistent": 23,
+            "retained": 22,
+            "gained": [
+              52
+            ],
+            "lost": [
+              34
+            ],
+            "original_median_peak_drift_eV": 0.00044262085684398933,
+            "median_peak_drift_eV": 0.00011041513799714409
+          }
+        }
+      }
+    ],
+    "regrouped.json": [
+      {
+        "dt_fs": 0.2,
+        "trials": 2048,
+        "channels": {
+          "oxygen": {
+            "compared": 509,
+            "stopped": [
+              244,
+              473,
+              485
+            ],
+            "persistent": 222,
+            "retained": 222,
+            "gained": [],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.0003676677869202116,
+            "median_peak_drift_eV": 0.0003676677869202116
+          },
+          "methyl": {
+            "compared": 512,
+            "stopped": [],
+            "persistent": 65,
+            "retained": 65,
+            "gained": [],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.00036462108811585736,
+            "median_peak_drift_eV": 0.00036462108811585736
+          },
+          "hydrogen": {
+            "compared": 512,
+            "stopped": [],
+            "persistent": 71,
+            "retained": 71,
+            "gained": [],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.00020966804892197377,
+            "median_peak_drift_eV": 0.00020966804892197377
+          },
+          "hydroxyl": {
+            "compared": 512,
+            "stopped": [],
+            "persistent": 191,
+            "retained": 191,
+            "gained": [],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.000448383101496308,
+            "median_peak_drift_eV": 0.000448383101496308
+          }
+        }
+      }
+    ],
+    "refined.json": [
+      {
+        "dt_fs": 0.1,
+        "trials": 2048,
+        "channels": {
+          "oxygen": {
+            "compared": 509,
+            "stopped": [],
+            "persistent": 226,
+            "retained": 222,
+            "gained": [
+              340
+            ],
+            "lost": [],
+            "original_median_peak_drift_eV": 0.0003676677869202116,
+            "median_peak_drift_eV": 9.264786950735626e-05
+          },
+          "methyl": {
+            "compared": 512,
+            "stopped": [],
+            "persistent": 65,
+            "retained": 64,
+            "gained": [
+              117
+            ],
+            "lost": [
+              2
+            ],
+            "original_median_peak_drift_eV": 0.00036462108811585736,
+            "median_peak_drift_eV": 9.24502877879263e-05
+          },
+          "hydrogen": {
+            "compared": 512,
+            "stopped": [],
+            "persistent": 70,
+            "retained": 66,
+            "gained": [
+              59,
+              151,
+              252,
+              427
+            ],
+            "lost": [
+              65,
+              148,
+              234,
+              337,
+              421
+            ],
+            "original_median_peak_drift_eV": 0.00020966804892197377,
+            "median_peak_drift_eV": 5.3735386612463465e-05
+          },
+          "hydroxyl": {
+            "compared": 512,
+            "stopped": [],
+            "persistent": 187,
+            "retained": 180,
+            "gained": [
+              52,
+              207,
+              383,
+              392,
+              474,
+              488,
+              491
+            ],
+            "lost": [
+              34,
+              64,
+              69,
+              129,
+              201,
+              218,
+              289,
+              311,
+              386,
+              441,
+              502
+            ],
+            "original_median_peak_drift_eV": 0.000448383101496308,
+            "median_peak_drift_eV": 0.0001109943084287579
+          }
+        }
+      }
+    ]
+  }
+}

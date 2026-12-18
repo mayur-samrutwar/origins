@@ -1,0 +1,52 @@
+{
+  "trial": 53,
+  "source": {
+    "pair": [
+      "CH3",
+      "CH3"
+    ],
+    "key": "methyl",
+    "trials": 512,
+    "requested": 512,
+    "seed": 420,
+    "radius_A": 8.0,
+    "temperature_K": 290.5,
+    "pair_seconds": 690743.9319775108,
+    "seconds": 3600.0,
+    "events_sha256": "4380169875476c2168584bc9bc9d09121b346fc1bdf78260a803466434f0a3cf",
+    "summary_sha256": "81ce9a76d9f352d6483ada159f26564f863dc071f0836a816be004c100d93c46",
+    "modes_sha256": "bd8321921a9ff2dfe6d3e4343e31fdbe790fdf788ab57a1cb24530eded3001bf",
+    "numpy": "2.5.5",
+    "first_size": 4,
+    "species": "CHHHCHHH",
+    "expected_gas_crossings": 1256.233656133386,
+    "state_sha256": "69c95d7bd989d821235758979f692ce2eedd458e3cf8c8b78e30df40fed62232"
+  },
+  "steps": 800,
+  "dt_fs": 0.2,
+  "duration_fs": 160.0,
+  "spin": 2,
+  "initial_impact_A": 1.4263723040899206,
+  "initial_energy_eV": 0.12571472793348926,
+  "method": "CASSCF(2,2)",
+  "basis": "6-31g*",
+  "device": "Apple M3 Pro",
+  "pyscf": "2.15.0",
+  "gpu_builds": 1602,
+  "gpu_s": 0.9010706734843552,
+  "elapsed_s": 1000.5341890840791,
+  "events": [],
+  "max_abs_drift_eV": 0.0005306118837324902,
+  "closest_A": 2.8960790095584135,
+  "peak_W_CC": 0.026963233236964097,
+  "max_JK_error_Eh": 1.7497114868092467e-13,
+  "handoff": {
+    "trial": 53,
+    "incoming": "69c95d7bd989d821235758979f692ce2eedd458e3cf8c8b78e30df40fed62232",
+    "time_fs": 292,
+    "frame": 146,
+    "radius_A": 3.0,
+    "next_distance_A": 2.9914775822105484,
+    "sha256": "4c782271a2c13485f12055f1cf68c3e7658c92b893835b5fd74b0b3978402410"
+  }
+}

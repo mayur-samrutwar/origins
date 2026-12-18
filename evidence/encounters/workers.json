@@ -1,0 +1,51 @@
+{
+  "duration_fs": 6.0,
+  "step_fs": 0.2,
+  "elapsed_s": {
+    "1": 57.73829795839265,
+    "2": 43.75641533406451
+  },
+  "trajectories": {
+    "direct-singlet": {
+      "device": "Apple M3 Pro",
+      "trial": 53,
+      "incoming": "69c95d7bd989d821235758979f692ce2eedd458e3cf8c8b78e30df40fed62232",
+      "max_position_delta_A": 0.0,
+      "max_velocity_delta_A_fs": 0.0,
+      "max_force_delta_eV_A": 0.0,
+      "max_index_delta": 0.0,
+      "max_energy_delta_eV": 0.0
+    },
+    "direct-triplet": {
+      "device": "Apple M3 Pro",
+      "trial": 53,
+      "incoming": "69c95d7bd989d821235758979f692ce2eedd458e3cf8c8b78e30df40fed62232",
+      "max_position_delta_A": 0.0,
+      "max_velocity_delta_A_fs": 0.0,
+      "max_force_delta_eV_A": 0.0,
+      "max_index_delta": 0.0,
+      "max_energy_delta_eV": 0.0
+    },
+    "h-singlet": {
+      "device": "Apple M3 Pro",
+      "trial": 17,
+      "incoming": "9431b9ad3a6a3f4a8b28456d15b97753c5308ed0ae9c06ecafe94236bc3cab78",
+      "max_position_delta_A": 0.0,
+      "max_velocity_delta_A_fs": 0.0,
+      "max_force_delta_eV_A": 0.0,
+      "max_index_delta": 0.0,
+      "max_energy_delta_eV": 0.0
+    },
+    "h-triplet": {
+      "device": "Apple M3 Pro",
+      "trial": 17,
+      "incoming": "9431b9ad3a6a3f4a8b28456d15b97753c5308ed0ae9c06ecafe94236bc3cab78",
+      "max_position_delta_A": 0.0,
+      "max_velocity_delta_A_fs": 0.0,
+      "max_force_delta_eV_A": 0.0,
+      "max_index_delta": 0.0,
+      "max_energy_delta_eV": 0.0
+    }
+  },
+  "speedup": 1.3195390325642877
+}

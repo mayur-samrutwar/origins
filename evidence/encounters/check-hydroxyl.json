@@ -1,0 +1,211 @@
+{
+  "pyscf": "2.15.0",
+  "basis": "cc-pVDZ",
+  "mode": "hydroxyl",
+  "method": "UCCSD(T)",
+  "cases": [
+    {
+      "trial": 1,
+      "frames": [
+        {
+          "frame": 0,
+          "time_fs": 0.0,
+          "atoms": [
+            3,
+            5
+          ],
+          "r_A": 8.382635929979608,
+          "kinetic_eV": 0.25269559325848356,
+          "frame_sha256": "d0804e66a6fb1d01982614d57126a1e740d4f9f48a850661fe25609407c19e84",
+          "krylov_retry": {
+            "initial_residual": 1.2772234149706853e-07,
+            "final_residual": 7.444213768907626e-17
+          },
+          "hf_Eh": -115.59044324661687,
+          "S2_HF": 0.7546752204161074,
+          "ccsd_Eh": -115.93993185236249,
+          "core_orbitals": 2,
+          "t1_norm": 0.03108307950865423,
+          "triples_Eh": -0.005525379559659269,
+          "r_CH_A": 1.0899000783340735,
+          "ccsd_potential_minus_initial_total_eV": -0.25269559325848356,
+          "ccsd_t_potential_minus_initial_total_eV": -0.25269559325848356
+        },
+        {
+          "frame": 379,
+          "time_fs": 758.0,
+          "atoms": [
+            3,
+            5
+          ],
+          "r_A": 1.235401640812837,
+          "kinetic_eV": 0.7104942223623241,
+          "frame_sha256": "07b4c5c76a08e95393232b2c6506552b865448c0d8810616349d7b7f94dd98e0",
+          "hf_Eh": -115.5447871606311,
+          "S2_HF": 0.7883036545121325,
+          "ccsd_Eh": -115.9179660940134,
+          "core_orbitals": 2,
+          "t1_norm": 0.09058262245704629,
+          "triples_Eh": -0.007972211332868667,
+          "r_CH_A": 1.236221062965788,
+          "ccsd_potential_minus_initial_total_eV": 0.3450231413648329,
+          "ccsd_t_potential_minus_initial_total_eV": 0.2784414569050764
+        },
+        {
+          "frame": 404,
+          "time_fs": 808.0,
+          "atoms": [
+            3,
+            5
+          ],
+          "r_A": 1.0462164739260276,
+          "kinetic_eV": 0.6450967660439862,
+          "frame_sha256": "114dfe7ff749101cbef142c2243e67569a54debe5af9b62c3a2d193d4a7b8627",
+          "hf_Eh": -115.57069713013249,
+          "S2_HF": 0.7615297483722294,
+          "ccsd_Eh": -115.93808205886516,
+          "core_orbitals": 2,
+          "t1_norm": 0.04355631715418572,
+          "triples_Eh": -0.00617339002934885,
+          "r_CH_A": 3.45156757631392,
+          "ccsd_potential_minus_initial_total_eV": -0.2023601479273668,
+          "ccsd_t_potential_minus_initial_total_eV": -0.2199934111095341
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "frames": [
+        {
+          "frame": 0,
+          "time_fs": 0.0,
+          "atoms": [
+            1,
+            5
+          ],
+          "r_A": 7.269632795849422,
+          "kinetic_eV": 0.27568556027464086,
+          "frame_sha256": "7aa47d226cb1e272a59f8bbcf368a219c2fab50c99825e1ef1600d31d9ed879f",
+          "hf_Eh": -115.58237446502386,
+          "S2_HF": 0.7545490613315557,
+          "ccsd_Eh": -115.92989872732143,
+          "core_orbitals": 2,
+          "t1_norm": 0.030457004919815296,
+          "triples_Eh": -0.005373202938965843,
+          "r_CH_A": 1.0045746655532488,
+          "ccsd_potential_minus_initial_total_eV": -0.27568556027464086,
+          "ccsd_t_potential_minus_initial_total_eV": -0.27568556027464086
+        },
+        {
+          "frame": 381,
+          "time_fs": 762.0,
+          "atoms": [
+            1,
+            5
+          ],
+          "r_A": 1.311067538473761,
+          "kinetic_eV": 0.6114464468297127,
+          "frame_sha256": "9bdc8e9d75333607593eb8c667a894adb0827296ced29449d370f4a5380c13de",
+          "hf_Eh": -115.53163255097701,
+          "S2_HF": 0.7952051863046776,
+          "ccsd_Eh": -115.9060222808137,
+          "core_orbitals": 2,
+          "t1_norm": 0.11039451593914941,
+          "triples_Eh": -0.008306540051939267,
+          "r_CH_A": 1.285090060457386,
+          "ccsd_potential_minus_initial_total_eV": 0.37402564782882064,
+          "ccsd_t_potential_minus_initial_total_eV": 0.2942054786580095
+        },
+        {
+          "frame": 407,
+          "time_fs": 814.0,
+          "atoms": [
+            1,
+            5
+          ],
+          "r_A": 1.033794813953424,
+          "kinetic_eV": 0.8800452330552103,
+          "frame_sha256": "bc3d2a90a8f831b27bb6aadc7b35f469d8e4c4804c3e5be459d936c78efe10eb",
+          "hf_Eh": -115.56277677561758,
+          "S2_HF": 0.7617761334727451,
+          "ccsd_Eh": -115.93128551775519,
+          "core_orbitals": 2,
+          "t1_norm": 0.048226323990437865,
+          "triples_Eh": -0.0063988224886002264,
+          "r_CH_A": 3.3968751419740486,
+          "ccsd_potential_minus_initial_total_eV": -0.31342205040981364,
+          "ccsd_t_potential_minus_initial_total_eV": -0.3413305801163511
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "frames": [
+        {
+          "frame": 0,
+          "time_fs": 0.0,
+          "atoms": [
+            4,
+            5
+          ],
+          "r_A": 7.614629363703425,
+          "kinetic_eV": 0.1952073192166794,
+          "frame_sha256": "6defbe60a27569d8841d0f76ccb8d1ba881defe9e5d27d083b127e91ac653846",
+          "krylov_retry": {
+            "initial_residual": 6.505451409192923e-07,
+            "final_residual": 4.1859461680778103e-16
+          },
+          "hf_Eh": -115.58862486930624,
+          "S2_HF": 0.754418408943895,
+          "ccsd_Eh": -115.93834726749476,
+          "core_orbitals": 2,
+          "t1_norm": 0.030718831941504203,
+          "triples_Eh": -0.005574536703923912,
+          "r_CH_A": 1.1401867264176444,
+          "ccsd_potential_minus_initial_total_eV": -0.1952073192166794,
+          "ccsd_t_potential_minus_initial_total_eV": -0.1952073192166794
+        },
+        {
+          "frame": 309,
+          "time_fs": 618.0,
+          "atoms": [
+            4,
+            5
+          ],
+          "r_A": 1.2352568084980626,
+          "kinetic_eV": 0.5840510837042874,
+          "frame_sha256": "ab1635cbf0af55100a61cdf16b5366c924b82c74a2ecbcaaec6059b3129a0ea6",
+          "hf_Eh": -115.53741080977606,
+          "S2_HF": 0.7863981301706033,
+          "ccsd_Eh": -115.91285268944972,
+          "core_orbitals": 2,
+          "t1_norm": 0.0945841226611135,
+          "triples_Eh": -0.008212493571380961,
+          "r_CH_A": 1.2512764240131418,
+          "ccsd_potential_minus_initial_total_eV": 0.4985354911454249,
+          "ccsd_t_potential_minus_initial_total_eV": 0.4267530279247946
+        },
+        {
+          "frame": 335,
+          "time_fs": 670.0,
+          "atoms": [
+            4,
+            5
+          ],
+          "r_A": 1.0214189853338014,
+          "kinetic_eV": 0.807684610190162,
+          "frame_sha256": "138e828da405e8f782798f3444155f402b5a07e1b05eee33451ca77830329670",
+          "hf_Eh": -115.5785966802987,
+          "S2_HF": 0.762434272434751,
+          "ccsd_Eh": -115.94601684644802,
+          "core_orbitals": 2,
+          "t1_norm": 0.04005228244620372,
+          "triples_Eh": -0.006210354663163529,
+          "r_CH_A": 3.796457608097314,
+          "ccsd_potential_minus_initial_total_eV": -0.40390719445780265,
+          "ccsd_t_potential_minus_initial_total_eV": -0.4212086825288077
+        }
+      ]
+    }
+  ]
+}

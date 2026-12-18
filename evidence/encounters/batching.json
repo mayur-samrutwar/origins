@@ -1,0 +1,30 @@
+{
+  "trials": 64,
+  "geometries_fs": [
+    0,
+    400,
+    600,
+    800
+  ],
+  "models": 8,
+  "serial_s": [
+    0.9358689156360924,
+    1.0492409588769078,
+    0.9220310002565384,
+    1.244687291327864
+  ],
+  "grouped_s": [
+    0.011300332844257355,
+    0.020822165999561548,
+    0.03473600000143051,
+    0.022823665756732225
+  ],
+  "total_speedup": 46.294914763973736,
+  "device": "Apple M3 Pro",
+  "contacts": 1559,
+  "identical_contacts": true,
+  "max_abs_force_delta_eV_A": 8.109625055041647e-06,
+  "max_abs_energy_delta_eV": 2.736998456320805e-06,
+  "weights_sha256": "e0b703f390b14d80d6af8d31076a39338ff56c69885364e77fbcdaabccb4749d",
+  "source": "bafc2990a5017cfe2f09e8fdf134dbff92a282703edfc62f808b22c007e6e92c"
+}

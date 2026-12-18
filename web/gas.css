@@ -24,3 +24,4 @@
 .samples a[aria-current]{background:#dff1e7;color:#154e41}
 .samples a:hover{text-decoration:underline}
 @media(max-width:460px){.samples a{padding:6px 8px;font-size:12px}}
+@media(max-width:1060px){nav .nav-wide{display:none}}

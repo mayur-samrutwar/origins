@@ -1,0 +1,53 @@
+{
+  "basis": "6-31g*",
+  "pyscf": "2.15.0",
+  "CH_A": 1.0711138181679325,
+  "methyl_Eh": -39.554486384045305,
+  "hydrogen_Eh": -0.49823291072907006,
+  "channels": {
+    "h": {
+      "distance_A": 18.0,
+      "ordinary_guess_Eh": -39.68211242134275,
+      "casscf_Eh": -40.052719294774114,
+      "incoming": {
+        "ordinary_Eh": -40.05215865018341,
+        "neutral_guess_Eh": -40.05215865018369,
+        "kinetic_eV": 0.284479276201654
+      },
+      "launch": {
+        "ordinary_Eh": -40.05215865018341,
+        "neutral_guess_Eh": -40.05215865018369,
+        "kinetic_eV": 0.284479276201654
+      },
+      "trial": 17,
+      "launch_excess_eV": 0.29973519271317633,
+      "incoming_excess_eV": 0.29973519271317633,
+      "switch_offset_eV": 0.0,
+      "separate_Eh": -40.05271929477438,
+      "difference_eV": 7.090453060169403e-12,
+      "S2": 0.0
+    },
+    "cc": {
+      "distance_A": 18.0,
+      "ordinary_guess_Eh": -79.10897257681468,
+      "casscf_Eh": -79.10897257681458,
+      "incoming": {
+        "ordinary_Eh": -79.10429443372043,
+        "neutral_guess_Eh": -79.10429443371531,
+        "kinetic_eV": 0.2890215576018028
+      },
+      "launch": {
+        "ordinary_Eh": -79.08861068333836,
+        "neutral_guess_Eh": -79.08861068333792,
+        "kinetic_eV": 0.39395377283938016
+      },
+      "trial": 53,
+      "launch_excess_eV": 0.9480343258064005,
+      "incoming_excess_eV": 0.41632552113674104,
+      "switch_offset_eV": 0.5317088046696594,
+      "separate_Eh": -79.10897276809061,
+      "difference_eV": 5.204885923271356e-06,
+      "S2": 0.0
+    }
+  }
+}

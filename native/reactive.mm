@@ -69,6 +69,11 @@ struct Solver {
     vector<vector<unsigned>> candidates;
     vector<unsigned> partner, original, which, multiplicity, offsets;
     unsigned used = 0;
+    // Optional disconnected scattering trials in local Cartesian coordinates.
+    // The default periodic solver has an empty group array and is unchanged.
+    vector<unsigned> group;
+    vector<double> groupE;
+    unsigned trials = 0;
     bool compress = true;
     vector<Close> close;
     vector<unsigned> type;
@@ -192,6 +197,39 @@ struct Solver {
             buildTable(nets[2]);
         }
     }
+    void reserveEdges(size_t size) {
+        if (!cap || size > cap) {
+            require(size * m < 80000000, "Too many neighbors");
+            cap = unsigned(size + size / 4 + 64);
+            edges = alloc(size_t(cap) * 16);
+            owner = alloc(size_t(cap) * 4);
+            der = alloc(size_t(cap) * 16 * m);
+            partner.resize(cap);
+        }
+    }
+    void trialsSetup(const unsigned *ids, unsigned count) {
+        require(count > 0 && count <= n && !trials && !rebuilds && !memo,
+                "Group trials once before evaluation, without a radial table");
+        vector<vector<unsigned>> clusters(count);
+        for (unsigned i = 0; i < n; i++) {
+            require(ids[i] < count, "Invalid trial id");
+            clusters[ids[i]].push_back(i);
+        }
+        size_t total = 0;
+        for (const auto &set : clusters) {
+            require(set.size() && set.size() <= 64, "Expected 1 to 64 atoms per trial");
+            total += set.size() * (set.size() - 1);
+        }
+        reserveEdges(total);
+        for (const auto &set : clusters)
+            for (unsigned i : set)
+                for (unsigned j : set)
+                    if (j != i)
+                        candidates[i].push_back(j);
+        group.assign(ids, ids + n);
+        groupE.resize(size_t(count) * m);
+        trials = count;
+    }
     // Rebuild before any missed pair can enter the 5.2 A interaction range.
     void rebuild(const Vec *x) {
         ++rebuilds;
@@ -225,14 +263,7 @@ struct Solver {
             next[i] = head[slot];
             head[slot] = i;
         }
-        if (!cap || size > cap) {
-            require(size * m < 80000000, "Too many neighbors");
-            cap = unsigned(size + size / 4 + 64);
-            edges = alloc(size_t(cap) * 16);
-            owner = alloc(size_t(cap) * 4);
-            der = alloc(size_t(cap) * 16 * m);
-            partner.resize(cap);
-        }
+        reserveEdges(size);
         for (auto &v : candidates)
             std::sort(v.begin(), v.end());
     }
@@ -243,7 +274,7 @@ struct Solver {
             if (!ref.empty())
                 motion = std::max(motion, norm2(minusv(x[i], ref[i])));
         }
-        if (always || ref.empty() || motion >= SKIN * SKIN / 4)
+        if (!trials && (always || ref.empty() || motion >= SKIN * SKIN / 4))
             rebuild(x);
         auto offset = (unsigned *)first.contents;
         auto src = (unsigned *)owner.contents;
@@ -254,7 +285,7 @@ struct Solver {
         for (unsigned i = 0; i < n; i++) {
             offset[i] = nedges;
             for (unsigned j : candidates[i]) {
-                Vec d = delta(x[j], x[i], box);
+                Vec d = trials ? minusv(x[j], x[i]) : delta(x[j], x[i], box);
                 double rr = norm2(d);
                 if (rr >= R * R)
                     continue;
@@ -435,6 +466,7 @@ struct Solver {
         complete(cmd);
         const Edge *cache = memo ? (Edge *)memoResult.contents : nullptr;
         std::fill(energy, energy + m, 0.);
+        std::fill(groupE.begin(), groupE.end(), 0.);
         std::fill(force, force + size_t(m) * n, Vec{0., 0., 0.});
         for (Net &a : nets)
             if (a.capacity) {
@@ -445,6 +477,8 @@ struct Solver {
                         float val = (id & Cached) ? cache[(id ^ Cached) * m + k].type
                                                   : e[k * a.stride + id - a.b.first];
                         energy[k] += val * EV;
+                        if (trials)
+                            groupE[k * trials + group[a.b.first + j]] += val * EV;
                     }
             }
         auto d = (Edge *)der.contents;
@@ -513,4 +547,18 @@ extern "C" void metal_destroy(Solver *s) {
     @autoreleasepool {
         delete s;
     }
+}
+extern "C" int metal_trials(Solver *s, const unsigned *ids, unsigned count) {
+    @autoreleasepool {
+        try {
+            s->trialsSetup(ids, count);
+            return 0;
+        } catch (const std::exception &exc) {
+            why = exc.what();
+            return -1;
+        }
+    }
+}
+extern "C" void metal_trial_energy(Solver *s, double *dest) {
+    std::copy(s->groupE.begin(), s->groupE.end(), dest);
 }

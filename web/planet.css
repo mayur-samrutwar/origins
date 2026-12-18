@@ -36,3 +36,4 @@ dd{margin:0;font:500 14px var(--mono)}
 @media(max-width:900px){.world{grid-template-columns:1.3fr minmax(295px,1fr)}.heat{padding:20px 15px}.heat h2{font-size:17px}.explain{gap:30px}.heat select{font-size:12px;padding-left:6px}}
 @media(max-width:760px){.world,.explain{grid-template-columns:minmax(0,1fr);gap:14px}.explain{gap:24px;margin:24px 3px 40px}.cases button{font-size:12px;padding:8px}.lead{font-size:14px}.numbers b{font-size:17px}.numbers span{font-size:12px}.heat .sub{font-size:11px}#chart{height:300px}.numbers{margin-bottom:16px}.cases{margin:16px 0;gap:4px}.numbers{grid-template-columns:1fr 1.3fr 1fr}}
 @media(max-width:460px){.numbers{grid-template-columns:1fr 1fr}.numbers>div:last-child{grid-column:span 2;display:flex;align-items:center;gap:10px}.numbers b{margin:0}.heat{padding:17px 12px}.heat h2{font-size:16px}.cases button{padding:7px;font-size:11px}}
+@media(max-width:1060px){nav .nav-wide{display:none}}

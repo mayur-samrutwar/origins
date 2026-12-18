@@ -101,6 +101,29 @@ class Engine:
         self.timing = np.empty(5)
         self.pairs = np.empty(self.n, CONTACT)
 
+        self.trial_energy = None
+
+    def split_trials(self, groups):
+        """Use independent, nonperiodic clusters in one batch. No cross-trial edges."""
+        ids = np.asarray(groups)
+        if (
+            not self.obj
+            or ids.shape != (self.n,)
+            or ids.dtype.kind not in "iu"
+            or ids.min() < 0
+            or ids.max() >= self.n
+        ):
+            raise ValueError("Expected an integer trial id per atom")
+        count = int(ids.max()) + 1
+        ids = np.ascontiguousarray(ids, dtype=np.uint32)
+        self.lib.metal_trials.argtypes = [c_void_p, c_void_p, c_uint]
+        self.lib.metal_trials.restype = c_int
+        self.lib.metal_trial_energy.argtypes = [c_void_p, c_void_p]
+        self.lib.metal_trial_energy.restype = None
+        if self.lib.metal_trials(self.obj, ptr(ids), count):
+            raise ValueError(self.lib.metal_error().decode())
+        self.trial_energy = np.empty((self.m, count))
+
     def evaluate(self, x, always=False):
         """Results are views reused at the next call. Atomic self energies cancel at fixed composition."""
         x = np.ascontiguousarray(x, dtype=np.float64)
@@ -113,6 +136,10 @@ class Engine:
             raise RuntimeError(self.lib.metal_error().decode())
         if not np.isfinite(self.energies).all() or not np.isfinite(self.forces).all():
             raise ArithmeticError("Non-finite energies or forces")
+        if self.trial_energy is not None:
+            self.lib.metal_trial_energy(self.obj, ptr(self.trial_energy))
+            if not np.isfinite(self.trial_energy).all():
+                raise ArithmeticError("Non-finite trial energy")
         if n > len(self.pairs):
             self.pairs = np.empty(n * 2, CONTACT)
         self.lib.metal_contacts(self.obj, ptr(self.pairs))

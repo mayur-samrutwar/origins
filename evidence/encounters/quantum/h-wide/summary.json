@@ -1,0 +1,43 @@
+{
+  "trial": 1,
+  "source": {
+    "pair": [
+      "CH3",
+      "H"
+    ],
+    "key": "hydrogen",
+    "trials": 512,
+    "requested": 512,
+    "seed": 420,
+    "radius_A": 8.0,
+    "temperature_K": 290.5,
+    "pair_seconds": 20362828.974777512,
+    "seconds": 3600.0,
+    "events_sha256": "4380169875476c2168584bc9bc9d09121b346fc1bdf78260a803466434f0a3cf",
+    "summary_sha256": "81ce9a76d9f352d6483ada159f26564f863dc071f0836a816be004c100d93c46",
+    "modes_sha256": "bd8321921a9ff2dfe6d3e4343e31fdbe790fdf788ab57a1cb24530eded3001bf",
+    "numpy": "2.5.5",
+    "first_size": 4,
+    "species": "CHHHH",
+    "expected_gas_crossings": 104469.37287293948,
+    "state_sha256": "9431b9ad3a6a3f4a8b28456d15b97753c5308ed0ae9c06ecafe94236bc3cab78"
+  },
+  "steps": 1600,
+  "dt_fs": 0.2,
+  "duration_fs": 320.0,
+  "spin": 0,
+  "initial_impact_A": 5.87625988042548,
+  "initial_energy_eV": 0.02022684080090028,
+  "method": "CASSCF(2,2)",
+  "basis": "6-31g*",
+  "device": "Apple M3 Pro",
+  "pyscf": "2.15.0",
+  "gpu_builds": 3202,
+  "gpu_s": 0.5939276241697371,
+  "elapsed_s": 393.31500012474135,
+  "events": [],
+  "max_abs_drift_eV": 0.00018197000213149295,
+  "closest_A": 5.877897313370788,
+  "peak_W_CH": 3.754651186540232e-07,
+  "max_JK_error_Eh": 1.4033219031261979e-13
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origins · Molecular encounters</title>
+<meta name="description" content="Compare two electron spin states during a simulated molecular encounter. Inspect the actual quantum chemistry trajectories and the bond measurements.">
+<style>/*STYLE*/</style></head>
+<body>
+<header><div class="row shell">
+<!--brand-->
+<nav aria-label="Origins"><a href="/projects/origins/encounters" aria-current="page">Encounters</a><a href="/projects/origins/time">One hour</a><a href="/projects/origins/long">Gas volume</a><a href="/projects/origins/atmosphere">Atmosphere</a><a href="/projects/origins">Collision lab</a><a href="https://github.com/mayur-samrutwar/origins">GitHub ↗</a></nav>
+<a class="rightnote" href="/projects">← mrsr.in</a>
+</div></header>
+<main class="shell">
+<div class="title"><div><div class="eyebrow">Early Earth &nbsp; / &nbsp; Molecular encounters</div>
+<h1>Same atoms, different spins</h1></div>
+<a class="tag" href="https://github.com/mayur-samrutwar/origins/blob/main/ENCOUNTERS.md">Methods &amp; data ↗</a></div>
+<p class="lead">The two runs start with the same positions and velocities. Change the total spin of the electrons and the forces change. Watch how the atoms respond.</p>
+<noscript>This viewer requires JavaScript. <a href="https://github.com/mayur-samrutwar/origins/tree/main/evidence/encounters">Read the data</a>.</noscript>
+<div class="pick row wrap">
+<div class="cases" role="group" aria-label="Incoming pair">
+<button data-pair="h" aria-pressed="false">Methyl + hydrogen</button>
+<button data-pair="direct" aria-pressed="true">Methyl + methyl</button>
+<button data-pair="cc" aria-pressed="false">Methyl pair from 3 Å</button>
+</div><span class="source" id="source"></span>
+</div>
+<section class="bench" aria-label="Matched spin trajectories">
+<div class="twins">
+<article>
+<div class="spin"><h2>Singlet</h2><small>Spin 0</small></div>
+<canvas id="left" aria-label="Singlet trajectory, drag to rotate both views"></canvas>
+<div class="readouts"><div><span>Distance</span><b id="l-distance"></b></div><div><span>Bond index</span><b id="l-index"></b></div></div>
+</article>
+<article>
+<div class="spin"><h2>Triplet</h2><small>Spin 1</small></div>
+<canvas id="right" aria-label="Triplet trajectory, drag to rotate both views"></canvas>
+<div class="readouts"><div><span>Distance</span><b id="r-distance"></b></div><div><span>Bond index</span><b id="r-index"></b></div></div>
+</article>
+</div>
+<div class="keyRow"><div class="atoms"><span>Carbon</span><span>Hydrogen</span><span id="tracked">Measured pair</span></div><div class="view"><span>Drag to rotate</span><button id="reset">Reset view</button></div></div>
+<div class="playrow"><button id="toggle">Play</button><input type="range" id="frame" aria-label="Time in femtoseconds" value="0" min="0" step="1" max="1600"><output for="frame" id="clock"></output></div>
+</section>
+<div class="row wrap instrument">
+<div><h2 id="chartTitle">Electronic bond index</h2><div class="caption" id="range"></div></div>
+<div class="row"><select id="quantity" aria-label="Plot"><option value="index">Bond index</option><option value="distance">Distance</option><option value="drift">Energy drift</option></select><button id="peak">Peak index</button><button id="csv" title="Download rounded data for both spin states">CSV ↓</button></div>
+</div>
+<canvas id="series" aria-label="Select a time on the graph to inspect these frames"></canvas>
+<div class="plotLeg"><span>Singlet</span><span>Triplet</span><span id="refine">Singlet at half step</span><span id="fit">Learned potential</span></div>
+<div class="explain details">
+<div><h2 id="observation">What happened</h2><p id="result"></p><p id="control"></p><p id="correlated"></p></div>
+<div><h2>What the index means</h2><p>The Wiberg index measures how much electron density the atoms share. Values near zero suggest little sharing. A value near one can indicate single-bond character. It cannot tell us how long a molecule will survive.</p>
+<p>The dashed line measures separation. The spheres mark saved nuclear coordinates. Both panels use the same scale, with atom sizes exaggerated for visibility.</p></div>
+</div>
+<details id="extended" class="results" hidden>
+<summary>Follow the hydrogen singlet for a full picosecond</summary>
+<p>We restarted the same incoming pair from 8 Å using CPU quantum forces. Each point is a saved step. A rising distance can interrupt the contact test while the atoms still share electrons.</p>
+<div class="row wrap instrument"><h2 id="longValue"></h2>
+<div class="row"><select id="longMetric" aria-label="Full picosecond plot"><option value="index">Bond index</option><option value="distance">Distance</option><option value="drift">Energy drift</option></select><button id="longCsv" title="Download 1 ps of singlet measurements">CSV ↓</button></div></div>
+<canvas id="history" aria-label="One picosecond of hydrogen singlet motion"></canvas>
+<div class="row sweep"><span>0 fs</span><input type="range" id="longStep" aria-label="Inspect time during the full picosecond" min="0" max="5000" value="5000" step="1"><span>1,000 fs</span></div>
+</details>
+<section class="results">
+<div class="eyebrow">Before the quantum calculation</div>
+<h2>Which encounters stayed close?</h2>
+<p class="lead">The <a href="/projects/origins/time">one-hour gas model</a> supplied the reactants and temperature. We sampled fresh incoming pairs and followed each separately for up to 1.5 ps with a learned force model. Each row includes 512 trials. A close approach alone cannot establish a bond.</p>
+<div class="dataWrap"><table><thead><tr><th>Reactants</th><th>Complete</th><th>Below 2.5 Å</th><th>Contact ≥50 fs</th><th>Stopped</th></tr></thead><tbody id="screen"></tbody></table></div>
+<p class="caption">The 50 fs test uses element-specific covalent radii. Each count includes a trial once. Stopped trials crossed a short-distance guard and are excluded from both contact counts. These samples cannot give atmospheric yields.</p>
+<p id="sensitivity"></p>
+<p>A separate energy check challenged all three methane and hydroxyl paths we examined. At one point on each path, the potential energy exceeded all the energy available at launch. Adding more basis functions reduced the excess from 0.28–0.43 eV to 0.10–0.28 eV. It remained positive in every case.</p>
+</section>
+<section class="results" id="parcel" hidden>
+<div class="eyebrow">The original gas volume</div>
+<h2>What did the 138,681 atoms do?</h2>
+<p class="lead">We replayed the <a href="/projects/origins/long">whole gas box</a> and recovered all eight molecular pairs that came within 2.5 Å. The largest coupled-cluster bond index between the nearest atoms was 0.147, for two water molecules. None of the eight checks showed convincing new covalent bonding.</p>
+<details><summary>Inspect all eight pairs</summary>
+<div class="dataWrap"><table><thead><tr><th>Pair</th><th>Time (fs)</th><th>Gap (Å)</th><th>UHF max</th><th>CCSD</th></tr></thead><tbody id="actual"></tbody></table></div>
+<p class="caption">UHF max is the highest intermolecular Wiberg index from unrestricted Hartree–Fock. CCSD gives an independent coupled-cluster index for the closest two atoms. Neighbouring molecules are omitted from both electronic calculations.</p></details>
+</section>
+<div class="explain">
+<div><h2>How the models connect</h2><p>The gas calculation supplies the time intervals when both reactants exist. A random draw sets the incident speed, offset, orientation and internal motion. Only selected encounters get independent electronic trajectories. No product is prescribed.</p></div>
+<div><h2>Limits of the test</h2><p>The quantum runs use classical nuclei and two active electrons in two orbitals. They omit changes of spin, the surrounding gas and radiative cooling. No stable product or sign of life can be inferred from a brief contact.</p>
+<a href="https://github.com/mayur-samrutwar/origins/tree/main/evidence/encounters/quantum" class="textbtn">Full precision trajectories ↗</a></div>
+</div>
+</main>
+<script>/*CODE*/</script>
+</body></html>

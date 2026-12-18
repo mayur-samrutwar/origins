@@ -1,0 +1,32 @@
+{
+  "pyscf": "2.15.0",
+  "basis": "cc-pVDZ",
+  "mode": "direct-singlet",
+  "method": "RCCSD",
+  "cases": [
+    {
+      "trajectory": "direct-singlet",
+      "cutoff_A": 1.55,
+      "frames": [
+        {
+          "frame": 1826,
+          "time_fs": 365.20000000000005,
+          "atoms": [
+            0,
+            4
+          ],
+          "r_A": 1.5470342749397654,
+          "kinetic_eV": 3.37975896051571,
+          "frame_sha256": "8e8e467103452d19a53d7f7fd59972e83b76279cdc4b571a91f9a76449579605",
+          "hf_Eh": -79.20921715477851,
+          "S2_HF": 0.0,
+          "ccsd_Eh": -79.55094053601496,
+          "core_orbitals": 2,
+          "t1_norm": 0.022245737789929495,
+          "ccsd_W": 1.0278664188124302,
+          "trajectory_W": 1.0847919600685074
+        }
+      ]
+    }
+  ]
+}

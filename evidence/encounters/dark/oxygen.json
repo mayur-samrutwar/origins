@@ -1,0 +1,18 @@
+{
+  "pair": [
+    "CH3",
+    "O"
+  ],
+  "key": "oxygen",
+  "trials": 0,
+  "requested": 512,
+  "seed": 420,
+  "radius_A": 8.0,
+  "temperature_K": 290.5,
+  "pair_seconds": 0.0,
+  "seconds": 3600.0,
+  "events_sha256": "7cde9f559b32258811e4119ce494bd99dbd138d4e057f41d07cc80d6930c4f95",
+  "summary_sha256": "64bc1c58fd26346033520385f34bc3969c53ddaf76c4648d6e37844d9424e1f0",
+  "modes_sha256": "bd8321921a9ff2dfe6d3e4343e31fdbe790fdf788ab57a1cb24530eded3001bf",
+  "numpy": "2.5.5"
+}
