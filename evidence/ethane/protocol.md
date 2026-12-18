@@ -1,0 +1,19 @@
+# Methyl recombination benchmark 1
+
+**Decision before looking at pointwise outcomes.** Can an isolated-molecule calculation plus a statistical collision model predict the measured rate of ethane formation across pressures and temperatures? We fix all model choices and predictions here. No pressure, temperature or measured rate is used to fit a parameter. We already know the chemistry, some published trends, the Cody points and a high-pressure fit. This is a prospective comparison against a historical table with known conditions, without a claim of full blindness.
+
+## Target and scoring
+
+- Use the [pinned MESMER example](https://raw.githubusercontent.com/MESMER-kinetics/MESMER-code/1690b7c2744d17c9cacd3994717ef1f1e8fa6c3f/examples/2Methyl_to_Ethane/CH3_CH3_to_C2H6.xml) as a secondary compilation. Its SHA-256 is `d9e36cda84497a4937f6b002016ae33dd69337c37639efe076b5a67290424fc8`. Only temperature, pressure, species and bath metadata enter forecasts. Neither the source model nor its parameters enter the calculation.
+- Primary set includes **all 11 active rows in 100–1,000 K**, He at 305, 515 and 715 K. Exclude the 18 active rows above 1,000 K. Report all 171 inactive entries in four specific XML comment blocks separately by table as diagnostics. Their inclusion in a comment is not evidence of data quality. PPCC means particles per cubic centimeter. Use ideal-gas pressure and 101325/760 Pa per Torr.
+- Use event coefficients in cm³ molecule⁻¹ s⁻¹. Ethane production is k[CH₃]². Loss of methyl to that channel is twice this. Use the tabulated association coefficient as given. No fitted scale, factor of two adjustment, dropped outliers or pressure interpolation.
+- The strict benchmark passes only if **every primary prediction lies within the supplied error band** and the numerical checks pass. Use absolute errors as supplied with the rates. If bands or conventions cannot be established, leave the decision unverified. No statistical confidence level is assumed. Report signed ratios, geometric mean fold error exp(mean(|ln(predicted / observed)|)), within-factor-two count and pressure response by temperature. Compare the published-rate gas network separately. Avoid pooling inactive and active rows. Earlier reference cases and extrapolated limits remain separate.
+- Check primary rates with 5 vs 10 cm⁻¹ grains and 48 vs 40 kT cutoffs, each separately, requiring <5% change. Check repeated-pressure acceleration against direct solutions to relative error <10⁻⁶. Report sensitivity to the electronic method independently of numerical checks. No changes to this forecast in response to the score.
+
+## Model fixed for this test
+
+`ethane_inputs.py` calculates isolated methyl and staggered ethane minima, vibrations, electronic energies and response properties. The locked well depth uses frozen-core CCSD(T)/cc-pVDZ electronic energies and unscaled MP2/cc-pVDZ harmonic zero-point energies. The main finite-difference step is 0.002 Å. `ethane_model.py` uses isotropic dispersion capture, singlet fraction 1/4, unordered pair factor 1/2, unit capture efficiency on the reactive surface, statistical dissociation from detailed balance and reversible redistribution of one pair of internal quadratic momenta on each bath collision. Default settings use 10 cm⁻¹ grains and a 40 kT excess-energy window.
+
+“Stabilized” here means first passage below the two-radical energy threshold before breakup. High-energy leakage counts as failure. Molecular structure and the possible channel are supplied. Capture and energy transfer are approximations. There is no permanent-product, trajectory, atmospheric or biological inference.
+
+From the repository root with the pinned requirements installed, regenerate into a new file with `python ethane_forecast.py /path/to/CH3_CH3_to_C2H6.xml /tmp/forecast.json`. The committed [forecast](forecast.json) includes input hashes and per-temperature checks.
