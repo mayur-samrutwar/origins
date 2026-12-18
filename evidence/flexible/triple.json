@@ -1,0 +1,74 @@
+[
+  {
+    "id": "292-pass-2-approach-3.60",
+    "cc_A": 3.5981637290174713,
+    "predicted_eV": 0.009850328424742885,
+    "aug_cc_pvdz_eV": 0.0056639459236668315,
+    "aug_cc_pvtz_eV": -9.424800402616757e-05,
+    "basis_change_eV": -0.005758193927692999,
+    "interpolation_error_eV": 0.004186382501076054
+  },
+  {
+    "id": "292-pass-2-approach-3.10",
+    "cc_A": 3.099833174613061,
+    "predicted_eV": 0.044221161423631486,
+    "aug_cc_pvdz_eV": 0.03621055033490244,
+    "aug_cc_pvtz_eV": 0.013839705975973761,
+    "basis_change_eV": -0.02237084435892868,
+    "interpolation_error_eV": 0.008010611088729046
+  },
+  {
+    "id": "298-pass-88-approach-3.60",
+    "cc_A": 3.599018562270186,
+    "predicted_eV": -0.05467670359743047,
+    "aug_cc_pvdz_eV": -0.05738966275371996,
+    "aug_cc_pvtz_eV": -0.060873299254166444,
+    "basis_change_eV": -0.003483636500446481,
+    "interpolation_error_eV": 0.002712959156289489
+  },
+  {
+    "id": "298-pass-88-approach-3.10",
+    "cc_A": 3.0957113294477634,
+    "predicted_eV": -0.19669412965271282,
+    "aug_cc_pvdz_eV": -0.23510390165155615,
+    "aug_cc_pvtz_eV": -0.2443475681896324,
+    "basis_change_eV": -0.009243666538076262,
+    "interpolation_error_eV": 0.03840977199884332
+  },
+  {
+    "id": "500-pass-133-approach-3.60",
+    "cc_A": 3.597334775621377,
+    "predicted_eV": 0.024357481127875384,
+    "aug_cc_pvdz_eV": 0.042507348074707234,
+    "aug_cc_pvtz_eV": 0.030174541698303286,
+    "basis_change_eV": -0.012332806376403948,
+    "interpolation_error_eV": -0.01814986694683185
+  },
+  {
+    "id": "500-pass-133-approach-3.10",
+    "cc_A": 3.099948661486499,
+    "predicted_eV": -0.24465204514949504,
+    "aug_cc_pvdz_eV": -0.2813069392488752,
+    "aug_cc_pvtz_eV": -0.29001327663680654,
+    "basis_change_eV": -0.008706337387931362,
+    "interpolation_error_eV": 0.036654894099380136
+  },
+  {
+    "id": "714-pass-219-approach-3.60",
+    "cc_A": 3.595981922028587,
+    "predicted_eV": -0.02937466579599389,
+    "aug_cc_pvdz_eV": -0.026571318408257903,
+    "aug_cc_pvtz_eV": -0.030666873925122,
+    "basis_change_eV": -0.004095555516864097,
+    "interpolation_error_eV": -0.002803347387735987
+  },
+  {
+    "id": "714-pass-219-approach-3.10",
+    "cc_A": 3.0995901089012623,
+    "predicted_eV": -0.2022528124132234,
+    "aug_cc_pvdz_eV": -0.21249100716567326,
+    "aug_cc_pvtz_eV": -0.2253091880364527,
+    "basis_change_eV": -0.012818180870779433,
+    "interpolation_error_eV": 0.010238194752449858
+  }
+]
