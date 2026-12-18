@@ -70,7 +70,7 @@ def expected(extra=()):
         yield from jobs("main", extra)
 
 
-def validate(records, extra=()):
+def validate(records, extra=(), *, plan=None):
     table = {}
     digest = hashlib.sha256(MONOMER.read_bytes()).hexdigest()
     for r in records:
@@ -84,7 +84,7 @@ def validate(records, extra=()):
             ):
                 raise ValueError(f"Invalid electronic state at {idx}")
         table[idx] = r
-    planned = list(expected(extra))
+    planned = list(expected(extra) if plan is None else plan)
     if len(planned) != len(table):
         raise ValueError("Grid incomplete or unexpected records")
     for p in planned:
@@ -242,11 +242,20 @@ if __name__ == "__main__":
     run = sub.add_parser("run")
     run.add_argument("--temperature", type=float, required=True)
     run.add_argument("--torr", type=float, nargs="+", required=True)
+    run.add_argument(
+        "--refined", action="store_true", help="Use the post-score 256-orientation grid"
+    )
     args = parser.parse_args()
     if args.command == "pack":
         pack(args.folder, args.out, args.extra)
     else:
-        model = CaptureModel(surface(load()), molecules(), args.temperature)
+        if args.refined:
+            from capture_extension import extended, grid
+
+            view = grid(extended())
+        else:
+            view = surface(load())
+        model = CaptureModel(view, molecules(), args.temperature)
         print("torr,high_cm3_molecule_s,rate_cm3_molecule_s,conditional")
         for p in args.torr:
             result = model.rate(torr * p, "He", fast=len(args.torr) >= 8)

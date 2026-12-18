@@ -1,0 +1,14 @@
+{
+  "device": "Apple M3 Pro",
+  "n": 18432,
+  "seed": 441677,
+  "input_sha256": "4b7f62ba223287d7e295cf4c6f1baeb9aa1277c9ba3a0205fdd722b537dcc94f",
+  "n_rechecked": 43,
+  "metal_disagreements": 0,
+  "hybrid_disagreements": 0,
+  "unresolved": 1,
+  "crossings": 659,
+  "hybrid_s": 0.21177887497469783,
+  "cpu_s": 10.890480665955693,
+  "speedup": 51.423829063483446
+}

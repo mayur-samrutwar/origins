@@ -1,0 +1,11 @@
+# Rotational energy transfer in a single helium encounter
+
+This exploratory check follows the Stage 2 capture calculation. It leaves both association benchmarks unchanged. The 64 interpolation checks and a pilot integration are already known. Production uses a different random sample from the GPU pilot.
+
+We ask how often one freely scattered helium atom takes more than the specified excess energy from an isolated rigid ethane rotor. The test isolates one assumption behind the statistical collision model. It excludes direct vibrational energy transfer, bond stretching, fragmentation during the collision and repeat encounters. The internal vibrational energy affects the distribution of rotational states only. A positive result here is insufficient to establish ethane survival.
+
+- Sample 16,384 incoming encounters for each combination of 305, 515 and 715 K with excess grains 8, 24 and 48 on the 10 cm⁻¹ grid. Seed 602729. Include all draws, sample uniform incoming area out to the 10 Å launch sphere and use the relative Maxwell flux distribution. Draw the three angular momenta at the same total internal energy using the Stage 1 vibrational state counts. No preference for cooling or heating.
+- Use the counterpoise-corrected frozen-core MP2/aug-cc-pVDZ interaction of He with the Stage 1 staggered geometry. Model the relative and rotational forces from 595 electronic points with symmetry and radial splines. Keep the 64 additional points for interpolation checks. Check density fitting with four conventional MP2 differences. Switch the tail smoothly to zero between 8.5 and 10 Å.
+- Stop at outward exit, a distance below the sampled range of 2.15 Å, or 12 ps. Count unfinished and out-of-domain paths separately and bound their influence by assigning none and then all as successes. Count a crossing when lost rotational energy exceeds (grain + 0.5) times the grid spacing.
+- Compare the resulting area times mean speed times crossing fraction to the Stage 1 collision frequency per number density times its single-collision crossing probability at the same grain. Report sampling error separately from physical and numerical limitations.
+- Use 0.5 fs CPU double precision as the reference. Replay all cases on Metal and check the CPU reference at 0.25 fs. Keep the per-path outputs. No refitting or automatic replacement of the helium model.

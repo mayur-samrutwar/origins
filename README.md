@@ -6,6 +6,7 @@ Explore possible early Earth atmospheres, sunlight and lightning.
 
 ## Results
 
+- [Methyl orientation](CAPTURE.md) — The temperature trend improved, but all 11 rates were too low. A separate [helium test](HELIUM.md) tracked energy transfer in 147,456 collisions.
 - [Ethane benchmark](ETHANE.md) — The unfitted model overpredicted all 11 helium measurements by 11–49%. **One** prediction fell within the reported error band.
 - [Gas cooling](BATH.md) — 512 gas samples around two selected incoming pairs. **No stabilization confirmed.** The learned potential missed the sign of one interaction energy.
 - [Electronic checks](ENCOUNTERS.md) — The gas model supplied reactants for 2,048 independent encounters. Two selected singlet trajectories showed transient C–H and C–C bonding. Both matched triplets stayed apart. No stable product was established.
