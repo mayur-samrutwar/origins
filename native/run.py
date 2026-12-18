@@ -11,6 +11,7 @@ import numpy as np
 
 from metal import CONV, HCNO, KB, MASS, Engine
 from parcel import SCENARIOS, prepare
+from restart import load_checkpoint, restore_monitor, save_checkpoint
 
 RADII = np.array([0.31, 0.76, 0.71, 0.66])
 SUM = RADII[None, :] + RADII[:, None]
@@ -157,12 +158,37 @@ def simulate(
     dense=False,
     thermal=False,
     h2_fci=False,
+    memo=False,
+    tile=16384,
+    checkpoint=0,
+    resume=None,
 ):
+    if checkpoint < 0:
+        raise ValueError("Expected a nonnegative checkpoint interval")
+    first = 0
+    prefix = b""
+    if resume is not None:
+        saved, prefix, state, x, v, force = load_checkpoint(resume)
+        meta = saved["meta"]
+        first = saved["step"] + 1
+        if steps < first:
+            raise ValueError("Specify a total step count beyond the checkpoint")
+        tile = meta["tile_rows"]
+        memo = meta["nitrogen_cache"]
+        dense = not meta["dimer_compression"]
+        rebuild = meta["always_rebuild"]
+        molecules = meta["molecules"]
+        dt = meta["dt_fs"]
+    if memo and dense:
+        raise ValueError("Radius reuse requires isolated dimer symmetry")
     if steps < 1 or not 0 < dt <= 0.25:
         raise ValueError("Use a positive step count and a timestep up to 0.25 fs")
     out.mkdir(parents=True, exist_ok=False)
-    meta, state = prepare(scenario, molecules, seed, thermal, h2_fci)
-    x, v, sp, ids = [state[k] for k in ("x", "v", "species", "molecule")]
+    if not first:
+        meta, state = prepare(scenario, molecules, seed, thermal, h2_fci)
+        x, v = state["x"], state["v"]
+        force = np.zeros_like(x)
+    sp, ids = state["species"], state["molecule"]
     mass = MASS[sp, None]
     molmass = np.bincount(ids, weights=mass[:, 0])[:, None]
     inv = 0.5 * dt * CONV / mass
@@ -170,40 +196,67 @@ def simulate(
     mon = Monitor(sp, ids, state["bonds"], dt)
     meta.update(
         dt_fs=dt,
+        nitrogen_cache=memo,
+        tile_rows=tile,
         planned_steps=steps,
         force_members=8,
         always_rebuild=rebuild,
         dimer_compression=not dense,
-        initial_sha256=fingerprint(sp, ids, x, v),
+        initial_sha256=fingerprint(sp, ids, state["x"], state["v"]),
+        checkpoint_interval=checkpoint,
     )
     print(
         json.dumps({k: meta[k] for k in ("scenario", "molecules", "atoms", "counts", "box_A")}),
         flush=True,
     )
     np.savez_compressed(out / "initial.npz", **state)
+    if first:
+        (out / "trace.csv").write_bytes(prefix)
+        restore_monitor(mon, saved["monitor"])
+        meta["resumed_steps"] = meta.get("resumed_steps", []) + [first - 1]
     interval = max(1, round(10 / dt))
     peak_drift = peak_spread = peak_momentum = gpu_s = 0.0
     peak_atom = peak_step = 0
     max_inter = 0
     sizes = np.bincount(ids)
     intra = int((sizes * (sizes - 1)).sum() // 2)
-    with Engine(weights, sp, box, compress=not dense) as eng, (out / "trace.csv").open("w") as log:
-        meta.update(device=eng.device, weights_sha256=eng.sha)
-        writer = csv.writer(log, lineterminator="\n")
-        writer.writerow(
-            [
-                "step",
-                "fs",
-                "potential_offset_eV",
-                "kinetic_eV",
-                "drift_eV_atom",
-                "translation_K",
-                "maximum_force_spread_eV_A",
-                "cross_edges_lower_bound",
-            ]
+    hits = 0
+    prior_elapsed = 0.0
+    prior_rebuilds = 0
+    if first:
+        stats = saved["stats"]
+        prior_elapsed, prior_rebuilds = stats["elapsed"], stats["rebuilds"]
+        peak_drift, peak_spread, peak_momentum, gpu_s = stats["peaks"]
+        peak_atom, peak_step, max_inter, hits = stats["counts"]
+        initial_k, initial_e = stats["energy"]
+    start = time.perf_counter()
+    with (
+        Engine(weights, sp, box, compress=not dense, memo=memo, tile=tile) as eng,
+        (out / "trace.csv").open("a" if first else "w") as log,
+    ):
+        if first and (eng.sha != meta["weights_sha256"] or eng.device != meta["device"]):
+            raise ValueError("Require the same force models and device as the checkpoint")
+        meta.update(
+            device=eng.device,
+            weights_sha256=eng.sha,
+            engine_setup_s=meta.get("engine_setup_s", 0.0) + time.perf_counter() - start,
         )
-        force = np.zeros_like(x)
-        for step in range(steps + 1):
+        writer = csv.writer(log, lineterminator="\n")
+        if not first:
+            writer.writerow(
+                [
+                    "step",
+                    "fs",
+                    "potential_offset_eV",
+                    "kinetic_eV",
+                    "drift_eV_atom",
+                    "translation_K",
+                    "maximum_force_spread_eV_A",
+                    "cross_edges_lower_bound",
+                ]
+            )
+        tic = time.perf_counter()
+        for step in range(first, steps + 1):
             if step:
                 v += inv * force
                 x += dt * v
@@ -213,6 +266,7 @@ def simulate(
                 tic = time.perf_counter()
             else:
                 gpu_s += eng.timing[0]
+            hits += int(eng.timing[4])
             force = forces.mean(axis=0)
             if step:
                 v += inv * force
@@ -264,7 +318,17 @@ def simulate(
                     np.savez_compressed(out / f"frame_{step:07d}.npz", x=x, v=v)
             if mon.outside:
                 break
-        elapsed = time.perf_counter() - tic
+            if checkpoint and (step == steps or (step and step % checkpoint == 0)):
+                log.flush()
+                stats = dict(
+                    elapsed=prior_elapsed + time.perf_counter() - tic,
+                    rebuilds=prior_rebuilds + int(eng.timing[2]),
+                    peaks=[peak_drift, peak_spread, peak_momentum, float(gpu_s)],
+                    counts=[peak_atom, peak_step, max_inter, hits],
+                    energy=[initial_k, initial_e],
+                )
+                save_checkpoint(out, meta, mon, step, stats, x, v, force)
+        elapsed = prior_elapsed + time.perf_counter() - tic
         meta.update(
             steps=step,
             duration_fs=step * dt,
@@ -276,8 +340,9 @@ def simulate(
             spread_peak_atom=peak_atom,
             spread_peak_step=peak_step,
             peak_cross_edges_lower_bound=max_inter,
-            rebuilds=int(eng.timing[2]),
+            rebuilds=prior_rebuilds + int(eng.timing[2]),
             elapsed_s=elapsed,
+            cached_pair_evaluations=hits,
             gpu_s=float(gpu_s),
             atom_steps_s=step * len(sp) / elapsed,
             **mon.report(),
@@ -309,6 +374,18 @@ if __name__ == "__main__":
     p.add_argument("weights", type=Path)
     p.add_argument("out", type=Path)
     source = p.add_mutually_exclusive_group()
+    source.add_argument(
+        "--resume",
+        type=Path,
+        help="Previous run folder. Restore conditions, solver and monitor. --steps is the new total.",
+    )
+    p.add_argument(
+        "--checkpoint",
+        type=int,
+        default=0,
+        metavar="STEPS",
+        help="Atomically save a restart point every STEPS and at completion",
+    )
     source.add_argument("--scenario", choices=SCENARIOS, default="impulse")
     source.add_argument(
         "--cell", type=Path, help="Exported planet.py population, sampled at local temperature"
@@ -322,6 +399,18 @@ if __name__ == "__main__":
     p.add_argument("--thermal", action="store_true", help="Sample local classical harmonic modes")
     p.add_argument(
         "--h2-fci", action="store_true", help="Use an electronic H2 energy curve with --thermal"
+    )
+    p.add_argument(
+        "--memo",
+        action="store_true",
+        help="Reuse exact binary32 radial network results for isolated N-N pairs",
+    )
+    p.add_argument(
+        "--tile",
+        type=int,
+        default=16384,
+        choices=[1024, 2048, 4096, 8192, 16384, 32768],
+        help="Maximum GPU matrix rows per block",
     )
     p.add_argument("--save", action="store_true")
     options = vars(p.parse_args())

@@ -1,0 +1,20 @@
+{
+  "atoms": 1083,
+  "duration_fs": 1000.0,
+  "comparisons": [
+    {
+      "coarse_fs": 0.2,
+      "fine_fs": 0.1,
+      "rms_distance_A": 0.001537041816158735,
+      "maximum_distance_A": 0.02527872334903424,
+      "peak_drift_ratio": 3.983938448942003
+    },
+    {
+      "coarse_fs": 0.1,
+      "fine_fs": 0.05,
+      "rms_distance_A": 0.00039149551010327766,
+      "maximum_distance_A": 0.007227998804045564,
+      "peak_drift_ratio": 3.479873482424983
+    }
+  ]
+}

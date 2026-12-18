@@ -112,9 +112,12 @@ kernel void chain(device float *x [[buffer(0)]], device const float *slope [[buf
                   uint index [[thread_position_in_grid]]) {
     x[index] *= slope[index];
 }
+struct ReadShape {
+    uint width, n, stride, offset;
+};
 kernel void readout(device float *x [[buffer(0)]], device const float *slope [[buffer(1)]],
                     device const float *weights [[buffer(2)]], device const float *bias [[buffer(3)]],
-                    device float *e [[buffer(4)]], constant Shape &shape [[buffer(5)]],
+                    device float *e [[buffer(4)]], constant ReadShape &shape [[buffer(5)]],
                     uint index [[thread_position_in_grid]]) {
     uint row = index / 32, lane = index % 32, net = row / shape.n;
     float val = 0;
@@ -126,5 +129,64 @@ kernel void readout(device float *x [[buffer(0)]], device const float *slope [[b
     }
     float total = simd_sum(val);
     if (lane == 0)
-        e[row] = total + bias[net];
+        e[net * shape.stride + shape.offset + row % shape.n] = total + bias[net];
+}
+
+inline float radial(float r, float shift) {
+    return .25f * exp(-65.7f * square(r - shift)) * cutoff(r, 5.2f);
+}
+inline float radialDerivative(float r, float dr, float grad) {
+    return grad * .25f * exp(-65.7f * dr * dr) * (dc(r, 5.2f) - 131.4f * dr * cutoff(r, 5.2f));
+}
+// Reuse exactly the same radial features and derivatives for an isolated N-N
+// environment. The table key is the full binary32 bit pattern of length(e.xyz).
+// The band includes every binary32 radius in [1.0390625, 1.1640625).
+constant uint firstRadius = 0x3f850000u;
+constant uint radiusCount = 1u << 20;
+struct Band { uint base, n, m, stride; };
+kernel void radialInputs(device float *x [[buffer(0)]], constant Band &b [[buffer(1)]],
+                         uint index [[thread_position_in_grid]]) {
+    uint lane = index % 32, i = index / 32;
+    float r = as_type<float>(firstRadius + b.base + i);
+    float v = radial(r, .5f + .146875f * lane);
+    for (uint k = 0; k < b.m; k++) {
+        uint at = (k * b.n + i) * 448 + lane;
+        for (uint j = 0; j < 14; j++)
+            x[at + 32 * j] = j == 2 ? v : 0.f;
+    }
+}
+kernel void radialOutputs(device const float *grad [[buffer(0)]],
+                          device const float *energy [[buffer(1)]],
+                          device float *deriv [[buffer(2)]], device float *potential [[buffer(3)]],
+                          constant Band &b [[buffer(4)]], uint index [[thread_position_in_grid]]) {
+    uint lane = index % 32, row = index / 32, k = row / b.n, i = row % b.n;
+    uint slot = (b.base + i) * b.m + k;
+    float r = as_type<float>(firstRadius + b.base + i);
+    float g = radialDerivative(r, r - (.5f + .146875f * lane), grad[row * 448 + 64 + lane]);
+    // For lane >= 16 the exponent is below -186 throughout the band.
+    // Verify zero at construction and fail closed on any discrepancy.
+    if (lane < 16)
+        deriv[slot * 16 + lane] = g;
+    bool failed = simd_any((lane >= 16 && g != 0.f) || !isfinite(g));
+    if (!lane)
+        potential[slot] = failed ? NAN : energy[k * b.stride + i];
+}
+kernel void radialLookup(device const float4 *displacement [[buffer(0)]],
+                         device const float *deriv [[buffer(1)]],
+                         device const float *potential [[buffer(2)]],
+                         device float4 *out [[buffer(3)]], constant uint &m [[buffer(4)]],
+                         uint index [[thread_position_in_grid]]) {
+    uint lane = index % 32, row = index / 32;
+    float3 v = displacement[row / m].xyz;
+    float r = length(v);
+    uint key = as_type<uint>(r) - firstRadius;
+    if (key >= radiusCount) {
+        if (!lane) out[row] = float4(NAN);
+        return;
+    }
+    uint slot = key * m + row % m;
+    float g = lane < 16 ? deriv[slot * 16 + lane] : 0.f;
+    float3 total = simd_sum((v / r) * g);
+    if (!lane)
+        out[row] = float4(total, potential[slot]);
 }

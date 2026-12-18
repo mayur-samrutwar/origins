@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origins · One hour of gas chemistry</title>
+<meta name="description" content="Inspect an hour of stochastic gas chemistry in a one-nanolitre sample and compare 32 independent starts.">
+<style>/*STYLE*/</style></head>
+<body>
+<header><div class="row shell">
+<!--brand-->
+<nav aria-label="Origins"><a href="/projects/origins/atmosphere">Atmosphere</a><a href="/projects/origins/long">Gas volume</a><a href="/projects/origins">Collision lab</a><a href="/projects/origins/batch">Batch runs</a><a href="/projects/origins/study">Study</a><a href="https://github.com/mayur-samrutwar/origins">GitHub ↗</a></nav>
+<a class="rightnote" href="/projects">← mrsr.in</a>
+</div></header>
+<main class="shell">
+<div class="title"><div><div class="eyebrow">Early Earth &nbsp; / &nbsp; Reaction kinetics</div>
+<h1>One hour in a nanolitre of gas</h1></div>
+<a class="tag" href="https://github.com/mayur-samrutwar/origins/blob/main/TIMESCALES.md">Methods &amp; data ↗</a></div>
+<p class="lead">About 50 trillion atoms, tracked as populations in a well-mixed cube 100 µm across. The model samples when known reactions occur. The separate <a href="/projects/origins/long">one-picosecond GPU run</a> follows individual atoms.</p>
+<noscript>This view requires JavaScript. <a href="https://github.com/mayur-samrutwar/origins/tree/main/evidence/long">Open the results</a>.</noscript>
+<div class="cases" role="group" aria-label="Saved run">
+<button data-run="hour" aria-pressed="true">Steady sunlight</button><button data-run="dark" aria-pressed="false">No sunlight</button>
+</div>
+<div class="numbers">
+<div><span>Elapsed time</span><b id="clock"></b></div>
+<div><span>All reaction events</span><b id="total"></b></div>
+<div><span>Direct UV breakups</span><b id="breakups"></b></div>
+</div>
+<div class="world">
+<section class="heat">
+<div class="row"><h2>Molecules present</h2><select id="gas" aria-label="Molecule to plot"><option>Ethane</option><option>Formaldehyde</option><option>Methanol</option><option>Carbon monoxide</option><option>Hydrogen</option></select></div>
+<div class="sub">Saved counts at one-minute intervals · one trial</div>
+<canvas id="line" aria-label="Molecules present over 60 minutes. Move the time slider for exact counts."></canvas>
+<div class="row"><label for="minute">Inspect time</label><output for="minute" id="value"></output></div>
+<input type="range" min="0" max="60" value="60" id="minute">
+</section>
+<section class="card probe">
+<h2>At the selected time</h2>
+<dl id="state" aria-live="polite"></dl>
+<p class="caption" id="desc"></p>
+<a id="eventLink" class="textbtn" href="https://github.com/mayur-samrutwar/origins/tree/main/evidence/long/hour">View event log ↗</a>
+</section>
+</div>
+<section class="trials">
+<h2 id="heading">After one hour</h2>
+<p>Each dot represents one of 32 trials per condition. The numbers show the median and the observed range. The chart above shows just the first trial for each light setting.</p>
+<div id="dist"></div>
+</section>
+<section class="explain">
+<div><h2>Where the carbon comes from</h2>
+<p>The assumed gas starts with 1.65 parts per million of methane. UV can split water, producing OH radicals that react with methane. The reaction list allows two methyl radicals to combine into ethane. Removing local methane while keeping the same light field gave zero ethane in all 32 trials.</p></div>
+<div><h2>What the experiment tests</h2>
+<p>The gas starts at 290.5 K and 0.944 bar in the <a href="/projects/origins/atmosphere">0.5 km layer</a>. Temperature and illumination stay fixed during each trial. Rates come from a published network. No reaction is guaranteed. These trials cannot discover a new pathway or establish the presence of life.</p></div>
+</section>
+</main><script>/*CODE*/</script></body></html>

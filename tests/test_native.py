@@ -16,6 +16,7 @@ from audit import gas_scale, hydrogen_sensitivity, uv_check
 from metal import CONTACT, MASS
 from parcel import apportion, atmosphere, prepare
 from run import SUM, Monitor
+from timestep import compare
 
 
 class ParcelTests(unittest.TestCase):
@@ -171,6 +172,37 @@ class ParcelTests(unittest.TestCase):
     def test_saved_projection(self):
         self.check_projection(NATIVE / "results/rich", 0.006)
         self.check_projection(NATIVE.parent / "evidence/planet/large-gpu", 0.01)
+        self.check_projection(NATIVE.parent / "evidence/long/parcel", 0.011)
+
+    def test_shrinking_steps(self):
+        folder = NATIVE.parent / "evidence/long"
+        runs = [folder / name for name in ("coarse", "fine", "quarter")]
+        result = compare(runs)
+        self.assertEqual(result["atoms"], 1083)
+        self.assertEqual(result["duration_fs"], 1000.0)
+        coarse, fine = result["comparisons"]
+        self.assertLess(coarse["rms_distance_A"], 0.002)
+        self.assertLess(fine["rms_distance_A"], coarse["rms_distance_A"])
+        for pair in (coarse, fine):
+            self.assertGreater(pair["peak_drift_ratio"], 3)
+        with self.assertRaises(ValueError):
+            compare(runs[::-1])
+
+    def test_larger_samples(self):
+        for name, n, steps in (("parcel", 138681, 5000), ("million", 1000000, 100)):
+            root = NATIVE.parent / "evidence/long" / name
+            record = json.loads((root / "summary.json").read_text())
+            self.assertEqual(n, record["atoms"])
+            self.assertEqual(record["checked_frames"], steps + 1)
+            self.assertEqual(record["force_members"], 8)
+            self.assertIsNone(record["outside_guard"])
+            self.assertLess(record["max_drift_over_initial_kinetic"], 1.0e-4)
+            self.assertGreater(record["cached_pair_evaluations"], 0)
+            self.assertEqual(
+                record["counts"], apportion(record["mole_fractions"], record["molecules"])
+            )
+            self.assertEqual(record["duration_fs"], steps * 0.2)
+            self.assertEqual(sum(record["element_counts"].values()), n)
 
     def check_projection(self, folder, tolerance):
         import base64

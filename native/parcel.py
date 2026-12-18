@@ -207,10 +207,12 @@ def place(names, box, rng, exclusion=2.7, internal_K=None, h2_fci=False):
 
 
 def prepare(scenario, n, seed, thermal=False, h2_fci=False):
-    if not 2 <= n <= 47500:
+    if not 2 <= n <= 500000:
         raise ValueError("Invalid gas parcel size")
     meta = atmosphere(scenario)
     counts = apportion(meta["mole_fractions"], n)
+    if sum(count * len(TEMPLATES[s][0]) for s, count in counts.items() if s in TEMPLATES) > 1000000:
+        raise ValueError("More than one million atoms in one gas volume")
     temp = meta["temperature_K"]
     box = (n * 1.380649e-23 * temp / (meta["pressure_bar"] * 1.0e5) * 1.0e30) ** (1 / 3)
     rng = np.random.default_rng(seed)

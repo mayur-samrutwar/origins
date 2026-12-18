@@ -3,13 +3,13 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 #import <MetalPerformanceShaders/MetalPerformanceShaders.h>
-#include <vector>
+#include <algorithm>
 #include <array>
 #include <cmath>
-#include <algorithm>
+#include <cstring>
 #include <stdexcept>
 #include <string>
-#include <cstring>
+#include <vector>
 using std::vector;
 using Buf = id<MTLBuffer>;
 using Pipe = id<MTLComputePipelineState>;
@@ -43,9 +43,11 @@ static void require(bool v, const char *msg) {
         throw std::runtime_error(msg);
 }
 
+constexpr unsigned Cached = 0x80000000u;
+constexpr unsigned RadiusCount = 1u << 20;
 struct Net {
     Block b;
-    unsigned capacity = 0, dim[4];
+    unsigned capacity = 0, rows = 0, scratch = 0, stride = 0, dim[4];
     MPSMatrix *x[4], *w[3];
     Buf bias[4], slope[3], last, e;
     MPSMatrixMultiplication *forward[3], *reverse[3];
@@ -53,7 +55,12 @@ struct Net {
 struct Solver {
     id<MTLDevice> dev;
     id<MTLCommandQueue> queue;
-    Pipe feat, back, act, chain, read;
+    Pipe feat, back, act, chain, read, inputs, outputs, lookup;
+    Buf radiusGrad, radiusE, displacement, memoResult;
+    vector<std::array<unsigned, 2>> isolated;
+    unsigned tile;
+    bool memo;
+
     Net nets[4]{};
     unsigned n, m;
     double box;
@@ -101,8 +108,8 @@ struct Solver {
         return op;
     }
     explicit Solver(const char *source, const unsigned *counts, unsigned members, const float *p,
-                    size_t total, double L)
-        : m(members), box(L) {
+                    size_t total, double L, unsigned block, bool cache)
+        : tile(block), memo(cache && counts[2] > 0), m(members), box(L) {
         require(L > 3 * (R + SKIN) && m >= 1 && m <= 8, "Unsupported cell length or ensemble size");
         dev = MTLCreateSystemDefaultDevice();
         require(dev != nil, "No Metal device. Run on a Mac with GPU access.");
@@ -130,9 +137,15 @@ struct Solver {
         act = kernel(@"activate");
         chain = kernel(@"chain");
         read = kernel(@"readout");
+        if (memo) {
+            inputs = kernel(@"radialInputs");
+            outputs = kernel(@"radialOutputs");
+            lookup = kernel(@"radialLookup");
+        }
         n = counts[0] + counts[1] + counts[2] + counts[3];
-        require(n > 0 && n <= 120000 && n * m <= 760000,
-                "Atom count exceeds the native allocation guard");
+        require(n > 0 && n <= 1000000, "Atom count exceeds the native allocation guard");
+        require(tile >= 1024 && tile <= 32768 && (tile & (tile - 1)) == 0,
+                "Invalid matrix block height");
         const unsigned dims[4][4] = {
             {448, 256, 192, 160}, {448, 224, 192, 160}, {448, 192, 160, 128}, {448, 192, 160, 128}};
         const float *stop = p + total;
@@ -140,10 +153,13 @@ struct Solver {
             Net &a = nets[t];
             unsigned size = counts[t];
             a.capacity = size;
-            a.b = {unsigned(type.size()), size, m, 0};
+            a.scratch = memo && t == 2 ? std::min(8192u, tile) : std::min(tile, size);
+            a.stride = std::max(size, a.scratch);
+            a.b = {unsigned(type.size()), a.scratch, m, 0};
             if (!size)
                 continue;
             type.insert(type.end(), size, t);
+            size = a.scratch;
             std::copy(dims[t], dims[t] + 4, a.dim);
             for (int k = 0; k < 4; k++) {
                 unsigned d = a.dim[k], next = k == 3 ? 1 : a.dim[k + 1];
@@ -159,7 +175,7 @@ struct Solver {
                     a.reverse[k] = gemm(size, d, next, false);
                 } else {
                     a.last = par;
-                    a.e = alloc(size_t(size) * m * 4);
+                    a.e = alloc(size_t(a.stride) * m * 4);
                 }
             }
         }
@@ -170,6 +186,11 @@ struct Solver {
         which.resize(n);
         multiplicity.resize(n);
         offsets.resize(n + 1);
+        if (memo) {
+            displacement = alloc(size_t(counts[2] / 2 + 1) * 16);
+            memoResult = alloc(size_t(counts[2] / 2 + 1) * m * 16);
+            buildTable(nets[2]);
+        }
     }
     // Rebuild before any missed pair can enter the 5.2 A interaction range.
     void rebuild(const Vec *x) {
@@ -261,6 +282,8 @@ struct Solver {
         auto src = (unsigned *)owner.contents;
         auto e = (Edge *)edges.contents;
         used = 0;
+        isolated.clear();
+        auto memoEdges = memo ? (Edge *)displacement.contents : nullptr;
         std::copy(begin, begin + n + 1, offsets.begin());
         for (Net &a : nets)
             if (a.capacity) {
@@ -276,6 +299,18 @@ struct Solver {
                         if (dimer && j < i) {
                             which[i] = which[j];
                             continue;
+                        }
+                        if (memo && dimer && type[i] == 2) {
+                            Edge v = e[start];
+                            double r2 = norm2({v.x, v.y, v.z});
+                            // Leave a generous margin for the GPU length calculation.
+                            if (r2 >= 1.04 * 1.04 && r2 <= 1.16 * 1.16) {
+                                unsigned slot = unsigned(isolated.size());
+                                memoEdges[slot] = v;
+                                isolated.push_back({i, j});
+                                which[i] = Cached | slot;
+                                continue;
+                            }
                         }
                     }
                     unsigned dest = low + rows++;
@@ -295,81 +330,122 @@ struct Solver {
                 unsigned height = std::min(a.capacity, ((rows + 127) / 128) * 128);
                 for (unsigned i = rows; i <= height; i++)
                     begin[low + i] = used;
-                if (a.b.n != height) {
-                    a.b.n = height;
-                    for (unsigned k = 0; k < 4; k++) {
-                        unsigned d = a.dim[k];
-                        a.x[k] = matrix(height, d, a.x[k].data);
-                        if (k < 3) {
-                            a.forward[k] = gemm(height, a.dim[k + 1], d, true);
-                            a.reverse[k] = gemm(height, d, a.dim[k + 1], false);
-                        }
-                    }
-                }
+                a.rows = height;
             }
+    }
+    void resize(Net &a, unsigned size) {
+        if (a.b.n == size)
+            return;
+        require(size <= a.scratch && size > 0, "Invalid tile");
+        a.b.n = size;
+        for (unsigned k = 0; k < 4; k++) {
+            unsigned d = a.dim[k];
+            a.x[k] = matrix(size, d, a.x[k].data);
+            if (k < 3) {
+                a.forward[k] = gemm(size, a.dim[k + 1], d, true);
+                a.reverse[k] = gemm(size, d, a.dim[k + 1], false);
+            }
+        }
+    }
+    void dispatch(CB cmd, Pipe pipe, size_t count, std::initializer_list<Buf> buffers, const void *data,
+                  size_t bytes) {
+        if (!count)
+            return;
+        auto enc = [cmd computeCommandEncoder];
+        [enc setComputePipelineState:pipe];
+        unsigned index = 0;
+        for (Buf b : buffers) {
+            [enc setBuffer:b offset:0 atIndex:index];
+            index++;
+        }
+        if (bytes)
+            [enc setBytes:data length:bytes atIndex:index];
+        [enc dispatchThreads:MTLSizeMake(count, 1, 1) threadsPerThreadgroup:MTLSizeMake(128, 1, 1)];
+        [enc endEncoding];
+    }
+    void network(CB cmd, Net &a, unsigned offset) {
+        unsigned size = a.b.n, batch = m * size;
+        for (int k = 0; k < 3; k++) {
+            [a.forward[k] encodeToCommandBuffer:cmd
+                                     leftMatrix:a.x[k]
+                                    rightMatrix:a.w[k]
+                                   resultMatrix:a.x[k + 1]];
+            Shape s = {a.dim[k + 1], size};
+            dispatch(cmd, act, batch * s.width, {a.x[k + 1].data, a.slope[k], a.bias[k]}, &s, sizeof(s));
+        }
+        unsigned last[4] = {a.dim[3], size, a.stride, offset};
+        dispatch(cmd, read, 32 * batch, {a.x[3].data, a.slope[2], a.last, a.bias[3], a.e}, &last,
+                 sizeof(last));
+        for (int k = 2; k >= 0; k--) {
+            [a.reverse[k] encodeToCommandBuffer:cmd
+                                     leftMatrix:a.x[k + 1]
+                                    rightMatrix:a.w[k]
+                                   resultMatrix:a.x[k]];
+            if (k)
+                dispatch(cmd, chain, batch * a.dim[k], {a.x[k].data, a.slope[k - 1]}, nullptr, 0);
+        }
+    }
+    void complete(CB cmd) {
+        [cmd commit];
+        [cmd waitUntilCompleted];
+        if (cmd.status != MTLCommandBufferStatusCompleted)
+            throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+    }
+    void buildTable(Net &a) {
+        radiusGrad = alloc(size_t(RadiusCount) * m * 16 * 4);
+        radiusE = alloc(size_t(RadiusCount) * m * 4);
+        unsigned rows = a.b.n;
+        for (unsigned base = 0; base < RadiusCount; base += rows) {
+            @autoreleasepool {
+                CB cmd = [queue commandBuffer];
+                unsigned b[4] = {base, rows, m, a.stride};
+                dispatch(cmd, inputs, 32 * rows, {a.x[0].data}, b, sizeof(b));
+                network(cmd, a, 0);
+                dispatch(cmd, outputs, 32 * rows * m, {a.x[0].data, a.e, radiusGrad, radiusE}, b,
+                         sizeof(b));
+                complete(cmd);
+            }
+        }
+        const float *values = (float *)radiusE.contents;
+        for (unsigned i = 0; i < RadiusCount * m; i++)
+            require(std::isfinite(values[i]), "Invalid nitrogen cache");
     }
     void eval(const Vec *x, double *energy, Vec *force, double *timing, bool always) {
         geometry(x, always);
         pack();
         auto begin = (unsigned *)first.contents;
         CB cmd = [queue commandBuffer];
-        auto dispatch = [&](Pipe pipe, size_t count, std::initializer_list<Buf> buffers,
-                            const void *data, size_t bytes) {
-            if (!count)
-                return;
-            auto enc = [cmd computeCommandEncoder];
-            [enc setComputePipelineState:pipe];
-            unsigned index = 0;
-            for (Buf b : buffers) {
-                [enc setBuffer:b offset:0 atIndex:index];
-                index++;
-            }
-            if (bytes)
-                [enc setBytes:data length:bytes atIndex:index];
-            [enc dispatchThreads:MTLSizeMake(count, 1, 1) threadsPerThreadgroup:MTLSizeMake(128, 1, 1)];
-            [enc endEncoding];
-        };
+        // Only network rows are tiled. The periodic neighbor graph and the
+        // force/energy accumulations span the entire gas at the same instant.
         for (Net &a : nets) {
-            unsigned size = a.b.n;
-            if (!size)
-                continue;
-            unsigned batch = m * size;
-            a.b.edges = begin[a.b.first + size] - begin[a.b.first];
-            dispatch(feat, 32 * size, {first, edges, a.x[0].data}, &a.b, sizeof(Block));
-            for (int k = 0; k < 3; k++) {
-                [a.forward[k] encodeToCommandBuffer:cmd
-                                         leftMatrix:a.x[k]
-                                        rightMatrix:a.w[k]
-                                       resultMatrix:a.x[k + 1]];
-                Shape s = {a.dim[k + 1], size};
-                dispatch(act, batch * s.width, {a.x[k + 1].data, a.slope[k], a.bias[k]}, &s, sizeof(s));
+            for (unsigned row = 0; row < a.rows; row += a.scratch) {
+                unsigned size = std::min(a.scratch, a.rows - row);
+                resize(a, size);
+                unsigned low = a.b.first + row;
+                Block b = {low, size, m, begin[low + size] - begin[low]};
+                dispatch(cmd, feat, 32 * size, {first, edges, a.x[0].data}, &b, sizeof(b));
+                network(cmd, a, row);
+                dispatch(cmd, back, 32ull * m * b.edges, {first, edges, owner, a.x[0].data, der}, &b,
+                         sizeof(b));
             }
-            Shape last = {a.dim[3], size};
-            dispatch(read, 32 * batch, {a.x[3].data, a.slope[2], a.last, a.bias[3], a.e}, &last,
-                     sizeof(last));
-            for (int k = 2; k >= 0; k--) {
-                [a.reverse[k] encodeToCommandBuffer:cmd
-                                         leftMatrix:a.x[k + 1]
-                                        rightMatrix:a.w[k]
-                                       resultMatrix:a.x[k]];
-                if (k)
-                    dispatch(chain, batch * a.dim[k], {a.x[k].data, a.slope[k - 1]}, nullptr, 0);
-            }
-            dispatch(back, 32 * m * a.b.edges, {first, edges, owner, a.x[0].data, der}, &a.b,
-                     sizeof(Block));
         }
-        [cmd commit];
-        [cmd waitUntilCompleted];
-        if (cmd.status != MTLCommandBufferStatusCompleted)
-            throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+        if (!isolated.empty())
+            dispatch(cmd, lookup, 32ull * m * isolated.size(),
+                     {displacement, radiusGrad, radiusE, memoResult}, &m, sizeof(m));
+        complete(cmd);
+        const Edge *cache = memo ? (Edge *)memoResult.contents : nullptr;
         std::fill(energy, energy + m, 0.);
         std::fill(force, force + size_t(m) * n, Vec{0., 0., 0.});
         for (Net &a : nets)
-            if (a.b.n) {
+            if (a.capacity) {
                 auto e = (float *)a.e.contents;
                 for (unsigned k = 0; k < m; k++)
-                    for (unsigned j = 0; j < a.capacity; j++)
-                        energy[k] += e[k * a.b.n + which[a.b.first + j] - a.b.first] * EV;
+                    for (unsigned j = 0; j < a.capacity; j++) {
+                        unsigned id = which[a.b.first + j];
+                        float val = (id & Cached) ? cache[(id ^ Cached) * m + k].type
+                                                  : e[k * a.stride + id - a.b.first];
+                        energy[k] += val * EV;
+                    }
             }
         auto d = (Edge *)der.contents;
         auto src = (unsigned *)owner.contents;
@@ -385,6 +461,14 @@ struct Solver {
                 b.y -= q.y * factor;
                 b.z -= q.z * factor;
             }
+        for (unsigned i = 0; i < isolated.size(); i++)
+            for (unsigned k = 0; k < m; k++) {
+                const Edge q = cache[i * m + k];
+                Vec f = {q.x * (2 * EV), q.y * (2 * EV), q.z * (2 * EV)};
+                force[k * n + isolated[i][0]] = f;
+                force[k * n + isolated[i][1]] = {-f.x, -f.y, -f.z};
+            }
+        timing[4] = isolated.size();
         timing[0] = cmd.GPUEndTime - cmd.GPUStartTime;
         timing[1] = nedges;
         timing[2] = rebuilds;
@@ -393,11 +477,11 @@ struct Solver {
 };
 static thread_local std::string why;
 extern "C" const char *metal_error() { return why.c_str(); }
-extern "C" Solver *metal_start(const char *src, const unsigned *counts, unsigned m, const float *w,
-                               size_t size, double box) {
+extern "C" Solver *metal_start_v2(const char *src, const unsigned *counts, unsigned m, const float *w,
+                                  size_t size, double box, unsigned tile, int memo) {
     @autoreleasepool {
         try {
-            return new Solver(src, counts, m, w, size, box);
+            return new Solver(src, counts, m, w, size, box, tile, memo);
         } catch (const std::exception &e) {
             why = e.what();
             return nullptr;

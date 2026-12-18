@@ -27,6 +27,8 @@ The [earlier estimate](native/results/scale.json) assumed surface composition th
 
 ## Local GPU checks
 
+The [longer runs](TIMESCALES.md) include a 1 ps molecular trajectory and an independent one-hour stochastic model. The table below covers the original three samples.
+
 The final sunlit column closest to overhead supplied the starting mixtures for the [Apple Silicon code](native/README.md). All three trajectories used 0.2 fs steps with eight fitted force models for H, C, N and O. Rounding leaves out species too rare for a box this small. No minimum abundance or directed collision was imposed.
 
 | Layer | Temperature, K | Pressure, bar | Explicit atoms | Duration, fs | New contacts lasting ≥50 fs |

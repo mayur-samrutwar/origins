@@ -34,7 +34,7 @@ def pack(run):
             raise ValueError("Final frame mismatch")
     tags = list(d["counts"])
     if (
-        len(names) >= 65536
+        len(names) > 65536
         or len(names) != d["molecules"]
         or len(sp) != d["atoms"]
         or np.any((ids < 0) | (ids >= len(names)))

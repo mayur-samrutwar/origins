@@ -1,0 +1,75 @@
+{
+  "force_comparison": {
+    "atoms": 41472,
+    "geometries": 7,
+    "members": 8,
+    "tile_rows": 4096,
+    "diagnostic_displacements_A": [
+      7.0,
+      5.21,
+      5.199,
+      4.0,
+      2.91,
+      5.21,
+      7.0
+    ],
+    "eligible_pairs": [
+      10103,
+      5633,
+      0,
+      0,
+      0,
+      5633,
+      10103
+    ],
+    "max_abs_energy_difference_eV": 0.0,
+    "max_abs_force_difference_eV_A": 0.0,
+    "identical_contacts": true,
+    "device": "Apple M3 Pro"
+  },
+  "endpoints": {
+    "atoms": 138681,
+    "members": 8,
+    "device": "Apple M3 Pro",
+    "weights_sha256": "4fdbd7b4943154e96c5cbe0ba0b4ea06fde73a310ad963dee674833ba73ff835",
+    "checkpoint_force_difference_eV_A": 0.0,
+    "comparisons": [
+      {
+        "step": 0,
+        "cached_pairs": 57047,
+        "identical_contacts": true,
+        "max_abs_energy_difference_eV": 0.0,
+        "max_abs_force_difference_eV_A": 0.0,
+        "trace_energy_difference_eV": 0.0
+      },
+      {
+        "step": 5000,
+        "cached_pairs": 56915,
+        "identical_contacts": true,
+        "max_abs_energy_difference_eV": 0.0,
+        "max_abs_force_difference_eV_A": 0.0,
+        "trace_energy_difference_eV": 0.0
+      }
+    ]
+  },
+  "replay": {
+    "steps": 500,
+    "atoms": 95000,
+    "initial_sha256": "5f3c0b4c902749c06bf4cf8c876a09ddcc9722d2ed8b41313c098203a7715bb9",
+    "final_sha256": "64b73b2b0feb79e9682838436b291f235cda8d5ad93900a55d25678556cabcc3",
+    "trace_sha256": "d0f8161debb0ebd932f03e78bcb92301ae31d9fc20de08c884e0bf7f5cc97621",
+    "previous_s": 75.13331587519497,
+    "cached_s": 44.972610250115395,
+    "setup_s": 3.126622916199267,
+    "cached_pair_evaluations": 19571519
+  },
+  "restart": {
+    "last_step": 3000,
+    "resumed_at": 2750,
+    "atoms": 138681,
+    "x_v_force_sha256": "cf3a55dc78204b8760ab2486b7348c5c0d8e5677508f280414f21e45b507e1d2",
+    "trace_sha256": "7e7c4d394af71983bb1f9fc5b0387ceecc89740ba9e466c029540761f2a84b1e",
+    "equal_monitor": true,
+    "encounters": 8
+  }
+}

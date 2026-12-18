@@ -69,6 +69,7 @@ def build_gas(dest, template, styles, web):
     for route, folder in [
         ("gas", Path("native/results/rich")),
         ("surface", Path("evidence/planet/large-gpu")),
+        ("long", Path("evidence/long/parcel")),
     ]:
         near = route == "surface"
         raw = (folder / "view.json").read_text().strip()
@@ -82,7 +83,17 @@ def build_gas(dest, template, styles, web):
             or data["candidates"] != summary["persistent_approaches"]
         ):
             raise ValueError("Unverified encounters")
-        if near:
+        if route == "long":
+            conditions = (
+                "This sample comes from 0.5 km altitude in the global model. The starting gas contains nitrogen, CO₂ and water vapor at 290.5 K and 0.944 bar. "
+                "One hour of separate reaction kinetics uses a much larger gas volume."
+            )
+            observations = (
+                f"Over {summary['steps']:,} steps, {data['encounters']} different pairs of starting molecules came within 2.5 Å. "
+                f"{data['candidates']} new contacts persisted for at least 50 fs. "
+                "A close encounter alone cannot establish a chemical bond."
+            )
+        elif near:
             exposure = json.loads((folder.parent / "exposure.json").read_text())
             local = next(row for row in exposure["samples"] if row["sample"] == folder.name)
             if (
@@ -121,9 +132,14 @@ def build_gas(dest, template, styles, web):
         fields = dict(
             route=route,
             results=folder.as_posix(),
-            methods="blob/main/ATMOSPHERE.md" if near else "tree/main/native",
+            methods="blob/main/TIMESCALES.md"
+            if route == "long"
+            else "blob/main/ATMOSPHERE.md"
+            if near
+            else "tree/main/native",
+            long=selected if route == "long" else "",
             near=selected if near else "",
-            hot="" if near else selected,
+            hot=selected if route == "gas" else "",
             atoms=f"{data['atoms']:,}",
             particles=f"{data['molecules']:,}",
             species=len(data["species"]),

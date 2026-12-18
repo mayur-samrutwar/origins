@@ -2,20 +2,22 @@
 
 Explore possible early Earth atmospheres, sunlight and lightning.
 
-[**Global atmosphere**](https://mrsr.in/projects/origins/atmosphere) · [95,000 atoms on GPU](https://mrsr.in/projects/origins/surface) · [Collision lab](https://mrsr.in/projects/origins) · [Batch runs](https://mrsr.in/projects/origins/batch) · [Lightning and UV](https://mrsr.in/projects/origins/study)
+[**One hour of chemistry**](https://mrsr.in/projects/origins/time) · [GPU trajectory](https://mrsr.in/projects/origins/long) · [Global atmosphere](https://mrsr.in/projects/origins/atmosphere) · [Collision lab](https://mrsr.in/projects/origins)
 
 ## Results
 
-- [Atmosphere](ATMOSPHERE.md) — 900 cells held **2.25 × 10⁴⁴ atoms** as species populations. One second of modeled sunlight gave 5.86 × 10³¹ molecular breakups. Removing the assumed ozone lowered that estimate by 61%.
-- [GPU trajectories](ATMOSPHERE.md#local-gpu-checks) — three samples from that atmosphere, up to **95,000 individual atoms**, showed **no new bond candidates** over 100–200 fs. These windows are too short to estimate a reaction rate.
-- [Three-atom benchmark](revised/evidence/replication/heldout.json) — 179 of 32,768 selected N + O₂ collisions produced NO. The [1,200 K rate](evidence/benchmarks/1200.json) was 2.98 times the laboratory estimate.
+- [Molecular dynamics](TIMESCALES.md#molecular-dynamics) — 138,681 atoms moved together for 1 ps. Eight pairs of starting molecules came within 2.5 Å. **No new bond candidates appeared.** A separate 20 fs test reached one million atoms.
+- [Gas kinetics](TIMESCALES.md#stochastic-gas-chemistry) — 32 one-hour runs in 1 nL of modeled sunlit gas ended with 71–99 ethane molecules. Dark and methane-free controls gave zero ethane. The network already includes this pathway.
+- [Atmosphere](ATMOSPHERE.md) — 900 cells held 2.25 × 10⁴⁴ atoms as species counts. One second of modeled sunlight gave 5.86 × 10³¹ molecular breakups.
+
+[Three-atom validation](evidence/benchmarks/1200.json) gave a rate 2.98 times the laboratory estimate at 1,200 K.
 
 ## Run
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python planet.py run runs/sky --atoms 2.25e44
+.venv/bin/python long_time.py run runs/hour --seconds 3600
 ```
 
-[Methods and faster solver](ATMOSPHERE.md) · [Apple Silicon GPU](native/README.md) · [Lightning](GUIDE.md) · [Batch tests](BATCH.md) · [Sources](SOURCES.md)
+[Methods and controls](TIMESCALES.md) · [Apple Silicon GPU](native/README.md) · [Lightning](GUIDE.md) · [Batch tests](BATCH.md) · [Sources](SOURCES.md)

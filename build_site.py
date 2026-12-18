@@ -44,6 +44,8 @@ def build(dest):
     (dest/'study').mkdir(parents=True,exist_ok=True)
     styles=web('style.css')+web('lab.css')
     from planet_web import build_atmosphere, build_gas
+    from time_view import build_times
+    build_times(dest,template,styles,web)
     build_atmosphere(dest,template,styles,web)
     build_gas(dest,template,styles,web)
     live=template('lab').replace('/*STYLE*/',styles).replace('/*CODE*/',web('player.js')+web('lab.js'))

@@ -32,7 +32,9 @@ def ptr(a):
 
 
 class Engine:
-    def __init__(self, folder, species, box, members=tuple(range(8)), compress=True):
+    def __init__(
+        self, folder, species, box, members=tuple(range(8)), compress=True, tile=16384, memo=False
+    ):
         if not np.isfinite(box) or box <= 20.4 or box > 1.0e8:
             raise ValueError("Cell side must be finite and longer than 20.4 A")
         self.species = np.asarray(species, dtype=np.int32)
@@ -54,8 +56,17 @@ class Engine:
         self.m = len(members)
         self.box = box
         lib = self.lib = CDLL(str(HERE.parent / "build/lib_origins_metal.dylib"))
-        lib.metal_start.argtypes = [c_char_p, c_void_p, c_uint, c_void_p, c_size_t, c_double]
-        lib.metal_start.restype = c_void_p
+        lib.metal_start_v2.argtypes = [
+            c_char_p,
+            c_void_p,
+            c_uint,
+            c_void_p,
+            c_size_t,
+            c_double,
+            c_uint,
+            c_int,
+        ]
+        lib.metal_start_v2.restype = c_void_p
         lib.metal_device.argtypes = [c_void_p]
         lib.metal_device.restype = c_char_p
         lib.metal_error.argtypes = []
@@ -69,8 +80,15 @@ class Engine:
         counts = np.bincount(self.species, minlength=4).astype(np.uint32)
         w = parameters(Path(folder), counts, self.members)
         self.sha = hashlib.sha256(w.tobytes()).hexdigest()
-        self.obj = lib.metal_start(
-            (HERE / "reactive.metal").read_bytes(), ptr(counts), self.m, ptr(w), w.size, box
+        self.obj = lib.metal_start_v2(
+            (HERE / "reactive.metal").read_bytes(),
+            ptr(counts),
+            self.m,
+            ptr(w),
+            w.size,
+            box,
+            tile,
+            int(memo),
         )
         if not self.obj:
             raise RuntimeError(lib.metal_error().decode())
@@ -80,7 +98,7 @@ class Engine:
         self.device = lib.metal_device(self.obj).decode()
         self.energies = np.empty(self.m)
         self.forces = np.empty((self.m, self.n, 3))
-        self.timing = np.empty(4)
+        self.timing = np.empty(5)
         self.pairs = np.empty(self.n, CONTACT)
 
     def evaluate(self, x, always=False):

@@ -6,6 +6,8 @@ All atoms move together in one periodic cube. The native GPU evaluates a learned
 
 The [near-surface run](../ATMOSPHERE.md#local-gpu-checks) uses a separate atmospheric input and follows 95,000 atoms. [Inspect its two frames](https://mrsr.in/projects/origins/surface).
 
+[Long trajectories and restarts](../TIMESCALES.md) use the same eight networks with tiled evaluation and optional reuse of exact nitrogen-pair energies and gradients.
+
 ## Measurements
 
 The table counts distinct pairs of starting particles with at least one interatomic distance below 2.5 Å. A particle may be a molecule, radical or single atom. Repeated encounters of the same pair count once.

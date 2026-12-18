@@ -236,5 +236,320 @@
     "path": "chempotpy/NO2/weights_NO2_6Ap_PIPNN.txt",
     "sha": "c057cc969866efd1162502d5925c0dd9dcef4347",
     "sha256": "4951cc417e3c9910126a7595b57efeef6327df52ad5797ea34292ee757e0931a"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/C2.h5",
+    "sha": "42512edf2ba2c2ee1959fceb51774d220fa2e339",
+    "sha256": "5cd4d7142afd996cfa4d8945048d95b27de573e9f2608e5a15a5a646de2d5bbc"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/C2H.h5",
+    "sha": "910c7bdd59b5524d893ac2c7130330bc7eb552c5",
+    "sha256": "9a3a81cadb2a2c286f508e74bc01c8ba2169905f6f48734917156ed131f737db"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/C2H2.h5",
+    "sha": "b13d73fc5cef5248e141a0eb16bccc4188ee5e2f",
+    "sha256": "5d4c5f8a0bcdba09890bdecee21324824218779374519b6a756588388fdff835"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/C2H4.h5",
+    "sha": "cd399e1e2e682871fdbacc99acdccb6aff5b2033",
+    "sha256": "dc285d101c99a315759f44194ed929bfb48f8f52b0998e653142ddde362a7dd6"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/C2H6.h5",
+    "sha": "bb5751221a9cb356eecc1407acc6b09cc85ba952",
+    "sha256": "043f32e4777addfd60f7a47a1f01ee35904ca199b49832a00adcc047f86b15db"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/C3H6.h5",
+    "sha": "eae1ad810bae9ad75f4a33ac34b5bb682cdc86ae",
+    "sha256": "3a8ee4044e03f1f68985863d0bf94ccdf4aaa3a459051dbcc3c80ab60f40fc0f"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/C4H2.h5",
+    "sha": "f8d3a4aca832b17cc0ca49016ea99270f6d1029b",
+    "sha256": "75cea8a567dab7a84e6ff017d21d051d46e3a59076059768824ad3e2f5092fd2"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/C4H4.h5",
+    "sha": "3f72be7490f10b7d93e2cdcfe4ad3edcf1c452f1",
+    "sha256": "13d2af4db69d7853ac537dd9d0d2cb75bbd04c3b83223325fe795a5a93ecd332"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CH.h5",
+    "sha": "95c6c8db5083dd7319f9cfcf201f97bd9fb6791b",
+    "sha256": "01127c0a577253b3e37c1b6a9c9c1d0ce4c5be367adef16423557a3e6c64c9ce"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CH2.h5",
+    "sha": "72a5801303820924213ca735f0eb1708812e565c",
+    "sha256": "a21dce8e948e2e8aacee84a2d436b7c7862d239e49c2332e0e5dc8f882ba97af"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CH2CO.h5",
+    "sha": "d86c64ce9c3ccad1fff1780dd2e7c1627a272df0",
+    "sha256": "987f947663abbc89fc3152a39f2e4d6b73916443f3685b5f64ff40330d871460"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CH2N2.h5",
+    "sha": "94802fa8206c5be10a3de2b28e106c62ef8d6356",
+    "sha256": "6481b96fc8319b8f2a5566c2facc2e0ed966b44fc6bc98ede21cf2f77be8189c"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CH3.h5",
+    "sha": "37b9c6454bc3d557f2660419cda011b629b04b03",
+    "sha256": "adb35135bff86b69176f40882cb4397c670eef04c14458e9bde6ebd61a67332d"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CH3CHO.h5",
+    "sha": "dfb9f28e31a27b3316af5fb33035bb0086daf8d5",
+    "sha256": "f4dae4c2b404f9c5308078e19ff4f0af86ac33cf9b8cc983d589fc77a631fcbb"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CH3CN.h5",
+    "sha": "445d7268fa53ab118384720096bbfe5fdaa1e53c",
+    "sha256": "79ac2264be2b2c635a2c24f53ae1a18523a5b4cfe60b355adf1d9b1aa9fe46d1"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CH3OH.h5",
+    "sha": "19ed55e925b52bdedbc91f24fdae43b267cb7c79",
+    "sha256": "61860faa67e44f22ef57ea889031d21c26ee31004689c7dfc2b382997b2705fe"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CN.h5",
+    "sha": "ec239af769a87f18a5e66cb916f2bc36a1c813e9",
+    "sha256": "115c279585d0ffb05384a44eb49774c1bd0603c5025f40ce4a0c83c3b87c3a9a"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CS.h5",
+    "sha": "545d819e0ac72ba0ecf05d3b3ca143981c014460",
+    "sha256": "9b3b7760e193d7343e071203fdf15a248a9e2ff2675ea67363bf73d5e7797c69"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/CS2.h5",
+    "sha": "d09f16f00d0e9dc9a75690958824ed2e8a70802f",
+    "sha256": "bcac55bdf8b39f951a6de0eec2988aecfdb3d9f1957643a587096a533cded22a"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/H2CO.h5",
+    "sha": "03d00165c96a32127bc597472845809d5276def2",
+    "sha256": "49386cf20b9af31a7adbb15c755324fbf942891cb72051bdf1e92ed69b27ec15"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/H2O2.h5",
+    "sha": "c31eb9eb86065a1e72605de590b4a0c297b7cef0",
+    "sha256": "75fd222543ba2456b8ce30db506c48fdad1a5cbc6f197a81d74fc142900a1448"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/H2S.h5",
+    "sha": "9a9198af6c82263785c617951e62aa3af6c1ac98",
+    "sha256": "5b166e7a02709038053026554edda49b7e54b03e79a0bb3524a04c508780fc74"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/H2SO4.h5",
+    "sha": "565c9d82ac6ce35b94d702c0d62734a73c679d50",
+    "sha256": "a611a32e7523c1535a2c8e2a334d610e5c969fa15e25bb001ee73576c607ad79"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/HCCCN.h5",
+    "sha": "d9f1f798e355f9381ff3b0c12f2ee742da163202",
+    "sha256": "f7bf841730dfc54c576e14e270f313755c30a8439039340fe5f832d2a1422053"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/HCN.h5",
+    "sha": "accbdd23129116999d972891b38f3fbce7a25833",
+    "sha256": "9f6d8c810ea0010b1dec794b3f530cc307168523ba23a41d1a95c33389e4b1e3"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/HCO.h5",
+    "sha": "362fcbe6357707317989fd8b6b94ed238c066138",
+    "sha256": "595c4660f4ff06785cd004450c4a8258c59baf44cac338d34db8869beeb2608e"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/HNCO.h5",
+    "sha": "b39a602eb0da6f02e0541c6b369018ffa53aed94",
+    "sha256": "d6d393cdfaa323544f459edde2ad38123608c096a6b7135e485b1b9a1c27989d"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/HNO3.h5",
+    "sha": "7de8411dfc3b1658e622984e27b9e2a7303bf59f",
+    "sha256": "e23bc05ccb168c31ecce6a62c7752bd80ccde1bd6a9f84edc81dfa7b7b3dfb4f"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/HO2.h5",
+    "sha": "132a1e6149583862cff0291776f21cdd9d70902f",
+    "sha256": "95da9c11586e721e797ae8877ed4e57e323bebbd45eb47f700a272beda58f2cb"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/HS.h5",
+    "sha": "90c2259b8bbaf82893d8b3b63492b243b0789375",
+    "sha256": "df873b83b3551ddb1930fbdcc6c3042b45e157c7e5ab011632361eb074ee333c"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/HSO.h5",
+    "sha": "68d9fe02f4ff10303279d6c29749a871bf9443cb",
+    "sha256": "600bf425f9a2c4a0b62676faffbfbf9750e9c9511d10ead7f7473874b6a742ad"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/N2H4.h5",
+    "sha": "226b7772e5775c9a10f0a58e4e574ce414213211",
+    "sha256": "3160e555423021db557e9ef41177b1d56799cf960340b22382e74172172811f6"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/N2O.h5",
+    "sha": "357f5027c7d052e295f3ad873eeb415a2deff2db",
+    "sha256": "321175bfb072966355e12c5775739ff83b108f3742663beacc1587207e806c6b"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/NH.h5",
+    "sha": "515157f58aaf430ad10bd535cb8271f98e1fe982",
+    "sha256": "63f03bdbd104e9ecf2d6bee48b800ae0050492058bd4802d2fe09e48fc1cf53a"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/NH2.h5",
+    "sha": "1e28d838345a19bb11e1f5d6b573969fd3717828",
+    "sha256": "805ca508e58507be5c2f4f1152cfd06d3269829455b668f0e11efa7627aed2ed"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/NH3.h5",
+    "sha": "54240f4d3b8f3cb9514d65f78608070100c053ad",
+    "sha256": "f40ebc95755c6d8994e5e675611c6cb113c70048486b56575e8a547c227a8515"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/NO3.h5",
+    "sha": "1ef902fec4863be5807aa0caf220b6fc3ea52a3d",
+    "sha256": "d3625e2b35837dedbd47812ed7638bc202fd71dc31b4e6b0e9da5f9ab0495764"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/OCS.h5",
+    "sha": "b17a5c82e722f2c78a4131863605c60568341c4a",
+    "sha256": "d1bd63642de2a1f4ea93bcc0c073a21cb5ad281d2d2ccc451987a4016cb4fc8a"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/OH.h5",
+    "sha": "b95863a5c0288ed390070a9c06528216dfea3ecd",
+    "sha256": "06357e854899fc03dd15beabbebe54dbe3154c903411ef5f85bf836d698130d7"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/S2.h5",
+    "sha": "c963f750f3c8529889dcf03c31141a74583aa5fd",
+    "sha256": "be063b3cf768dde0969baab10478d48731d3949a8c61c5cb679e0b3db9f76cb3"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/S3.h5",
+    "sha": "7303c91c1fd9f43788553f9ee345b4366919aad3",
+    "sha256": "e7600f38d0fc299bb59a022774472333ba75438eab145a709df00eb252ecf28d"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/S4.h5",
+    "sha": "eaab611814f069836dad43b8a00b7af1ff38004d",
+    "sha256": "f067534f751fa169868c142bf7e5192f252fff7c7126658da6475c585af3e564"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/SO.h5",
+    "sha": "789c72745c1238ce6e15142bcd87d1f6efc97219",
+    "sha256": "e022bccea69c8745fb5d715f91eda6ab70da69b35d1c25e027f66dc652962406"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/SO2.h5",
+    "sha": "ee7b725ec454b3140c77000c129409a99964a4bd",
+    "sha256": "ca77e23ea51baf88bb47a7097c959c697c3d9a89f24bb40b6e4cabb1305b7c4d"
+  },
+  {
+    "repo": "Nicholaswogan/photochem_clima_data",
+    "commit": "89aa8d65ec03dbbe706cefa970bed4c9fc81231d",
+    "path": "photochem_clima_data/data/xsections/SO3.h5",
+    "sha": "1f1ab2fecf43cc943153f95309de178579ce38b8",
+    "sha256": "98019810cf00289b95082fe67e891f8d13c7bd57d19dfa123f7ee56f21a4e79e"
   }
 ]

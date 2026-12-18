@@ -1,0 +1,15 @@
+#line{display:block;width:100%;height:248px;margin:18px 0;cursor:crosshair}
+#minute{width:100%;margin:12px 0 0;accent-color:#89e2c2}
+#value{font:600 14px var(--mono);color:#98f3da}
+.heat label{font-size:14px;color:#e1edec}
+#desc{margin:18px 0 12px}
+#eventLink{font-size:14px;padding:4px 0;align-self:flex-start;color:var(--green)}
+.trials{margin:32px 0;padding:23px 0;border-block:1px solid var(--hair)}
+.trials p{max-width:780px;margin:9px 0 20px;font-size:14px}
+.sample{display:grid;grid-template-columns:160px minmax(0,1fr) 190px;gap:18px;margin-top:7px;font-size:14px;align-items:center}
+.sample .val{text-align:right;font:13px var(--mono);color:var(--muted)}
+.val b{color:var(--ink)}
+.strip{position:relative;background:#e5eeea;border-radius:5px;height:32px;margin:0 3px}
+.strip span{position:absolute;display:block;width:7px;height:7px;transform:translate(-50%,-50%);background:#01735eaa;border-radius:50%}
+.sample:first-child .strip{background:#cce7df}
+@media(max-width:760px){.sample{grid-template-columns:1fr auto;gap:4px;margin-top:14px}.strip{grid-column:1/-1;grid-row:2}.sample .val{font-size:12px}.heat .row{flex-wrap:wrap}.trials{margin:20px 0}}
