@@ -1,0 +1,329 @@
+{
+  "commit": "f61687ba016950eb6f16ccd11356d3c2d4d14cdb",
+  "lock": "360db8d9a82beed40c7258990537320bf3d3755af29818252a86444eb15a5984",
+  "units": "cm^3 molecule^-1 s^-1, event coefficients",
+  "band": "absolute experimentalRate error from the MESMER compilation, no confidence level inferred",
+  "primary_pass": false,
+  "numerical_pass": true,
+  "primary": {
+    "forecast": {
+      "n": 11,
+      "inside_band": 1,
+      "within_twofold": 11,
+      "high": 11,
+      "min_ratio": 1.1106882907367435,
+      "max_ratio": 1.488321718497781,
+      "geometric_mean_ratio": 1.2662042964004632,
+      "geometric_mean_fold_error": 1.2662042964004632
+    },
+    "network": {
+      "n": 11,
+      "inside_band": 0,
+      "within_twofold": 4,
+      "high": 11,
+      "min_ratio": 1.1244073104217827,
+      "max_ratio": 2.560336890318304,
+      "geometric_mean_ratio": 1.8038669031087937,
+      "geometric_mean_fold_error": 1.8038669031087937
+    }
+  },
+  "by_temperature_K": {
+    "305": {
+      "forecast": {
+        "n": 3,
+        "inside_band": 0,
+        "within_twofold": 3,
+        "high": 3,
+        "min_ratio": 1.1807034575271138,
+        "max_ratio": 1.2126944096031291,
+        "geometric_mean_ratio": 1.1969601373200163,
+        "geometric_mean_fold_error": 1.1969601373200163
+      },
+      "network": {
+        "n": 3,
+        "inside_band": 0,
+        "within_twofold": 3,
+        "high": 3,
+        "min_ratio": 1.1244073104217827,
+        "max_ratio": 1.198395865869135,
+        "geometric_mean_ratio": 1.156531584660273,
+        "geometric_mean_fold_error": 1.156531584660273
+      },
+      "pressure": {
+        "observed": {
+          "last_over_first": 1.0956340956340958,
+          "log_slope": 0.07732681610123293,
+          "strictly_increasing": true
+        },
+        "rate": {
+          "last_over_first": 1.125320108343577,
+          "log_slope": 0.09996122765911,
+          "strictly_increasing": true
+        },
+        "network": {
+          "last_over_first": 1.0279900171258298,
+          "log_slope": 0.023372006978334154,
+          "strictly_increasing": true
+        }
+      }
+    },
+    "515": {
+      "forecast": {
+        "n": 4,
+        "inside_band": 0,
+        "within_twofold": 4,
+        "high": 4,
+        "min_ratio": 1.3261253983852421,
+        "max_ratio": 1.488321718497781,
+        "geometric_mean_ratio": 1.3838152881601569,
+        "geometric_mean_fold_error": 1.3838152881601569
+      },
+      "network": {
+        "n": 4,
+        "inside_band": 0,
+        "within_twofold": 0,
+        "high": 4,
+        "min_ratio": 2.0147323160825583,
+        "max_ratio": 2.1777296929594496,
+        "geometric_mean_ratio": 2.0955236667129733,
+        "geometric_mean_fold_error": 2.0955236667129733
+      },
+      "pressure": {
+        "observed": {
+          "last_over_first": 2.046511627906977,
+          "log_slope": 0.32810787173453404,
+          "strictly_increasing": true
+        },
+        "rate": {
+          "last_over_first": 2.2930791227084653,
+          "log_slope": 0.38022803445015885,
+          "strictly_increasing": true
+        },
+        "network": {
+          "last_over_first": 1.8933355803123935,
+          "log_slope": 0.29246430483320396,
+          "strictly_increasing": true
+        }
+      }
+    },
+    "715": {
+      "forecast": {
+        "n": 4,
+        "inside_band": 1,
+        "within_twofold": 4,
+        "high": 4,
+        "min_ratio": 1.1106882907367435,
+        "max_ratio": 1.3138329287707542,
+        "geometric_mean_ratio": 1.2085023882373682,
+        "geometric_mean_fold_error": 1.2085023882373682
+      },
+      "network": {
+        "n": 4,
+        "inside_band": 0,
+        "within_twofold": 1,
+        "high": 4,
+        "min_ratio": 1.72849300200562,
+        "max_ratio": 2.560336890318304,
+        "geometric_mean_ratio": 2.167213288433833,
+        "geometric_mean_fold_error": 2.167213288433833
+      },
+      "pressure": {
+        "observed": {
+          "last_over_first": 2.206896551724138,
+          "log_slope": 0.44179325795009633,
+          "strictly_increasing": true
+        },
+        "rate": {
+          "last_over_first": 2.6105374336147054,
+          "log_slope": 0.5355384636605948,
+          "strictly_increasing": true
+        },
+        "network": {
+          "last_over_first": 3.268973983660476,
+          "log_slope": 0.6610687369325238,
+          "strictly_increasing": true
+        }
+      }
+    }
+  },
+  "archived_tables": {
+    "Slagle_II": {
+      "forecast": {
+        "n": 102,
+        "inside_band": 2,
+        "within_twofold": 102,
+        "high": 102,
+        "min_ratio": 1.0422071034275395,
+        "max_ratio": 1.5473664740199162,
+        "geometric_mean_ratio": 1.327570367468658,
+        "geometric_mean_fold_error": 1.327570367468658
+      },
+      "network": {
+        "n": 102,
+        "inside_band": 2,
+        "within_twofold": 76,
+        "high": 102,
+        "min_ratio": 1.0132780077473869,
+        "max_ratio": 2.978984624870168,
+        "geometric_mean_ratio": 1.6526391482228011,
+        "geometric_mean_fold_error": 1.6526391482228011
+      }
+    },
+    "Slagle_I_Ar": {
+      "forecast": {
+        "n": 28,
+        "inside_band": 12,
+        "within_twofold": 28,
+        "high": 20,
+        "min_ratio": 0.7272317565661371,
+        "max_ratio": 1.3674777695054992,
+        "geometric_mean_ratio": 1.0715443317136806,
+        "geometric_mean_fold_error": 1.1555606951593826
+      },
+      "network": {
+        "n": 28,
+        "inside_band": 0,
+        "within_twofold": 18,
+        "high": 28,
+        "min_ratio": 1.1339197652375854,
+        "max_ratio": 2.9536329388516642,
+        "geometric_mean_ratio": 1.7503553714368454,
+        "geometric_mean_fold_error": 1.7503553714368454
+      }
+    },
+    "Slagle_I_He": {
+      "forecast": {
+        "n": 9,
+        "inside_band": 1,
+        "within_twofold": 9,
+        "high": 9,
+        "min_ratio": 1.007662515864235,
+        "max_ratio": 1.743943987011466,
+        "geometric_mean_ratio": 1.3206568925333342,
+        "geometric_mean_fold_error": 1.3206568925333342
+      },
+      "network": {
+        "n": 9,
+        "inside_band": 0,
+        "within_twofold": 6,
+        "high": 9,
+        "min_ratio": 1.586325189116184,
+        "max_ratio": 2.7606913180545667,
+        "geometric_mean_ratio": 1.9155735281223518,
+        "geometric_mean_fold_error": 1.9155735281223518
+      }
+    },
+    "Pereira": {
+      "forecast": {
+        "n": 32,
+        "inside_band": 7,
+        "within_twofold": 32,
+        "high": 32,
+        "min_ratio": 1.067667840167413,
+        "max_ratio": 1.7712195921753382,
+        "geometric_mean_ratio": 1.353905375404324,
+        "geometric_mean_fold_error": 1.353905375404324
+      },
+      "network": {
+        "n": 32,
+        "inside_band": 8,
+        "within_twofold": 31,
+        "high": 27,
+        "min_ratio": 0.9277980381230917,
+        "max_ratio": 2.04231706480829,
+        "geometric_mean_ratio": 1.3660528849035067,
+        "geometric_mean_fold_error": 1.3799167844053817
+      }
+    }
+  },
+  "previous_references": {
+    "units": "cm3 molecule^-1 s^-1",
+    "reaction": "CH3 + CH3 (+M) -> C2H6 (+M)",
+    "measured_bath": "He",
+    "model_bath": "generic M at matched number density",
+    "nist": "https://kinetics.nist.gov/kinetics/Detail?id=2002COD%2FPAY6060-6067%3A0",
+    "source": "https://www.astrochem.org/nasalaw/PDF/Cody.pdf",
+    "points": [
+      {
+        "T_K": 298,
+        "torr": 0.6,
+        "measured": 2.1499999999999997e-11,
+        "model": 5.019706844538253e-11,
+        "ratio": 2.334747369552676,
+        "forecast": 4.27014893679831e-11,
+        "forecast_ratio": 1.9861157845573538
+      },
+      {
+        "T_K": 298,
+        "torr": 1.0,
+        "measured": 2.4399999999999998e-11,
+        "model": 5.3706973692825244e-11,
+        "ratio": 2.2011054792141493,
+        "forecast": 4.7891301197460055e-11,
+        "forecast_ratio": 1.9627582457975434
+      },
+      {
+        "T_K": 202,
+        "torr": 0.6,
+        "measured": 5.0399999999999995e-11,
+        "model": 5.5561289714219007e-11,
+        "ratio": 1.1024065419487898,
+        "forecast": 5.7693412963715434e-11,
+        "forecast_ratio": 1.1447105746768937
+      },
+      {
+        "T_K": 202,
+        "torr": 1.0,
+        "measured": 5.25e-11,
+        "model": 5.725556206251952e-11,
+        "ratio": 1.0905821345241813,
+        "forecast": 6.006076580264547e-11,
+        "forecast_ratio": 1.1440145867170566
+      },
+      {
+        "T_K": 202,
+        "torr": 2.0,
+        "measured": 6.519999999999999e-11,
+        "model": 5.859566340945915e-11,
+        "ratio": 0.8987064940101098,
+        "forecast": 6.23447158584691e-11,
+        "forecast_ratio": 0.9562072984427776
+      }
+    ],
+    "high_pressure_source": "https://pubmed.ncbi.nlm.nih.gov/25973698/",
+    "high_pressure_limit": [
+      {
+        "T_K": 292,
+        "fitted": 5.702756049175403e-11,
+        "model": 6e-11,
+        "ratio": 1.0521228592388372,
+        "forecast": 6.978280469418923e-11,
+        "forecast_ratio": 1.2236680666759288
+      },
+      {
+        "T_K": 298,
+        "fitted": 5.66e-11,
+        "model": 6e-11,
+        "ratio": 1.0600706713780919,
+        "forecast": 7.001976614613343e-11,
+        "forecast_ratio": 1.2370983418044776
+      },
+      {
+        "T_K": 500,
+        "fitted": 4.6736646510782246e-11,
+        "model": 6e-11,
+        "ratio": 1.2837891564632877,
+        "forecast": 7.632724951439787e-11,
+        "forecast_ratio": 1.6331349211541955
+      },
+      {
+        "T_K": 714,
+        "fitted": 4.096454265113376e-11,
+        "model": 6e-11,
+        "ratio": 1.4646813101510217,
+        "forecast": 8.099676009224983e-11,
+        "forecast_ratio": 1.9772406781650744
+      }
+    ]
+  }
+}

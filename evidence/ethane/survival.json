@@ -1,0 +1,498 @@
+{
+  "lock": "360db8d9a82beed40c7258990537320bf3d3755af29818252a86444eb15a5984",
+  "timing": "post-score diagnostic only",
+  "age_s": 1e-06,
+  "units": "cm^3 molecule^-1 s^-1 per initial radical pair density",
+  "max_time_difference": 0.0012153785800641526,
+  "max_grid_difference": 0.02280191278704602,
+  "results": [
+    {
+      "id": "Wang-001",
+      "T_K": 305.0,
+      "torr": 3.1,
+      "gas": "He",
+      "locked_first_passage": 5.679183630705418e-11,
+      "at_age": 5.6787156941598695e-11,
+      "retained_fraction": 0.9999176049629707,
+      "relative_time_check": -3.186160624224499e-08,
+      "relative_grid_check": -0.004299363547877966
+    },
+    {
+      "id": "Wang-002",
+      "T_K": 305.0,
+      "torr": 6.1,
+      "gas": "He",
+      "locked_first_passage": 6.132207078368896e-11,
+      "at_age": 6.131930599653342e-11,
+      "retained_fraction": 0.9999549136694145,
+      "relative_time_check": -1.5518253349000588e-11,
+      "relative_grid_check": -0.0030747175749580302
+    },
+    {
+      "id": "Wang-003",
+      "T_K": 305.0,
+      "torr": 10.1,
+      "gas": "He",
+      "locked_first_passage": 6.390899538608491e-11,
+      "at_age": 6.390718460560786e-11,
+      "retained_fraction": 0.9999716662659753,
+      "relative_time_check": 3.1308289294429414e-14,
+      "relative_grid_check": -0.0023160959424661787
+    },
+    {
+      "id": "Wang-004",
+      "T_K": 515.0,
+      "torr": 1.15,
+      "gas": "He",
+      "locked_first_passage": 1.71349051932984e-11,
+      "at_age": 1.7062220884236978e-11,
+      "retained_fraction": 0.9957581143145251,
+      "relative_time_check": -0.0012153785800641526,
+      "relative_grid_check": -0.016283842904963097
+    },
+    {
+      "id": "Wang-005",
+      "T_K": 515.0,
+      "torr": 3.15,
+      "gas": "He",
+      "locked_first_passage": 2.638989542786632e-11,
+      "at_age": 2.6342675823747977e-11,
+      "retained_fraction": 0.9982106937768127,
+      "relative_time_check": -6.059550980208606e-06,
+      "relative_grid_check": -0.013809843524608345
+    },
+    {
+      "id": "Wang-006",
+      "T_K": 515.0,
+      "torr": 6.15,
+      "gas": "He",
+      "locked_first_passage": 3.356992192721949e-11,
+      "at_age": 3.3530927323602786e-11,
+      "retained_fraction": 0.9988384064847917,
+      "relative_time_check": -1.8194961981521374e-08,
+      "relative_grid_check": -0.012068355700035394
+    },
+    {
+      "id": "Wang-007",
+      "T_K": 515.0,
+      "torr": 10.2,
+      "gas": "He",
+      "locked_first_passage": 3.929169336834142e-11,
+      "at_age": 3.925956219128568e-11,
+      "retained_fraction": 0.9991822399519784,
+      "relative_time_check": -7.892497766448514e-11,
+      "relative_grid_check": -0.010725508544113582
+    },
+    {
+      "id": "Wang-008",
+      "T_K": 715.0,
+      "torr": 1.7,
+      "gas": "He",
+      "locked_first_passage": 6.441992086273113e-12,
+      "at_age": 6.36030231751811e-12,
+      "retained_fraction": 0.9873191758603568,
+      "relative_time_check": -0.0009352777933963052,
+      "relative_grid_check": -0.02280191278704602
+    },
+    {
+      "id": "Wang-009",
+      "T_K": 715.0,
+      "torr": 3.2,
+      "gas": "He",
+      "locked_first_passage": 9.274911080479531e-12,
+      "at_age": 9.191842134772621e-12,
+      "retained_fraction": 0.9910436935744061,
+      "relative_time_check": -7.408915571727182e-05,
+      "relative_grid_check": -0.021520309284038475
+    },
+    {
+      "id": "Wang-010",
+      "T_K": 715.0,
+      "torr": 6.2,
+      "gas": "He",
+      "locked_first_passage": 1.318141354727899e-11,
+      "at_age": 1.3095140252234229e-11,
+      "retained_fraction": 0.9934549284312099,
+      "relative_time_check": -1.108704572705399e-06,
+      "relative_grid_check": -0.02003681861446671
+    },
+    {
+      "id": "Wang-011",
+      "T_K": 715.0,
+      "torr": 10.2,
+      "gas": "He",
+      "locked_first_passage": 1.6817061488265654e-11,
+      "at_age": 1.673179472986778e-11,
+      "retained_fraction": 0.9949297468848901,
+      "relative_time_check": -1.504752733527681e-08,
+      "relative_grid_check": -0.01883322652589159
+    }
+  ],
+  "grid_10_cm": {
+    "Wang-001": {
+      "levels": 3810,
+      "row_error": 1.234568003383174e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.8078837273527585,
+          "energized": 2.6183996868417492e-08,
+          "overflow": 1.9400025664405406e-14,
+          "rate": 5.678715513226866e-11
+        },
+        {
+          "steps": 64,
+          "conditional": 0.8078837530932326,
+          "energized": 7.74107680785345e-12,
+          "overflow": 1.9400025664516604e-14,
+          "rate": 5.6787156941598695e-11
+        }
+      ]
+    },
+    "Wang-002": {
+      "levels": 3810,
+      "row_error": 1.234568003383174e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.8723604725577302,
+          "energized": 1.3752254522896743e-11,
+          "overflow": 3.7934199136130474e-14,
+          "rate": 6.131930599558185e-11
+        },
+        {
+          "steps": 64,
+          "conditional": 0.8723604725712676,
+          "energized": 3.6263475616674124e-19,
+          "overflow": 3.7934199136130625e-14,
+          "rate": 6.131930599653342e-11
+        }
+      ]
+    },
+    "Wang-003": {
+      "levels": 3810,
+      "row_error": 1.234568003383174e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.9091769852450841,
+          "energized": 2.195487052274496e-14,
+          "overflow": 6.240078694848935e-14,
+          "rate": 6.390718460560986e-11
+        },
+        {
+          "steps": 64,
+          "conditional": 0.9091769852450555,
+          "energized": 1.3095306260991546e-26,
+          "overflow": 6.240078694848933e-14,
+          "rate": 6.390718460560786e-11
+        }
+      ]
+    },
+    "Wang-004": {
+      "levels": 4394,
+      "row_error": 3.7836400679225335e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.22217145365296112,
+          "energized": 0.0005613998441347324,
+          "overflow": 2.6864004165343084e-15,
+          "rate": 1.7041483826445953e-11
+        },
+        {
+          "steps": 64,
+          "conditional": 0.22244180465765281,
+          "energized": 0.00025855160386462463,
+          "overflow": 2.686400427341378e-15,
+          "rate": 1.7062220884236978e-11
+        }
+      ]
+    },
+    "Wang-005": {
+      "levels": 4394,
+      "row_error": 3.7836400679225335e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.34342990178575183,
+          "energized": 2.3353784077358855e-06,
+          "overflow": 7.357645587676567e-15,
+          "rate": 2.634251619896087e-11
+        },
+        {
+          "steps": 64,
+          "conditional": 0.34343198282936,
+          "energized": 1.0384161111363847e-07,
+          "overflow": 7.35764558801136e-15,
+          "rate": 2.6342675823747977e-11
+        }
+      ]
+    },
+    "Wang-006": {
+      "levels": 4394,
+      "row_error": 3.7836400679225335e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.4371458968091983,
+          "energized": 8.377175466342677e-09,
+          "overflow": 1.4362557871288718e-14,
+          "rate": 3.3530926713508837e-11
+        },
+        {
+          "steps": 64,
+          "conditional": 0.43714590476305143,
+          "energized": 5.632647020146639e-12,
+          "overflow": 1.4362557871291962e-14,
+          "rate": 3.3530927323602786e-11
+        }
+      ]
+    },
+    "Wang-007": {
+      "levels": 4394,
+      "row_error": 3.7836400679225335e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.5118306650969271,
+          "energized": 4.2080099488454175e-11,
+          "overflow": 2.3815524043467786e-14,
+          "rate": 3.925956218818712e-11
+        },
+        {
+          "steps": 64,
+          "conditional": 0.5118306651373233,
+          "energized": 9.301923279749479e-17,
+          "overflow": 2.3815524043467818e-14,
+          "rate": 3.925956219128568e-11
+        }
+      ]
+    },
+    "Wang-008": {
+      "levels": 4950,
+      "row_error": 5.719869022868806e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.07843365087115989,
+          "energized": 0.0001925903865189584,
+          "overflow": 2.6551447255383304e-15,
+          "rate": 6.354353668001248e-12
+        },
+        {
+          "steps": 64,
+          "conditional": 0.07850707679671232,
+          "energized": 0.00010100384809549956,
+          "overflow": 2.6551447261104905e-15,
+          "rate": 6.36030231751811e-12
+        }
+      ]
+    },
+    "Wang-009": {
+      "levels": 4950,
+      "row_error": 5.719869022868806e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.11344919719128742,
+          "energized": 1.3400665945537298e-05,
+          "overflow": 4.997910972741717e-15,
+          "rate": 9.19116111894937e-12
+        },
+        {
+          "steps": 64,
+          "conditional": 0.11345760316931595,
+          "energized": 3.1905595431729217e-06,
+          "overflow": 4.997910972911873e-15,
+          "rate": 9.191842134772621e-12
+        }
+      ]
+    },
+    "Wang-010": {
+      "levels": 4950,
+      "row_error": 5.719869022868806e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.1616369773490427,
+          "energized": 2.177896032010356e-07,
+          "overflow": 9.68341460584724e-15,
+          "rate": 1.3095125733592352e-11
+        },
+        {
+          "steps": 64,
+          "conditional": 0.16163715655689728,
+          "energized": 7.6692112616191e-09,
+          "overflow": 9.68341460585647e-15,
+          "rate": 1.3095140252234229e-11
+        }
+      ]
+    },
+    "Wang-011": {
+      "levels": 4950,
+      "row_error": 5.719869022868806e-13,
+      "solutions": [
+        {
+          "steps": 16,
+          "conditional": 0.2065254461915633,
+          "energized": 3.5504948036633167e-09,
+          "overflow": 1.5930684557123297e-14,
+          "rate": 1.6731794478095642e-11
+        },
+        {
+          "steps": 64,
+          "conditional": 0.20652544929926064,
+          "energized": 7.880095795552659e-12,
+          "overflow": 1.5930684557123612e-14,
+          "rate": 1.673179472986778e-11
+        }
+      ]
+    }
+  },
+  "grid_20_cm": {
+    "Wang-001": {
+      "levels": 1906,
+      "row_error": 4.6629367034256575e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.8044103671342607,
+          "energized": 7.540263700391618e-12,
+          "overflow": 1.803966257157189e-14,
+          "rate": 5.654300830905636e-11
+        }
+      ]
+    },
+    "Wang-002": {
+      "levels": 1906,
+      "row_error": 4.6629367034256575e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.8696782104945541,
+          "energized": 3.528086486806235e-19,
+          "overflow": 3.5513191069624344e-14,
+          "rate": 6.113076644870164e-11
+        }
+      ]
+    },
+    "Wang-003": {
+      "levels": 1906,
+      "row_error": 4.6629367034256575e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.9070712441185458,
+          "energized": 1.2732485167886814e-26,
+          "overflow": 5.867441555086298e-14,
+          "rate": 6.375916943464837e-11
+        }
+      ]
+    },
+    "Wang-004": {
+      "levels": 2198,
+      "row_error": 4.1300296516055823e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.21881959725511113,
+          "energized": 0.00025026261754796514,
+          "overflow": 2.5307162986244223e-15,
+          "rate": 1.6784382359748282e-11
+        }
+      ]
+    },
+    "Wang-005": {
+      "levels": 2198,
+      "row_error": 4.1300296516055823e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.3386892408851406,
+          "energized": 1.0030070784833055e-07,
+          "overflow": 6.931392029131608e-15,
+          "rate": 2.5978887592602535e-11
+        }
+      ]
+    },
+    "Wang-006": {
+      "levels": 2198,
+      "row_error": 4.1300296516055823e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.43187027249155713,
+          "energized": 5.430913309705394e-12,
+          "overflow": 1.3540632532902238e-14,
+          "rate": 3.3126264165709514e-11
+        }
+      ]
+    },
+    "Wang-007": {
+      "levels": 2198,
+      "row_error": 4.1300296516055823e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.5063410209652537,
+          "energized": 8.952963819571053e-17,
+          "overflow": 2.2489944713576114e-14,
+          "rate": 3.8838483421564885e-11
+        }
+      ]
+    },
+    "Wang-008": {
+      "levels": 2476,
+      "row_error": 8.215650382226158e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.07671696527842777,
+          "energized": 9.716351899877559e-05,
+          "overflow": 2.5100910533241707e-15,
+          "rate": 6.215275258774815e-12
+        }
+      ]
+    },
+    "Wang-009": {
+      "levels": 2476,
+      "row_error": 8.215650382226158e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.11101596045848657,
+          "energized": 3.0659444853634513e-06,
+          "overflow": 4.724869901696482e-15,
+          "rate": 8.994030849142257e-12
+        }
+      ]
+    },
+    "Wang-010": {
+      "levels": 2476,
+      "row_error": 8.215650382226158e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.15839846216960857,
+          "energized": 7.35667679208715e-09,
+          "overflow": 9.154402608612498e-15,
+          "rate": 1.283275530226921e-11
+        }
+      ]
+    },
+    "Wang-011": {
+      "levels": 2476,
+      "row_error": 8.215650382226158e-14,
+      "solutions": [
+        {
+          "steps": 64,
+          "conditional": 0.20263590872924614,
+          "energized": 7.543017836863809e-12,
+          "overflow": 1.5060387104303903e-14,
+          "rate": 1.6416681049535462e-11
+        }
+      ]
+    }
+  }
+}
