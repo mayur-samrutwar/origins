@@ -6,3 +6,5 @@ inputs/** -text linguist-vendored=true
 evidence/** -text linguist-generated=true
 revised/evidence/** -text linguist-generated=true
 Origins.html -text linguist-generated=true
+native/results/** -text linguist-generated=true
+native/inputs/** -text linguist-generated=true

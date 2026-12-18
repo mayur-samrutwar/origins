@@ -1,0 +1,59 @@
+[
+  {
+    "device": "Apple M3 Pro",
+    "molecules": 1024,
+    "atoms": 2167,
+    "frames": 16,
+    "maximum_energy_difference_eV": 0.0,
+    "maximum_force_difference_eV_A": 0.0,
+    "seconds_per_evaluation": {
+      "full": [
+        0.008145596308168024,
+        0.007695455802604556
+      ],
+      "symmetry": [
+        0.005615468486212194,
+        0.005406411393778399
+      ]
+    },
+    "speedup": 1.4372368673270373
+  },
+  {
+    "device": "Apple M3 Pro",
+    "molecules": 8192,
+    "atoms": 17334,
+    "frames": 16,
+    "maximum_energy_difference_eV": 0.0,
+    "maximum_force_difference_eV_A": 0.0,
+    "seconds_per_evaluation": {
+      "full": [
+        0.048365448019467294,
+        0.043912377615924925
+      ],
+      "symmetry": [
+        0.030309057387057692,
+        0.02822843482135795
+      ]
+    },
+    "speedup": 1.5763884333624716
+  },
+  {
+    "device": "Apple M3 Pro",
+    "molecules": 32768,
+    "atoms": 69335,
+    "frames": 16,
+    "maximum_energy_difference_eV": 0.0,
+    "maximum_force_difference_eV_A": 0.0,
+    "seconds_per_evaluation": {
+      "full": [
+        0.1823038748698309,
+        0.18472635417128913
+      ],
+      "symmetry": [
+        0.12091606773901731,
+        0.11483631259761751
+      ]
+    },
+    "speedup": 1.5568463339247365
+  }
+]

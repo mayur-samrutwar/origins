@@ -1,0 +1,21 @@
+.gas-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(328px,1fr);gap:20px;align-items:stretch}
+.readout{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:24px;border-block:1px solid var(--hair);padding:16px 0;gap:12px;color:var(--muted);font-size:13px}
+.readout b{display:block;font:600 23px var(--mono);letter-spacing:-1px;color:var(--ink)}.readout>div:last-child b{color:var(--green)}
+.plate{border-radius:16px;background:#0a2128;color:#effaf8;padding:17px 20px;align-content:center}
+.plate>.row:last-child{font:12px var(--mono);color:#b4d2d5}
+.toggle{display:flex;gap:2px;border-radius:9px;background:#203a41;padding:3px}
+.toggle button{background:none;border:none;font:600 13px var(--mono);padding:6px 14px;color:#c0dbdd}
+.toggle button[aria-pressed=true]{background:#d6f6ed;color:#103234}
+#map,#detail{width:100%;display:block;background:#081c23;border:1px solid #ffffff18;margin:15px 0}
+#map{aspect-ratio:1;cursor:crosshair}#detail{aspect-ratio:1.7;border-radius:10px}
+.controls{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.controls label{display:block;margin:19px 0 7px;font-weight:600;font-size:14px;color:var(--ink)}#species{flex:1;width:100%}
+#nm,#particle{font:12px var(--mono);color:var(--green)}#nm{margin-top:10px}#depth{accent-color:var(--green);width:100%;margin:7px 0}
+.keys{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.keys span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;background:#f7fafb;border-radius:50%;border:1px solid #bdd0d0}
+.keys span:nth-child(2):before{background:#64daaa}.keys span:nth-child(3):before{background:#71b5fb}.keys span:nth-child(4):before{background:#ff9563}
+.footnote{margin-top:18px;border-top:1px solid var(--hair);padding-top:16px;color:var(--muted);font-size:13px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:32px 0 52px}.notes p{font-size:14px;margin-top:8px}
+@media(min-width:1150px){.gas-grid{grid-template-columns:minmax(0,630px) 1fr}}
+@media(max-width:940px){.gas-grid{grid-template-columns:minmax(0,1fr) minmax(310px,.9fr)}.readout{font-size:12px}.readout b{font-size:20px}.keys{gap:9px}}
+@media(max-width:760px){.gas-grid,.notes{grid-template-columns:1fr;gap:15px}.readout{grid-template-columns:repeat(3,1fr);gap:11px}.readout>div:last-child{grid-column:span 2}.plate{padding:14px}.notes{margin:23px 4px 40px}.toggle button{padding:6px 10px}.plate>.row:last-child{font-size:11px}}

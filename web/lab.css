@@ -45,3 +45,4 @@ a.tag:hover{background:#e3f1ea}
 .conditions select{display:block;margin:4px 0;width:100%;font-size:12px;padding:6px 2px}
 @media(max-width:760px){nav a{padding-inline:2px;font-size:12px}}
 @media(max-width:390px){nav a{font-size:11px}}
+@media(max-width:760px){nav{gap:2px}nav a{white-space:nowrap}}@media(max-width:355px){nav a{font-size:10px;padding-inline:1px}}
