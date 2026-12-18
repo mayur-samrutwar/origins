@@ -1,0 +1,16 @@
+# Stage 2 entrance-channel test
+
+The [Stage 1 results](../ethane/results.json) are known. This is a model-development test on those same conditions. There is no blind validation claim. These choices are recorded while the electronic grid is being calculated, before scoring the grid. No measured kinetic coefficient goes into either surface or model.
+
+## Fixed calculation
+
+1. Use the Stage 1 planar methyl geometry. Draw four independently scrambled Sobol sets of 32 relative orientations each. Use uniform normals modulo the two equivalent methyl faces, uniform relative azimuth and independent uniform threefold twists. Use the same 128 configurations at all 11 radii from 2.60 to 6.00 Å in [the generator](../../capture_surface.py). No orientation may be dropped. Additional face, eclipsed, cross and edge geometries are diagnostics only.
+2. At each point evaluate a singlet CASSCF(2,2) plus strongly contracted NEVPT2 energy, with cc-pVDZ and frozen nuclear positions. Subtract both doublets, each CASSCF(1,1) plus NEVPT2 using the full dimer basis with ghost centers. Reference to 20 Å. Report sensitivity with no counterpoise subtraction and with CASSCF alone. Check selected points with aug-cc-pVDZ, including the first two orientations per scramble at 3.10, 3.60 and 4.10 Å. Do not use them to shift the surface.
+3. Minimize the classical inward phase-space flux over the sampled spherical separation surfaces **at each available energy**, then thermally average. Treat methyl vibrations as spectators on approach. Keep the unpolarized singlet and identical-pair factors. Recompute the injection spectrum and the matching reverse rates from this same flux. Keep the Stage 1 ethane density of states and helium collision model. The first-passage observable is unchanged.
+4. Report the contribution of both outer and inner grid endpoints, angular sampling variation over the four scrambles, 64 vs 128 orientations, a coarser radial grid, the original and halved energy spacing, and a canonical single-surface flux as a cross-check. If an endpoint carries more than 5% of thermal flux, or the rate changes more than 5% on halving the orientation count or the energy spacing, flag resolution. Add a separate grid extension if necessary. Preserve the fixed result.
+
+## Comparison
+
+Compare the high-pressure limit to the previously known [Sangwan et al. temperature fit](https://pubmed.ncbi.nlm.nih.gov/25973698/) at 292, 298, 500 and 714 K. Report the sign of the endpoint temperature dependence and all ratios. The four numbers come from one correlated fit. A negative temperature dependence and a smaller geometric mean fold error than Stage 1 are the targets. For the 11 [Wang et al. conditions](../ethane/protocol.md), retain the original test of all predictions within the supplied bands, and report the direction of each miss. A pressure-dependent score is diagnostic even if capture fails. No tuning to either comparison.
+
+The test assumes a reactive electronic surface, rigid fragments, classical relative and rotational motion, rapid redistribution once captured and no dynamical recrossing correction. It cannot demonstrate a new bond trajectory. A test of collision energy transfer is separate.
