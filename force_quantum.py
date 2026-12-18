@@ -44,7 +44,7 @@ def execute(raw, kind, workers):
     failures = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
         tasks = {
-            pool.submit(calculate, raw, p): p["id"]
+            pool.submit(calculate, raw, p, incore=True): p["id"]
             for row in subset(kind)
             for p in jobs(row, kind == "fine")
         }
@@ -95,7 +95,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("raw", type=Path)
     p.add_argument("kind", choices=["train", "test", "fine"])
-    p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--workers", type=int, default=3)
     p.add_argument("--pack", type=Path)
     a = p.parse_args()
     if a.pack:

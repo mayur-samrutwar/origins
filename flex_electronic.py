@@ -19,7 +19,7 @@ CUTS = (2.55, 2.85, 3.1, 3.35, 3.6, 3.85, 4.1, 4.5, 5.2, 6.2)
 STEP = 0.004
 
 
-def solve(x, basis, mode, buf):
+def solve(x, basis, mode, buf, ao_cache=None):
     from pyscf import df, fci, gto, mcscf, mrpt, scf
 
     labels = [
@@ -60,7 +60,17 @@ def solve(x, basis, mode, buf):
     mc.conv_tol = 1.0e-9
     mc.conv_tol_grad = 1.0e-5
     mc.max_cycle_macro = 90
-    mc.kernel(hf.mo_coeff)
+    if ao_cache is None:
+        mc.kernel(hf.mo_coeff)
+    else:
+        # The density-fitted CASSCF transform otherwise writes a large
+        # scratch dataset on every iteration. Isolated worker processes
+        # scope this override to the single orbital optimization.
+        import h5py
+        from pyscf import lib
+
+        with lib.temporary_env(lib, H5TmpFile=h5py.File.in_memory):
+            mc.kernel(hf.mo_coeff)
     if not mc.converged:
         raise ArithmeticError("CASSCF failed")
     ss = float(fci.spin_op.spin_square0(mc.ci, mc.ncas, mc.nelecas)[0])
@@ -69,6 +79,14 @@ def solve(x, basis, mode, buf):
     occ = np.linalg.eigvalsh(mc.fcisolver.make_rdm1(mc.ci, mc.ncas, mc.nelecas))
     # Use the same conventional NEVPT2 transform on all platforms. The
     # default branch in PySCF depends on available memory reporting.
+    if ao_cache is not None:
+        # Stage 4 only. Ghost charges change one-electron terms, but the
+        # dimer and both fragments have the same AO functions in the same order.
+        # Reuse exact packed Coulomb integrals only within a single point.
+        if not ao_cache:
+            ao_cache.append(m.intor("int2e", aosym="s8"))
+        mc._scf._eri = ao_cache[0]
+        mc.mol.incore_anyway = True
     correction = float(mrpt.NEVPT(mc, density_fit=False).kernel())
     if not (math.isfinite(mc.e_tot + correction) and correction < 0):
         raise ArithmeticError("Invalid electronic energy")
@@ -88,13 +106,16 @@ def interaction(row):
     return (total(row["pair"]) - total(row["A"]) - total(row["B"])) * HARTREE
 
 
-def point(job):
+def point(job, *, incore=False):
     import pyscf
 
     result = {**job, "pyscf": pyscf.__version__}
+    ao_cache = [] if incore else None
+    if incore:
+        result["integral_storage"] = "shared_s8_memory"
     buf = None
     for name in ("pair", "A", "B"):
-        result[name], buf = solve(job["xyz_A"], job["basis"], name, buf)
+        result[name], buf = solve(job["xyz_A"], job["basis"], name, buf, ao_cache)
     result["interaction_eV"] = interaction(result)
     return result
 
@@ -149,14 +170,14 @@ def jobs(kind):
         raise ValueError(kind)
 
 
-def calculate(path, case):
+def calculate(path, case, *, incore=False):
     dest = path / (case["id"] + ".json")
     if dest.exists():
         old = json.loads(dest.read_text())
         if any(old[k] != v for k, v in case.items()):
             raise ValueError("Stale input")
         return
-    row = point(case)
+    row = point(case, incore=incore)
     tmp = dest.with_suffix(".partial")
     tmp.write_text(json.dumps(row, allow_nan=False) + "\n")
     tmp.replace(dest)
