@@ -79,7 +79,7 @@ def transport(absorb,ray,mu,albedo,cache=None):
     return dict(direct=direct,down=down,up=up,lost=lost)
 
 @lru_cache(None)
-def spectral(bin_nm=.1,profile="archive"):
+def spectral(bin_nm=.1,profile="archive",include_optics=False):
     d=load()
     a=epoch0(d)
     if profile not in ("archive","no_ozone","no_oxygen"):raise ValueError("unknown profile")
@@ -123,7 +123,10 @@ def spectral(bin_nm=.1,profile="archive"):
     absorb=col@sig
     ray=col@d['ray_cm2']
     photons=d['sun_W_m2_nm']*(hi-lo)*nm*1e-9/(h*c)
-    return a,nm,absorb,ray,photons,col,branches,errors
+    result=a,nm,absorb,ray,photons,col,branches,errors
+    if include_optics:
+        return (*result,sig,d['ray_cm2'])
+    return result
 
 def calculate(angle=60.,albedo=.2,scale=1.,streams=True,bin_nm=.1,profile="archive",directions=0):
     if not 0<=angle<=85. or scale<0:raise ValueError('out of range')

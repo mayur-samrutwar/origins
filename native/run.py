@@ -308,7 +308,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("weights", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--scenario", choices=SCENARIOS, default="impulse")
+    source = p.add_mutually_exclusive_group()
+    source.add_argument("--scenario", choices=SCENARIOS, default="impulse")
+    source.add_argument(
+        "--cell", type=Path, help="Exported planet.py population, sampled at local temperature"
+    )
     p.add_argument("--molecules", type=int, default=512)
     p.add_argument("--steps", type=int, default=1000)
     p.add_argument("--dt", type=float, default=0.2)
@@ -320,4 +324,8 @@ if __name__ == "__main__":
         "--h2-fci", action="store_true", help="Use an electronic H2 energy curve with --thermal"
     )
     p.add_argument("--save", action="store_true")
-    simulate(**vars(p.parse_args()))
+    options = vars(p.parse_args())
+    sampled = options.pop("cell")
+    if sampled is not None:
+        options["scenario"] = sampled
+    simulate(**options)

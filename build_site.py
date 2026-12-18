@@ -43,6 +43,8 @@ def histories():
 def build(dest):
     (dest/'study').mkdir(parents=True,exist_ok=True)
     styles=web('style.css')+web('lab.css')
+    from planet_web import build_atmosphere
+    build_atmosphere(dest,template,styles,web)
     (dest/'gas').mkdir(exist_ok=True)
     snapshot = Path('native/results/rich/view.json').read_text().strip()
     viewer = template('gas').replace('/*STYLE*/',styles+web('gas.css'))

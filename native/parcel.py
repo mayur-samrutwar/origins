@@ -46,7 +46,43 @@ SCENARIOS = {
 }
 
 
+def cell_atmosphere(path):
+    """Read one fixed altitude and solar angle without multiplying any trajectory."""
+    raw = path.read_bytes()
+    d = json.loads(raw)
+    if d.get("format") != "origins-atmospheric-cell-1":
+        raise ValueError("Use planet.py cell to export a population")
+    counts = d["particles"]
+    if (
+        not counts
+        or any(type(n) is not int or n < 0 for n in counts.values())
+        or not sum(counts.values())
+    ):
+        raise ValueError("Invalid atmospheric population")
+    temperature, pressure = float(d["temperature_K"]), float(d["pressure_bar"])
+    if not (0 < temperature < 1.0e5 and 0 < pressure < 1.0e5):
+        raise ValueError("Invalid cell temperature or pressure")
+    total = sum(counts.values())
+    p = path.resolve()
+    return dict(
+        scenario="atmospheric-cell",
+        source=str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else path.name,
+        source_sha256=hashlib.sha256(raw).hexdigest(),
+        source_time_s=d["source_time_s"],
+        temperature_K=temperature,
+        pressure_bar=pressure,
+        ring=d["ring"],
+        layer=d["layer"],
+        altitude_km=d["altitude_km"],
+        mu=d["mu"],
+        atoms_global=d["atoms_global"],
+        mole_fractions={k: v / total for k, v in counts.items() if v},
+    )
+
+
 def atmosphere(scenario):
+    if isinstance(scenario, Path):
+        return cell_atmosphere(scenario)
     path, index = SCENARIOS[scenario]
     with (ROOT / path).open() as stream:
         row = next(itertools.islice(csv.DictReader(stream), index, index + 1))
@@ -180,7 +216,12 @@ def prepare(scenario, n, seed, thermal=False, h2_fci=False):
     rng = np.random.default_rng(seed)
     names = np.repeat(list(counts), list(counts.values()))
     rng.shuffle(names)
-    internal = temp if thermal and meta["source_time_s"] > 0 else AMBIENT_K
+    local = meta["scenario"] == "atmospheric-cell"
+    internal = temp if local or (thermal and meta["source_time_s"] > 0) else AMBIENT_K
+    if local:
+        meta["unrepresented_mole_fraction"] = sum(
+            f for s, f in meta["mole_fractions"].items() if s not in counts
+        )
     if h2_fci:
         if not thermal or "H2" not in counts:
             raise ValueError("H2 sampling requires --thermal and at least one H2")

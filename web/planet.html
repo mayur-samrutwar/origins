@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origins · A whole atmosphere</title>
+<meta name="description" content="Explore a one-second simulation of sunlight over a possible early Earth atmosphere. Inspect 100 altitude layers, eight daylight angles and the night side.">
+<style>/*STYLE*/</style></head>
+<body>
+<header><div class="row shell">
+<!--brand-->
+<nav aria-label="Origins"><a href="/projects/origins/atmosphere" aria-current="page">Atmosphere</a><a href="/projects/origins/gas">Gas volume</a><a href="/projects/origins">Collision lab</a><a href="/projects/origins/batch">Batch runs</a><a href="/projects/origins/study">Study</a><a href="https://github.com/mayur-samrutwar/origins">GitHub ↗</a></nav>
+<a class="rightnote" href="/projects">← mrsr.in</a>
+</div></header>
+<main class="shell">
+<div class="title"><div><div class="eyebrow">Early Earth &nbsp; / &nbsp; Atmospheric chemistry</div>
+<h1><span id="total">2.25 × 10⁴⁴</span> atoms in one atmosphere</h1></div>
+<a class="tag" href="https://github.com/mayur-samrutwar/origins/blob/main/ATMOSPHERE.md">Methods &amp; data ↗</a></div>
+<p class="lead">One second of modeled sunlight across 100 altitude layers. The calculation tracks how many molecules of each kind occupy each region. Individual paths are simulated separately in the <a href="/projects/origins/gas">GPU gas volume</a>.</p>
+<noscript>This display needs JavaScript. <a href="https://github.com/mayur-samrutwar/origins/tree/main/evidence/planet">Read the saved runs</a>.</noscript>
+<div class="cases" role="group" aria-label="Saved model run">
+<button data-run="target" aria-pressed="true">Target count</button><button data-run="bar">1 bar</button><button data-run="no_ozone">No ozone</button><button data-run="dark">No sunlight</button>
+</div>
+<div class="numbers">
+<div><span>Surface pressure</span><b id="pres"></b></div>
+<div><span>UV breakups in 1 s</span><b id="events"></b></div>
+<div><span>Atoms gained or lost</span><b id="delta"></b></div>
+</div>
+<div class="world">
+<section class="heat">
+<div class="row"><h2>Where UV splits molecules</h2><select id="gas" aria-label="Filter molecular species"><option>All gases</option><option>CO₂</option><option>H₂O</option><option>CH₄</option><option>O₂</option><option>O₃</option></select></div>
+<div class="sub">Breakups per cubic metre in one second · logarithmic color scale</div>
+<div id="chart"><canvas id="grid" tabindex="0" role="application" aria-label="UV breakup rates by solar angle and height. Use the arrow keys, tap a cell or use the controls below."></canvas></div>
+<div class="keyline"><span id="low"></span><i></i><span id="high"></span></div>
+<div class="sub">Black means zero. Each column samples a different fraction of the planet.</div>
+</section>
+<section class="card probe">
+<div class="row"><h2>Inspect a layer</h2><button class="textbtn" id="peak">Go to peak ↗</button></div>
+<p class="caption" id="tip">Select a cell or move the controls to inspect its local conditions.</p>
+<div class="row"><label for="alt">Altitude</label><output id="height" for="alt"></output></div>
+<input type="range" min="0" max="99" value="17" id="alt" step="1">
+<label for="zone">Sun angle from overhead</label>
+<select id="zone"></select>
+<div class="reading" aria-live="polite"><span id="type">All gases</span><b id="local"></b><span>UV breakups / m³ in 1 s</span></div>
+<dl><div><dt>Temperature</dt><dd id="temp"></dd></div><div><dt>Layer pressure</dt><dd id="bar"></dd></div><div><dt>Atoms in this region</dt><dd id="inventory"></dd></div></dl>
+</section>
+</div>
+<section class="explain"><div><h2>What the counts mean</h2>
+<p id="context"></p>
+<p>A breakup occurs when a molecule absorbs a photon and splits through a known channel. These counts cannot establish the formation of new bonds or life. They depend on the assumed atmosphere, especially its ozone content.</p>
+<a class="textbtn" id="source" href="https://github.com/mayur-samrutwar/origins/tree/main/evidence/planet/target">Open this run on GitHub ↗</a></div>
+<div><h2>Element balance</h2><dl id="elements"></dl>
+<details><summary>Full modeled atom count</summary><div id="full"></div><p>The integer total is exact within this calculation. Early Earth's actual atmosphere is uncertain.</p></details></div></section>
+</main><script>/*CODE*/</script></body></html>

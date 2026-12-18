@@ -19,6 +19,22 @@ from run import SUM, Monitor
 
 
 class ParcelTests(unittest.TestCase):
+    def test_atmospheric_samples(self):
+        archive = NATIVE.parent / "evidence/planet"
+        for name in ("surface", "upper"):
+            saved = json.loads((archive / (name + "-gpu") / "summary.json").read_text())
+            src = archive / (name + ".json")
+            meta, state = prepare(src, saved["molecules"], saved["seed"])
+            self.assertEqual(meta["source_sha256"], saved["source_sha256"])
+            self.assertEqual(meta["atoms_global"], 225 * 10**42)
+            self.assertEqual(meta["counts"], saved["counts"])
+            self.assertEqual(meta["element_counts"], saved["element_counts"])
+            self.assertEqual(meta["internal_velocity_K"], saved["temperature_K"])
+            self.assertAlmostEqual(meta["box_A"], saved["box_A"])
+            self.assertEqual(len(state["x"]), saved["atoms"])
+            self.assertGreater(meta["unrepresented_mole_fraction"], 0)
+            self.assertEqual(saved["checked_frames"], saved["steps"] + 1)
+
     def test_scale(self):
         data = gas_scale()
         self.assertAlmostEqual(data["atoms_per_cm3"] / 1.0e19, 5.232, places=3)
