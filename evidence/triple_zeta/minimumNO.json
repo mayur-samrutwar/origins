@@ -1,0 +1,14 @@
+{
+  "case": "minimumNO",
+  "basis": "cc-pvtz",
+  "solver": "DIIS",
+  "atoms": "NO",
+  "spin2": 1,
+  "dist_A": 1.15077,
+  "hf_Eh": -129.29664910167122,
+  "HF_spin2_expectation": 0.7952018664398954,
+  "HF_Mayer_index": 2.142700298649939,
+  "ccsd_Eh": -129.69838743964385,
+  "triples_Eh": -0.018435372294804006,
+  "total_Eh": -129.71682281193867
+}

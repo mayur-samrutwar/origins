@@ -1,0 +1,60 @@
+{
+  "angle_deg": 60.0,
+  "albedo": 0.2,
+  "scale": 1.0,
+  "diffuse": true,
+  "incoming_200_300": 6.697796906148239e+18,
+  "ground_direct_200_300": 1.913265921341832e+17,
+  "ground_diffuse_200_300": 2.4432650427737754e+18,
+  "max_photon_residual": 3.1086244689504383e-15,
+  "max_photon_weighted_residual": 7.35015368407625e-16,
+  "primary_ground_O": 7.446087239767558e+16,
+  "excited_O1D": 1.9762199512448436e+16,
+  "quench_to_O": 1.9761605837830252e+16,
+  "OH_from_water_O1D": 2306531566.4147086,
+  "primary_OH": 4490267737463810.0,
+  "primary_H": 4491514100829232.5,
+  "peak_source_km": 20.5,
+  "dissociations_m2_s": {
+    "N2 + hv => N + N2D": 0.0,
+    "CO2 + hv => CO + O": 5.906364981723506e+16,
+    "CO2 + hv => CO + O1D": 1.5860016712514536e+16,
+    "H2O + hv => H2 + O1D": 39820528808.12471,
+    "H2O + hv => O + H + H": 47171932933.15058,
+    "H2O + hv => OH + H": 4490267737463810.0,
+    "CH4 + hv => 1CH2 + H2": 911152668530.887,
+    "CH4 + hv => CH + H2 + H": 139212359798.89453,
+    "CH4 + hv => CH2 + H + H": 102437527664.42407,
+    "CH4 + hv => CH3 + H": 807932084427.6871,
+    "O2 + hv => O + O": 5747516214551253.0,
+    "O2 + hv => O + O1D": 3902142979405093.0,
+    "O3 + hv => O + O2": 0.0,
+    "O3 + hv => O1D + O2": 0.0
+  },
+  "cross_section_clips": {
+    "N2": {
+      "capped_bins": 0,
+      "max_correction_cm2": 0.0
+    },
+    "CO2": {
+      "capped_bins": 0,
+      "max_correction_cm2": 0.0
+    },
+    "H2O": {
+      "capped_bins": 0,
+      "max_correction_cm2": 0.0
+    },
+    "CH4": {
+      "capped_bins": 116,
+      "max_correction_cm2": 4.499854959100521e-22
+    },
+    "O2": {
+      "capped_bins": 69,
+      "max_correction_cm2": 5.170036615081942e-25
+    },
+    "O3": {
+      "capped_bins": 183,
+      "max_correction_cm2": 5.049634183364053e-28
+    }
+  }
+}

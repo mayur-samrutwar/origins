@@ -1,0 +1,24 @@
+[
+  {
+    "basis": "cc-pvdz",
+    "case": 2500,
+    "old_UHF_Eh": -129.2493417165914,
+    "new_UHF_Eh": -129.24934171658236,
+    "old_spin": 1.0764703012995476,
+    "new_spin": 1.0764683661080063,
+    "old_correlated_Eh": -129.59340419387232,
+    "new_correlated_Eh": -129.59340420112594,
+    "new_relative_energy_eV": -4.091634965468308
+  },
+  {
+    "basis": "cc-pvtz",
+    "case": 2500,
+    "old_UHF_Eh": -129.2849324508578,
+    "new_UHF_Eh": -129.28493245086264,
+    "old_spin": 1.0803594942982784,
+    "new_spin": 1.0803597641008782,
+    "old_correlated_Eh": -129.71041168852793,
+    "new_correlated_Eh": -129.71041168940815,
+    "new_relative_energy_eV": -4.548523609126284
+  }
+]

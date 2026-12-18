@@ -1,0 +1,17 @@
+{
+  "label": "solar_O_N2",
+  "attempts": 1024,
+  "successes": 1024,
+  "failures": [],
+  "input_sha": "a2b6ba6eb65de7e40b60366832ddbb70842639e2ee5f564df2a838ccd2eff03c",
+  "steps": 9143318,
+  "quality_flags": 0,
+  "censored": 294,
+  "contacts": 0,
+  "asymptotic_NO": 0,
+  "primary_exchanges": [],
+  "confirmed": [],
+  "half_runs": 8,
+  "workers": 5,
+  "wall_s": 60.15636537503451
+}

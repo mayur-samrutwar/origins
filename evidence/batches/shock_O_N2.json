@@ -1,0 +1,17 @@
+{
+  "label": "shock_O_N2",
+  "attempts": 1024,
+  "successes": 1024,
+  "failures": [],
+  "input_sha": "ac0f2be271a66b87e247960bc7729a5d1cd87c220ecd71a675253e2fa49470b1",
+  "steps": 3958395,
+  "quality_flags": 0,
+  "censored": 12,
+  "contacts": 0,
+  "asymptotic_NO": 0,
+  "primary_exchanges": [],
+  "confirmed": [],
+  "half_runs": 8,
+  "workers": 5,
+  "wall_s": 25.488433874677867
+}

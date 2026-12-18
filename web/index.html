@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origins · Early Earth chemistry</title><style>/*STYLE*/</style></head>
+<body>
+<header><div class="row shell">
+<div class="wordmark"><svg width="31" height="32" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 24L15 7L28 23" stroke="#24766b" stroke-width="3" fill="none"/><circle cx="15" cy="7" r="6" fill="#123c36"/><circle cx="6" cy="24" r="5" fill="#ef7549"/><circle cx="28" cy="23" r="5.7" fill="#24766b"/></svg>Origins <small>0.2</small></div>
+<nav aria-label="Study sections"><button data-tab="bond" aria-current="page">Bond replay</button><button data-tab="flash">Lightning</button><button data-tab="sky">Young Sun</button><button data-tab="checks">Validation</button></nav>
+<div class="rightnote">3.9 Ga &nbsp; / &nbsp; EARTH</div>
+</div></header>
+<main class="shell">
+<section id="bond">
+<div class="title"><div><div class="eyebrow">01 &nbsp; / &nbsp; Molecular trajectories</div><h1>Did a new bond form?</h1></div><span class="tag">Recorded calculations</span></div>
+<div class="split">
+<div class="stage">
+<div class="stagetop row"><div id="reaction"></div><div class="row"><button class="plain" id="trails" aria-pressed="true">Trails on</button><button class="plain" id="reset">Reset view</button></div></div>
+<div class="space"><canvas id="scene" aria-label="Three atom trajectory. Drag to rotate the view." role="img"></canvas>
+<div class="hint">Drag to rotate</div><div id="instant"></div></div>
+<div class="player"><button id="play">Play</button><input aria-label="Trajectory time" id="time" type="range" min="0" step="1" value="0"><output id="now"></output>
+<select aria-label="Playback speed" id="speed"><option value=".4">0.4×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+</div>
+<aside class="card">
+<div class="row"><label for="case">Encounter</label><label for="step">Time step</label></div>
+<div class="picker"><select id="case"></select><select id="step"><option value="0.05">0.05 fs</option><option value="0.1">0.10 fs</option></select></div>
+<div id="verdict" aria-live="polite"></div>
+<div class="metrics" id="metrics"></div>
+<div class="actions"><button id="contact">Contact onset</button><button id="end">Endpoint</button><button id="export" class="export">Export XYZ ↓</button></div>
+</aside></div>
+<div class="split second">
+<div class="card"><div class="row"><h2>Pair distances <small>Å</small></h2><div class="legend" id="distkey"></div></div><canvas class="chart" id="distances" role="img" aria-label="Pair separation in angstroms over time"></canvas><p class="caption">Time in femtoseconds · Click the plot to inspect a frame. The dashed line marks 1.55 Å.</p></div>
+<div class="card"><h2>What repeated?</h2><div id="recap"></div><button class="textbtn" data-go="checks">View accuracy checks →</button></div>
+</div>
+<p class="scope">The trajectories start with an atom and a molecule sampled from modeled conditions. The force calculation has no target product. Lines show proximity and the end-state test checks binding. These are examples of abiotic chemistry.</p>
+</section>
+<section id="flash" hidden>
+<div class="title"><div><div class="eyebrow">02 &nbsp; / &nbsp; Neutral gas around a channel</div><h1>How fast did the energy arrive?</h1></div><span class="tag">49 computed scenarios</span></div>
+<div class="layout"><div class="card"><div class="row wrap"><h2>Peak gas temperature <small>K</small></h2><label>Channel setting <select id="shell"></select></label></div>
+<canvas class="chart tall" role="img" id="peaks" aria-label="Peak gas temperatures for seven deposition widths"></canvas>
+<div class="pulses" id="widths"></div><p class="caption">Energy deposition time in microseconds · Select a pulse to inspect the parcel. Horizontal spacing is categorical.</p></div>
+<div class="card"><h2 id="pulseTitle"></h2><div class="metrics" id="pulse"></div><p id="pulseNote"></p></div></div>
+<div class="layout second"><div class="card"><div class="row wrap"><h2>Cooling after arrival</h2><small>1 kJ/m &nbsp; · &nbsp; 5.5 mm</small></div>
+<canvas class="chart" id="cooling" role="img" aria-label="Reference shell cooling history"></canvas><p class="caption">Temperature in kelvin vs microseconds after the front reached the reference parcel. Colored line shows selected width. Grey shows the impulse.</p></div>
+<div class="card"><h2>Does sunlight change the pulse?</h2><p>The impulse gave about 0.260 ppm of nitric oxide with or without sunlight. Over 62 μs the difference was smaller than the spread between numerical solvers.</p>
+<p>We treat the combined effect as unresolved. The short test cannot tell us what happens over days or years.</p><button class="textbtn" data-go="sky">Explore the UV field →</button></div></div>
+<p class="scope">Effective mechanical energy drives a cylindrical blast. A prescribed finite pulse approximates slower heating. The model excludes the plasma core, electron impacts, and ion chemistry. The gas network already contains NO pathways. Concentrations refer to one parcel at the end of pressure release.</p>
+</section>
+<section id="sky" hidden>
+<div class="title"><div><div class="eyebrow">03 &nbsp; / &nbsp; Photon transport through 100 layers</div><h1>What reached the surface?</h1></div><span class="tag">Young Sun at 1 AU</span></div>
+<div class="layout"><div class="card"><div class="row wrap"><h2>Solar spectrum</h2><label>Diffuse streams <select id="streams"><option value="12">12 directions</option><option value="2">2 directions</option></select></label></div>
+<div id="sunkey" class="legend"></div><canvas class="chart tall" id="light" role="img" aria-label="Top of atmosphere and surface spectral photon flux"></canvas>
+<p class="caption">Wavelength in nm · Photons per m² per second in 1 nm bins. Log scale from 10¹² to 10¹⁹. Values below the plot range sit on its lower edge.</p></div>
+<div class="card"><h2>Surface UV <small>200–300 nm</small></h2><div id="uvdata"></div><p class="caption">Horizontal photon flux per m² per second. Solar zenith angle 60° and surface albedo 0.20. The entire model spans 100–500 nm.</p></div></div>
+<div class="layout second"><div class="card"><h2>Oxygen profile sensitivity</h2><div id="atmospheres" class="tablebox"></div><p class="caption">Eight directions for all three cases. Column sources in molecules per m² per second. Each comparison uses a fixed atmosphere with N₂ as the balance gas.</p></div>
+<div class="card"><h2>Did UV make N–O?</h2><p>No exchange occurred in 1,024 thermalized O + N₂ encounters sampled from the two-direction column. The shock sample of this pair also had zero in 1,024.</p><p>UV split water and CO₂ in the photochemical model. Hot fragments before thermalization and extreme UV below 100 nm remain outside this test.</p><button class="textbtn" id="solarcase">Replay a UV encounter →</button></div></div>
+</section>
+<section id="checks" hidden>
+<div class="title"><div><div class="eyebrow">04 &nbsp; / &nbsp; Numerical and laboratory comparisons</div><h1>Where does the model disagree?</h1></div><span class="tag">No rate fitting</span></div>
+<div class="card"><div class="row wrap"><h2>Thermal reaction rates <small>N + O₂ → NO + O</small></h2><small>cm³ molecule⁻¹ s⁻¹</small></div><div class="tablebox" id="laboratory"></div><p id="labnote"></p></div>
+<div class="layout second"><div class="card"><h2>From contact to bound NO</h2><div id="evidence"></div><p>Both force models share electronic data. Each electronic check tested a frozen fragment after the collision. It cannot independently confirm the whole path.</p></div>
+<div class="card"><h2>Why the correction mattered</h2><p id="correction"></p><p id="extra"></p><button class="textbtn" id="switchcase">See a rejected result →</button></div></div>
+<div class="layout second"><div class="card"><h2>Did the gas need starting O₂?</h2><div id="reactants" class="tablebox"></div><p class="caption">Reference impulse with the removed gases replaced by N₂. Oxygen atoms also occur in CO₂ and water.</p></div><div class="card"><h2>How to read the counts</h2><p id="caution"></p><p>The six-angstrom encounter sphere defines the denominator. These trials do not estimate a per-flash yield, a planetary abundance, or the probability of life.</p></div></div>
+</section>
+<footer><span>Origins 0.2 &nbsp; / &nbsp; Early Earth chemistry</span><span>Offline replay &nbsp; · &nbsp; Rounded display samples &nbsp; · &nbsp; Full precision in the archive</span></footer>
+</main>
+<script>const DATA=/*DATA*/;</script><script>/*CODE*/</script>
+</body></html>

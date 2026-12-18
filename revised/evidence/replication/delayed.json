@@ -1,0 +1,26 @@
+{
+  "after_primary_window": [],
+  "diagnostics": [
+    {
+      "step_fs": 0.05,
+      "continued": 130,
+      "unresolved": 1,
+      "flags": 0,
+      "candidates": 1
+    },
+    {
+      "step_fs": 0.025,
+      "continued": 130,
+      "unresolved": 1,
+      "flags": 0,
+      "candidates": 1
+    },
+    {
+      "step_fs": 0.0125,
+      "continued": 1,
+      "unresolved": 0,
+      "flags": 0,
+      "candidates": 1
+    }
+  ]
+}

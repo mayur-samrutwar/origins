@@ -1,0 +1,18 @@
+{
+  "LICENSE": "9661f05e41bad1ed732199b6fa76250c1967c8eb18c3728f9bba3efe3d22b4bf",
+  "LiteratureSpectra/general_spectral_input.dat": "d8a869a2bdb07b4778cbdf760ad839cc2dc48eaf70587081142a1945bc7cfbe7",
+  "LiteratureSpectra/rugheimer_epoch0_recomputed_A0.2.dat": "6d90774cfc525cd7d610d684f1475f8b78c4e7e6b030ec478db289bcc9232b28",
+  "MixingRatios/rugheimer_earth_epoch0_recomputed_A0.2_mixingratios_v2.dat": "63fb0a8875e456af0f27a67ff3b57df49148897694b8111bfd204c5397de675e",
+  "Raw_Data/Claire_Model/README": "e45d06ab8811ef0e167bc04021bcfea39d58c0b889e245d79aee032ebc849102",
+  "Raw_Data/Claire_Model/claire_youngsun_highres.dat": "47ac9aebb15eb0328b7cf7f837cd4933f3f0d96bee0aff2127959f790c191465",
+  "TPProfiles/rugheimer_earth_epoch0_recomputed_A0.2_atmosphereprofile.dat": "1a7635e13059090c9916d4e4e7e56ae4a0b0e77c5e4fae62652e90d35cbdecf0",
+  "TwoStreamOutput/rugheimer_earth_epoch0.dat": "cbf306a3481072b74e271307b47ab1614c3f46f0a6a8943ebe3c05d0422d5707",
+  "XCs/composite_xc_extended_ch4": "4fb3710c5c185d36197fa0d1748b3ff7d06c7c97d9d622c44ac6307deb8dee7f",
+  "XCs/composite_xc_extended_co2": "fca4f27ed23fe3ee8c3587a049cf5c12ad7f27a3fcf8e60ec24c66e98c8c8aad",
+  "XCs/composite_xc_extended_h2o": "fddfe4e6df0e0cc83333918e1b00773526a74d8eb66500d2c62165bc9f245f3f",
+  "XCs/composite_xc_extended_h2s": "46f91c12039ecf0a4e0fb6f21d58d7b59e78d141460420ea642f941346f3bfcd",
+  "XCs/composite_xc_extended_n2": "d095abc4dd980841e6fadac6576ce93d5bb9b54e34470a47ebad66a5e5e755e6",
+  "XCs/composite_xc_extended_o2": "6a532e11b2c72335e4e7c03eae143bf62cd903db9ec268483315bae4fbe93979",
+  "XCs/composite_xc_extended_o3": "9a568f0bdabec9744ebb6507d6ef531810f1497e707056666b9ea4cfa9e732d2",
+  "XCs/composite_xc_extended_so2": "6c0eaede608fb406ce591ff5ba52fb8dbf84786c48963b54b63af01a067cdb94"
+}

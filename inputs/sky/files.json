@@ -1,0 +1,130 @@
+[
+  {
+    "path": "LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bf37edf4ac12a56e67059ee0ff2abaa1bc310e1b",
+    "size": 1259,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/bf37edf4ac12a56e67059ee0ff2abaa1bc310e1b"
+  },
+  {
+    "path": "LiteratureSpectra/general_spectral_input.dat",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2505f20d5f8811a53c328725e592a8b4b01708fb",
+    "size": 29831,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/2505f20d5f8811a53c328725e592a8b4b01708fb"
+  },
+  {
+    "path": "LiteratureSpectra/rugheimer_epoch0_recomputed_A0.2.dat",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0618842d9171b5389cdf22bbbb8a03c3616b35b7",
+    "size": 10542,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/0618842d9171b5389cdf22bbbb8a03c3616b35b7"
+  },
+  {
+    "path": "MixingRatios/rugheimer_earth_epoch0_recomputed_A0.2_mixingratios_v2.dat",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "48728d96d9d72d2a27d670c2bce8f6edfbaca5cd",
+    "size": 6644,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/48728d96d9d72d2a27d670c2bce8f6edfbaca5cd"
+  },
+  {
+    "path": "Raw_Data/Claire_Model/README",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d52e7b3a8da6b4aec16c8ec77acff8b79ac2007c",
+    "size": 525,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/d52e7b3a8da6b4aec16c8ec77acff8b79ac2007c"
+  },
+  {
+    "path": "Raw_Data/Claire_Model/claire_youngsun_highres.dat",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e3e9c0eaa003e459965c06e267a1993756bfe35b",
+    "size": 4080090,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/e3e9c0eaa003e459965c06e267a1993756bfe35b"
+  },
+  {
+    "path": "TPProfiles/rugheimer_earth_epoch0_recomputed_A0.2_atmosphereprofile.dat",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2dd2bc1818be5e52e35726bef0479ad741120bd2",
+    "size": 6048,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/2dd2bc1818be5e52e35726bef0479ad741120bd2"
+  },
+  {
+    "path": "TwoStreamOutput/rugheimer_earth_epoch0.dat",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8330bfa57060931583262206d54aff2c90d8019a",
+    "size": 16056,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/8330bfa57060931583262206d54aff2c90d8019a"
+  },
+  {
+    "path": "XCs/composite_xc_extended_ch4",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1962e04e2e41567ddc01aa50cf973923f1b1a0b6",
+    "size": 433942,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/1962e04e2e41567ddc01aa50cf973923f1b1a0b6"
+  },
+  {
+    "path": "XCs/composite_xc_extended_co2",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a243e8f3e1172a6a36ce1333cae0ed6f708128a9",
+    "size": 1536062,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/a243e8f3e1172a6a36ce1333cae0ed6f708128a9"
+  },
+  {
+    "path": "XCs/composite_xc_extended_h2o",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ac3ae0a956ac3ba2b83a8e5288ad8725d027c2ae",
+    "size": 1094742,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/ac3ae0a956ac3ba2b83a8e5288ad8725d027c2ae"
+  },
+  {
+    "path": "XCs/composite_xc_extended_h2s",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6ee4f6b8f536afaac7741ddf808548757a5408e7",
+    "size": 2002634,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/6ee4f6b8f536afaac7741ddf808548757a5408e7"
+  },
+  {
+    "path": "XCs/composite_xc_extended_n2",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7fde6aab2f01d96f485640ef939a1a58f8c07140",
+    "size": 467631,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/7fde6aab2f01d96f485640ef939a1a58f8c07140"
+  },
+  {
+    "path": "XCs/composite_xc_extended_o2",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "02811c68b8c08e0f49bf8286909b84942d09acdf",
+    "size": 6210219,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/02811c68b8c08e0f49bf8286909b84942d09acdf"
+  },
+  {
+    "path": "XCs/composite_xc_extended_o3",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "88d07bcd4d40dafe5f44d29a5d5aefb2b4760429",
+    "size": 5238135,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/88d07bcd4d40dafe5f44d29a5d5aefb2b4760429"
+  },
+  {
+    "path": "XCs/composite_xc_extended_so2",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b382d5b171a4dac9a78c8e97b604999cc134e06e",
+    "size": 521852,
+    "url": "https://api.github.com/repos/sukritranjan/ranjansasselov2016b/git/blobs/b382d5b171a4dac9a78c8e97b604999cc134e06e"
+  }
+]

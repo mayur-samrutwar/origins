@@ -1,0 +1,32 @@
+test_approach_points (test_archive.Archive.test_approach_points) ... ok
+test_archived_binding (test_archive.Archive.test_archived_binding) ... ok
+test_comparators (test_archive.Archive.test_comparators) ... ok
+test_controls (test_archive.Archive.test_controls) ... ok
+test_display (test_archive.Archive.test_display) ... ok
+test_download_hashes (test_archive.Archive.test_download_hashes) ... ok
+test_energy_identity (test_archive.Archive.test_energy_identity) ... ok
+test_independent (test_archive.Archive.test_independent) ... ok
+test_primary (test_archive.Archive.test_primary) ... ok
+test_reproduction_inputs (test_archive.Archive.test_reproduction_inputs) ... ok
+test_transfer (test_archive.Archive.test_transfer) ... ok
+test_contact_duration (test_numerics.Collisions.test_contact_duration) ... ok
+test_determinism_and_replay (test_numerics.Collisions.test_determinism_and_replay) ... ok
+test_gradient_and_exchange_symmetry (test_numerics.Collisions.test_gradient_and_exchange_symmetry) ... ok
+test_patch_regression (test_numerics.Collisions.test_patch_regression) ... ok
+test_python_native_and_optimized_parity (test_numerics.Collisions.test_python_native_and_optimized_parity) ... ok
+test_statistics (test_numerics.Collisions.test_statistics) ... ok
+test_inert (test_numerics.Shell.test_inert) ... ok
+test_jump_and_release (test_numerics.Shell.test_jump_and_release) ... ok
+test_light_stoichiometry (test_numerics.Shell.test_light_stoichiometry) ... ok
+test_pulse (test_numerics.Shell.test_pulse) ... ok
+test_solvers (test_numerics.Shell.test_solvers) ... ok
+test_adding_doubling (test_numerics.Solar.test_adding_doubling) ... ok
+test_exact_slab (test_numerics.Solar.test_exact_slab) ... ok
+test_multistream_limits (test_numerics.Solar.test_multistream_limits) ... ok
+test_source (test_numerics.Solar.test_source) ... ok
+test_vacuum_absorption_scattering (test_numerics.Solar.test_vacuum_absorption_scattering) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 14.374s
+
+OK

@@ -1,0 +1,14 @@
+{
+  "case": "2500",
+  "basis": "cc-pvtz",
+  "solver": "DIIS then Newton",
+  "atoms": "NO",
+  "spin2": 1,
+  "dist_A": 1.2139993646551488,
+  "hf_Eh": -129.2849324508578,
+  "HF_spin2_expectation": 1.0803594942982784,
+  "HF_Mayer_index": 1.8078988556931492,
+  "ccsd_Eh": -129.69078096530882,
+  "triples_Eh": -0.019630723219107804,
+  "total_Eh": -129.71041168852793
+}

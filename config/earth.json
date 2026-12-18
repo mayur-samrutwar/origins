@@ -1,0 +1,8 @@
+{
+  "name": "Earth 3.9 Ga, prescribed epoch 0 profile",
+  "profile": "epoch0",
+  "layers": 100,
+  "zenith_deg": 60,
+  "stellar_scale": 1.0,
+  "orbit_au": 1.0
+}

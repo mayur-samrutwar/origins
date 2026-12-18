@@ -1,0 +1,12 @@
+{
+  "NO2_2Ap": {
+    "energy_delta_eV": 0.0,
+    "before": 0.27012209917395824,
+    "corrected": 1.8289545469230006e-06
+  },
+  "NO2_2Ap_nn": {
+    "energy_delta_eV": 0.0,
+    "before": 0.2366337724779013,
+    "corrected": 8.429542639021292e-06
+  }
+}

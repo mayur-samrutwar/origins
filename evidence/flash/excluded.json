@@ -1,0 +1,8 @@
+[
+  {
+    "case": "shell_1000_5.0",
+    "energy_J_m": 1000.0,
+    "radius_mm": 5.0,
+    "reason": "ValueError('jump 3549 K exceeds 3500 K chemistry limit')"
+  }
+]

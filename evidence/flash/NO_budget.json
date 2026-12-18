@@ -1,0 +1,8 @@
+{
+  "gross_forward_per_kg": 343251676600020.25,
+  "gross_backward_per_kg": 19465442436842.09,
+  "net_by_quadrature_per_kg": 5.306135567573971e+18,
+  "endpoint_per_kg": 5.316719317390713e+18,
+  "geom_crossings_per_kg": 9.9178412910858e+16,
+  "forward_per_crossing": 0.003460951496658213
+}

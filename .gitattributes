@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.npz binary
+*.h5 binary
+*.csv -text
+inputs/** -text linguist-vendored=true
+evidence/** -text linguist-generated=true
+revised/evidence/** -text linguist-generated=true
+Origins.html -text linguist-generated=true

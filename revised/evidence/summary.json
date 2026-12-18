@@ -1,0 +1,22 @@
+{
+  "primary": 23,
+  "alternate_match": 21,
+  "same_after_continuation": 23,
+  "late": [
+    1461
+  ],
+  "min_abs_binding_TZ_eV": 3.3437909514545137,
+  "heldout": 179,
+  "fraction": 0.005462646484375,
+  "sampling_interval": [
+    0.0047204999691257375,
+    0.0063207306335355175
+  ],
+  "forward_proxy_GRI": 0.0034609456190183357,
+  "forward_proxy_Baulch_1994": 0.003475051800513374,
+  "forward_proxy_Baulch_2005": 0.002584793621545894,
+  "paired_light_minus_shock_BDF": 2.4429134294951427e-16,
+  "paired_light_minus_shock_Radau": 2.833330502521555e-17,
+  "solver_gap_dark": 7.070764228300514e-16,
+  "rate_comparison_units": "dimensionless, per conditional geometric crossing"
+}

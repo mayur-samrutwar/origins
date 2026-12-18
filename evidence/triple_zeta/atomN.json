@@ -1,0 +1,14 @@
+{
+  "case": "atomN",
+  "basis": "cc-pvtz",
+  "solver": "DIIS",
+  "atoms": "N",
+  "spin2": 3,
+  "dist_A": 0.0,
+  "hf_Eh": -54.400686206511864,
+  "HF_spin2_expectation": 3.756090031827293,
+  "HF_Mayer_index": null,
+  "ccsd_Eh": -54.51243187242757,
+  "triples_Eh": -0.002275481805212036,
+  "total_Eh": -54.51470735423278
+}

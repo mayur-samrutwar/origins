@@ -1,0 +1,14 @@
+{
+  "case": "inputO2",
+  "basis": "cc-pvdz",
+  "solver": "DIIS",
+  "atoms": "OO",
+  "spin2": 2,
+  "dist_A": 1.20761,
+  "hf_Eh": -149.62773809600708,
+  "HF_spin2_expectation": 2.0330576933294893,
+  "HF_Mayer_index": 1.8543212092058767,
+  "ccsd_Eh": -149.97602040920515,
+  "triples_Eh": -0.009712148751537041,
+  "total_Eh": -149.98573255795668
+}
