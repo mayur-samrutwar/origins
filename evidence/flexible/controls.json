@@ -1,0 +1,53 @@
+{
+  "free": {
+    "n": 8192,
+    "device": "Apple M3 Pro",
+    "expected": 895,
+    "counted": 895,
+    "disagreements": 0,
+    "timeouts": 56,
+    "max_drift_eV": 4.902482032775879e-06
+  },
+  "thermal": [
+    {
+      "T_K": 298,
+      "n": 8192,
+      "iterations": 48,
+      "mean_potential_kT": 2.905821946674393,
+      "se_kT": 0.018638560545983597,
+      "rms_height_A": 0.09220958980955862,
+      "rms_stretch_A": 0.026077033571181817,
+      "acceptance": 0.7577997843424479
+    },
+    {
+      "T_K": 298,
+      "n": 8192,
+      "iterations": 192,
+      "mean_potential_kT": 2.9429033812551038,
+      "se_kT": 0.018871783856767427,
+      "rms_height_A": 0.09286243354744136,
+      "rms_stretch_A": 0.02652067042317575,
+      "acceptance": 0.7529589335123698
+    },
+    {
+      "T_K": 714,
+      "n": 8192,
+      "iterations": 48,
+      "mean_potential_kT": 2.892637219159982,
+      "se_kT": 0.0186710281684082,
+      "rms_height_A": 0.1293976342206611,
+      "rms_stretch_A": 0.04066262286961969,
+      "acceptance": 0.6745351155598959
+    },
+    {
+      "T_K": 714,
+      "n": 8192,
+      "iterations": 192,
+      "mean_potential_kT": 2.9122587121953663,
+      "se_kT": 0.0188865826371733,
+      "rms_height_A": 0.12883150189158238,
+      "rms_stretch_A": 0.041165717986162226,
+      "acceptance": 0.6679859161376953
+    }
+  ]
+}

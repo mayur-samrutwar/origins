@@ -13,6 +13,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from flex_fit import model
+from flex_speed import dispatch
 from flex_structure import CONV, KB, MASS, ROOT, planar, read, thermal
 
 TEMPS = (292, 298, 500, 714)
@@ -169,8 +170,10 @@ class Engine:
         return track[: math.ceil(out[1] / stride)], out
 
 
-def run(folder, backend, n, seed, dt, modes, temps, batch):
+def run(folder, backend, n, seed, dt, modes, temps, batch, ordered=False):
     metal = backend == "metal"
+    if ordered and not metal:
+        raise ValueError("Ordered dispatch is a Metal optimization")
     folder.mkdir(exist_ok=True, parents=True)
     learned = read(ROOT / "potential.json")
     sha = hashlib.sha256((ROOT / "potential.json").read_bytes()).hexdigest()
@@ -185,10 +188,15 @@ def run(folder, backend, n, seed, dt, modes, temps, batch):
             x = initial[kind]
             p = coefficients(learned, mode, dt)
             start = time.perf_counter()
-            y, gpu_time = solver.run(x, p, kind == "flex", metal, batch)
+            if ordered:
+                y, gpu_time = dispatch(solver, x, p, kind == "flex", batch)
+            else:
+                y, gpu_time = solver.run(x, p, kind == "flex", metal, batch)
             meta = {
                 **info,
                 "model": mode,
+                "batch": batch,
+                "ordered": ordered,
                 "inputs_sha256": digest(x),
                 "potential_sha256": sha,
                 "columns": COLUMNS,
@@ -220,5 +228,10 @@ if __name__ == "__main__":
     parser.add_argument("--modes", choices=MODES, nargs="+", default=MODES)
     parser.add_argument("--temperatures", choices=TEMPS, nargs="+", type=int, default=TEMPS)
     parser.add_argument("--batch", type=int, default=2048)
+    parser.add_argument(
+        "--ordered",
+        action="store_true",
+        help="Group similar flight times on Metal, then restore input order",
+    )
     a = parser.parse_args()
-    run(a.out, a.backend, a.n, a.seed, a.dt, a.modes, a.temperatures, a.batch)
+    run(a.out, a.backend, a.n, a.seed, a.dt, a.modes, a.temperatures, a.batch, a.ordered)

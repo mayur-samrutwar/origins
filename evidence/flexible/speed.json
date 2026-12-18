@@ -1,0 +1,182 @@
+[
+  {
+    "T_K": 298,
+    "repeat": 0,
+    "batch": 2048,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 2.2061149580404162,
+    "kernel_s": 2.1989250415936112,
+    "outputs_sha256": "eeeb5e6a547e34c244009137898bf1e583f4884b630b4a5b2f6023b800522cb9"
+  },
+  {
+    "T_K": 298,
+    "repeat": 0,
+    "batch": 8192,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.9474917910993099,
+    "kernel_s": 0.9443242498673499,
+    "outputs_sha256": "eeeb5e6a547e34c244009137898bf1e583f4884b630b4a5b2f6023b800522cb9"
+  },
+  {
+    "T_K": 298,
+    "repeat": 0,
+    "batch": 8192,
+    "sorted": true,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.6565291662700474,
+    "kernel_s": 0.652511500287801,
+    "outputs_sha256": "eeeb5e6a547e34c244009137898bf1e583f4884b630b4a5b2f6023b800522cb9"
+  },
+  {
+    "T_K": 298,
+    "repeat": 1,
+    "batch": 8192,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.948024082928896,
+    "kernel_s": 0.9464242500253022,
+    "outputs_sha256": "eeeb5e6a547e34c244009137898bf1e583f4884b630b4a5b2f6023b800522cb9"
+  },
+  {
+    "T_K": 298,
+    "repeat": 1,
+    "batch": 8192,
+    "sorted": true,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.6605703751556575,
+    "kernel_s": 0.6545989997684956,
+    "outputs_sha256": "eeeb5e6a547e34c244009137898bf1e583f4884b630b4a5b2f6023b800522cb9"
+  },
+  {
+    "T_K": 298,
+    "repeat": 1,
+    "batch": 2048,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 2.2310758749954402,
+    "kernel_s": 2.226571791805327,
+    "outputs_sha256": "eeeb5e6a547e34c244009137898bf1e583f4884b630b4a5b2f6023b800522cb9"
+  },
+  {
+    "T_K": 298,
+    "repeat": 2,
+    "batch": 8192,
+    "sorted": true,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.6818074169568717,
+    "kernel_s": 0.6728212498128414,
+    "outputs_sha256": "eeeb5e6a547e34c244009137898bf1e583f4884b630b4a5b2f6023b800522cb9"
+  },
+  {
+    "T_K": 298,
+    "repeat": 2,
+    "batch": 2048,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 2.2460925420746207,
+    "kernel_s": 2.231927582528442,
+    "outputs_sha256": "eeeb5e6a547e34c244009137898bf1e583f4884b630b4a5b2f6023b800522cb9"
+  },
+  {
+    "T_K": 298,
+    "repeat": 2,
+    "batch": 8192,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 1.009158458095044,
+    "kernel_s": 0.9885845417156816,
+    "outputs_sha256": "eeeb5e6a547e34c244009137898bf1e583f4884b630b4a5b2f6023b800522cb9"
+  },
+  {
+    "T_K": 714,
+    "repeat": 0,
+    "batch": 2048,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 2.2003346658311784,
+    "kernel_s": 2.189863375388086,
+    "outputs_sha256": "4c559c328bc99287f755cd44d3f94f6c6b2067dde268d6c63c2799e40b501315"
+  },
+  {
+    "T_K": 714,
+    "repeat": 0,
+    "batch": 8192,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.8380497088655829,
+    "kernel_s": 0.8362980834208429,
+    "outputs_sha256": "4c559c328bc99287f755cd44d3f94f6c6b2067dde268d6c63c2799e40b501315"
+  },
+  {
+    "T_K": 714,
+    "repeat": 0,
+    "batch": 8192,
+    "sorted": true,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.6230348329991102,
+    "kernel_s": 0.6195425419136882,
+    "outputs_sha256": "4c559c328bc99287f755cd44d3f94f6c6b2067dde268d6c63c2799e40b501315"
+  },
+  {
+    "T_K": 714,
+    "repeat": 1,
+    "batch": 8192,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.8358303750865161,
+    "kernel_s": 0.8336973749101162,
+    "outputs_sha256": "4c559c328bc99287f755cd44d3f94f6c6b2067dde268d6c63c2799e40b501315"
+  },
+  {
+    "T_K": 714,
+    "repeat": 1,
+    "batch": 8192,
+    "sorted": true,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.6232969579286873,
+    "kernel_s": 0.6183362500742078,
+    "outputs_sha256": "4c559c328bc99287f755cd44d3f94f6c6b2067dde268d6c63c2799e40b501315"
+  },
+  {
+    "T_K": 714,
+    "repeat": 1,
+    "batch": 2048,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 2.1980562093667686,
+    "kernel_s": 2.1927733342163265,
+    "outputs_sha256": "4c559c328bc99287f755cd44d3f94f6c6b2067dde268d6c63c2799e40b501315"
+  },
+  {
+    "T_K": 714,
+    "repeat": 2,
+    "batch": 8192,
+    "sorted": true,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.6313985418528318,
+    "kernel_s": 0.6220937920734286,
+    "outputs_sha256": "4c559c328bc99287f755cd44d3f94f6c6b2067dde268d6c63c2799e40b501315"
+  },
+  {
+    "T_K": 714,
+    "repeat": 2,
+    "batch": 2048,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 2.1961757922545075,
+    "kernel_s": 2.1925591244362295,
+    "outputs_sha256": "4c559c328bc99287f755cd44d3f94f6c6b2067dde268d6c63c2799e40b501315"
+  },
+  {
+    "T_K": 714,
+    "repeat": 2,
+    "batch": 8192,
+    "sorted": false,
+    "device": "Apple M3 Pro",
+    "wall_s": 0.8395890831016004,
+    "kernel_s": 0.8378243749029934,
+    "outputs_sha256": "4c559c328bc99287f755cd44d3f94f6c6b2067dde268d6c63c2799e40b501315"
+  }
+]

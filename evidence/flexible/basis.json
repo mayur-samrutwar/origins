@@ -1,0 +1,50 @@
+[
+  {
+    "configuration": "face",
+    "radius_A": 3.1,
+    "cc_pvdz": -0.2392167993920047,
+    "aug_cc_pvdz_direct": -0.30198343701494385,
+    "aug_cc_pvdz": -0.30209773277179414,
+    "aug_cc_pvtz": -0.3117213479573385
+  },
+  {
+    "configuration": "edge",
+    "radius_A": 3.1,
+    "cc_pvdz": 0.14046697572840874,
+    "aug_cc_pvdz_direct": 0.1071663674973905,
+    "aug_cc_pvdz": 0.10729558622118633,
+    "aug_cc_pvtz": 0.08590613043246888
+  },
+  {
+    "configuration": "cross",
+    "radius_A": 3.1,
+    "cc_pvdz": 0.12033952996291254,
+    "aug_cc_pvdz_direct": 0.09292279777236748,
+    "aug_cc_pvdz": 0.09300509512524475,
+    "aug_cc_pvtz": 0.07523395458167749
+  },
+  {
+    "configuration": "face",
+    "radius_A": 3.6,
+    "cc_pvdz": -0.06332592225001492,
+    "aug_cc_pvdz_direct": -0.0956736178188025,
+    "aug_cc_pvdz": -0.09571788027990129,
+    "aug_cc_pvtz": -0.09772435656125941
+  },
+  {
+    "configuration": "edge",
+    "radius_A": 3.6,
+    "cc_pvdz": 0.01573740184826176,
+    "aug_cc_pvdz_direct": 5.1447369362618694e-05,
+    "aug_cc_pvdz": 0.00011790845360795148,
+    "aug_cc_pvtz": -0.006006151062742413
+  },
+  {
+    "configuration": "cross",
+    "radius_A": 3.6,
+    "cc_pvdz": 0.019865502276836006,
+    "aug_cc_pvdz_direct": 0.0056985796657613354,
+    "aug_cc_pvdz": 0.005735268159595269,
+    "aug_cc_pvtz": 0.0004471736179125826
+  }
+]
