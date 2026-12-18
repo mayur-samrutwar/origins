@@ -21,10 +21,10 @@ from run import SUM, Monitor
 class ParcelTests(unittest.TestCase):
     def test_atmospheric_samples(self):
         archive = NATIVE.parent / "evidence/planet"
-        for name in ("surface", "upper"):
+        for name in ("surface", "upper", "large"):
             saved = json.loads((archive / (name + "-gpu") / "summary.json").read_text())
-            src = archive / (name + ".json")
-            meta, state = prepare(src, saved["molecules"], saved["seed"])
+            src = NATIVE.parent / saved["source"]
+            meta, state = prepare(src, saved["molecules"], saved["seed"], saved["thermal_geometry"])
             self.assertEqual(meta["source_sha256"], saved["source_sha256"])
             self.assertEqual(meta["atoms_global"], 225 * 10**42)
             self.assertEqual(meta["counts"], saved["counts"])
@@ -169,14 +169,17 @@ class ParcelTests(unittest.TestCase):
         )
 
     def test_saved_projection(self):
+        self.check_projection(NATIVE / "results/rich", 0.006)
+        self.check_projection(NATIVE.parent / "evidence/planet/large-gpu", 0.01)
+
+    def check_projection(self, folder, tolerance):
         import base64
 
-        folder = NATIVE / "results/rich"
         summary = json.loads((folder / "summary.json").read_text())
         view = json.loads((folder / "view.json").read_text())
         for key in ("initial_sha256", "final_sha256", "atoms", "molecules", "counts"):
             self.assertEqual(summary[key], view[key])
-        self.assertLess(view["max_quantization_A"], 0.006)
+        self.assertLess(view["max_quantization_A"], tolerance)
         xyz = np.frombuffer(base64.b64decode(view["xyz"]), dtype="<u2").reshape(2, view["atoms"], 3)
         self.assertFalse(np.array_equal(xyz[0], xyz[1]))
         groups = np.frombuffer(base64.b64decode(view["group"]), dtype="<u2")

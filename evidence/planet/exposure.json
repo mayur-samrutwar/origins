@@ -1,0 +1,75 @@
+{
+  "scope": "Expected primary UV dissociations in a sample of this size and composition if illuminated. The GPU trajectories contain no photon absorption.",
+  "cells_sha256": "da5f0087e4c675769c9ccf834f0ce5a9f97977b614f266aa14167722c3d3365a",
+  "samples": [
+    {
+      "sample": "surface-gpu",
+      "summary_sha256": "d91bbcb4142769352e02ab7a95f375e77e1a201a06a9730fb43e96d53a8a3f2b",
+      "ring": 8,
+      "layer": 0,
+      "frame": "final",
+      "altitude_km": 0.5,
+      "atoms": 17335,
+      "counts": {
+        "N2": 7241,
+        "CO2": 819,
+        "H2O": 132
+      },
+      "duration_fs": 200.0,
+      "rate_s_1": {
+        "N2": 0.0,
+        "CO2": 1.1438982482168947e-13,
+        "H2O": 4.775297261760192e-12
+      },
+      "initial_events_per_s": 7.24024505081309e-10,
+      "expected_direct_dissociations": 1.4480490101626179e-22,
+      "probability_at_least_one": 1.448049010162618e-22
+    },
+    {
+      "sample": "upper-gpu",
+      "summary_sha256": "3209fc7cff350c07361f1968672a7a8fd02c5c485c1fafde9dbc87af683bcae0",
+      "ring": 8,
+      "layer": 60,
+      "frame": "final",
+      "altitude_km": 60.5,
+      "atoms": 17203,
+      "counts": {
+        "N2": 7354,
+        "CO2": 819,
+        "O2": 19
+      },
+      "duration_fs": 200.0,
+      "rate_s_1": {
+        "N2": 0.0,
+        "CO2": 3.009258188309594e-08,
+        "O2": 4.0966507540090304e-07
+      },
+      "initial_events_per_s": 3.242946099487274e-05,
+      "expected_direct_dissociations": 6.485892198974547e-18,
+      "probability_at_least_one": 6.485892198974548e-18
+    },
+    {
+      "sample": "large-gpu",
+      "summary_sha256": "bc62f8f23b5cd1745310b0cafeeb4c83540d3e83cf3036e617efdeba3f814023",
+      "ring": 8,
+      "layer": 0,
+      "frame": "final",
+      "altitude_km": 0.5,
+      "atoms": 95000,
+      "counts": {
+        "N2": 39682,
+        "CO2": 4489,
+        "H2O": 723
+      },
+      "duration_fs": 100.0,
+      "rate_s_1": {
+        "N2": 0.0,
+        "CO2": 1.1438982482168947e-13,
+        "H2O": 4.775297261760192e-12
+      },
+      "initial_events_per_s": 3.966035843877183e-09,
+      "expected_direct_dissociations": 3.966035843877183e-22,
+      "probability_at_least_one": 3.966035843877183e-22
+    }
+  ]
+}

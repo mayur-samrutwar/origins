@@ -27,14 +27,21 @@ The [earlier estimate](native/results/scale.json) assumed surface composition th
 
 ## Local GPU checks
 
-The final sunlit column closest to overhead supplied two starting mixtures for the [Apple Silicon code](native/README.md). Both used 8,192 particles, seed 419 and 1,000 steps of 0.2 fs. The model uses a fitted potential for H, C, N and O. Rounding leaves out species too rare for a box this small. No minimum abundance or directed collision was imposed.
+The final sunlit column closest to overhead supplied the starting mixtures for the [Apple Silicon code](native/README.md). All three trajectories used 0.2 fs steps with eight fitted force models for H, C, N and O. Rounding leaves out species too rare for a box this small. No minimum abundance or directed collision was imposed.
 
-| Layer | Temperature, K | Pressure, bar | Explicit atoms | New contacts lasting ≥50 fs |
-|---|---:|---:|---:|---:|
-| [0.5 km](evidence/planet/surface-gpu/summary.json) | 290.5 | 0.944 | 17,335 | 0 |
-| [60.5 km](evidence/planet/upper-gpu/summary.json) | 164.4 | 1.28 × 10⁻⁵ | 17,203 | 0 |
+| Layer | Temperature, K | Pressure, bar | Explicit atoms | Duration, fs | New contacts lasting ≥50 fs |
+|---|---:|---:|---:|---:|---:|
+| [0.5 km](evidence/planet/surface-gpu/summary.json) | 290.5 | 0.944 | 17,335 | 200 | 0 |
+| [60.5 km](evidence/planet/upper-gpu/summary.json) | 164.4 | 1.28 × 10⁻⁵ | 17,203 | 200 | 0 |
+| [0.5 km, larger box](evidence/planet/large-gpu/summary.json) | 290.5 | 0.944 | 95,000 | 100 | 0 |
 
-Neither box had a pair of different starting particles come within 2.5 Å in 200 fs. This is a geometric screen. The two short trajectories cannot establish a global reaction rate and do not feed back into the atmosphere.
+[Inspect the 95,000 atoms](https://mrsr.in/projects/origins/surface) at the start and end of the larger run. The 124.04 nm cube held 39,682 N₂, 4,489 CO₂ and 723 H₂O molecules. The large run used seed 420 and sampled thermal geometries. The smaller runs used seed 419 and fixed initial geometries. All used velocities drawn at the local temperature. The viewer rounds coordinates with less than 0.01 Å error per component. Dynamics and event detection used unrounded positions.
+
+The larger run advanced 500 steps in 75.1 s on the M3 Pro after initialization. All 501 frames were inspected. None of the three runs had a pair of different starting molecules come within 2.5 Å. The geometric screen cannot determine bond order. These short trajectories cannot establish a global reaction rate and do not feed back into the atmosphere.
+
+### How much sunlight could a box sample?
+
+The trajectories contain no photon absorption. A [separate calculation](evidence/planet/exposure.json) estimates the probability of at least one direct breakup **if the box were exposed** to its local light field. It recomputes the final atmospheric spectrum, adds the photolysis rates J for each parent species, then evaluates `1 − exp(−Δt Σᵢ Nᵢ Jᵢ)` for the actual numbers of molecules in the box. This assumes independent absorption events at fixed rates. It gives 3.97 × 10⁻²² for the 95,000-atom box over 100 fs and 6.49 × 10⁻¹⁸ for the upper sample over 200 fs. These are estimates for direct UV dissociation only. They do not predict the probability of forming a new bond.
 
 ## Reproduce
 
@@ -50,6 +57,7 @@ python planet.py run runs/dark --sun 0 --threads 6
 python planet.py verify evidence/planet/target
 python planet.py cell runs/target runs/surface.json --ring 8 --layer 0
 python planet_checks.py runs/checks.json --threads 6
+python sample_exposure.py evidence/planet/target runs/exposure.json evidence/planet/surface-gpu evidence/planet/upper-gpu evidence/planet/large-gpu --threads 6
 python -m unittest discover -s tests
 ```
 
@@ -62,6 +70,8 @@ for sample in surface upper
 do
   python native/run.py build/ani-1xnr runs/gpu-$sample --cell evidence/planet/$sample.json --seed 419 --molecules 8192 --steps 1000 --dt .2
 done
+python native/run.py build/ani-1xnr runs/gpu-large --cell evidence/planet/surface.json --seed 420 --molecules 44894 --steps 500 --dt .2 --thermal
+python native/snapshot.py runs/gpu-large runs/view.json
 ```
 
 ## Numerical checks

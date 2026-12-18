@@ -4,6 +4,8 @@
 
 All atoms move together in one periodic cube. The native GPU evaluates a learned potential. The webpage reads two saved frames. This is a short gas-phase simulation of a possible environment. It does not establish a pathway to life or reproduce the complete Miller–Urey apparatus.
 
+The [near-surface run](../ATMOSPHERE.md#local-gpu-checks) uses a separate atmospheric input and follows 95,000 atoms. [Inspect its two frames](https://mrsr.in/projects/origins/surface).
+
 ## Measurements
 
 The table counts distinct pairs of starting particles with at least one interatomic distance below 2.5 Å. A particle may be a molecule, radical or single atom. Repeated encounters of the same pair count once.

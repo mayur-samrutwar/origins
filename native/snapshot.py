@@ -17,8 +17,12 @@ def encode(a, dtype):
 
 def pack(run):
     d = json.loads((run / "summary.json").read_text())
-    if d["scenario"] != "hydrogen" or d["steps"] != 1000 or d["outside_guard"] is not None:
-        raise ValueError("Expected the completed hydrogen-rich sensitivity run")
+    if (
+        d["steps"] != d["planned_steps"]
+        or d["checked_frames"] != d["steps"] + 1
+        or d["outside_guard"] is not None
+    ):
+        raise ValueError("Expected a complete trajectory with all frames checked")
     with np.load(run / "initial.npz") as start:
         sp, ids, names = start["species"], start["molecule"], start["names"]
         pos = [start["x"]]
@@ -29,7 +33,13 @@ def pack(run):
         if fingerprint(sp, ids, pos[-1], end["v"]) != d["final_sha256"]:
             raise ValueError("Final frame mismatch")
     tags = list(d["counts"])
-    if len(names) >= 65536 or any(int((names == k).sum()) != d["counts"][k] for k in tags):
+    if (
+        len(names) >= 65536
+        or len(names) != d["molecules"]
+        or len(sp) != d["atoms"]
+        or np.any((ids < 0) | (ids >= len(names)))
+        or any(int((names == k).sum()) != d["counts"][k] for k in tags)
+    ):
         raise ValueError("Molecule index mismatch")
     box = d["box_A"]
     fractions = np.asarray(pos) % box / box

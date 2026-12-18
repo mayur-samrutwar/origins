@@ -17,6 +17,7 @@ from origins.solar import MD, transport
 from origins.weak_absorption import repair
 from planet import atom_integer, export_cell, verified
 from planet_web import dataset
+from sample_exposure import compare, exposure
 
 ARCHIVE = Path(__file__).resolve().parents[1] / "evidence/planet"
 
@@ -119,6 +120,35 @@ class World(unittest.TestCase):
         self.assertEqual(sum(int(n) for row in view["cells"] for n in row[5:]), int(view["events"]))
         self.assertTrue(all(isinstance(n, str) for row in view["cells"] for n in row[4:]))
         self.assertTrue(all(int(n) == 0 for row in view["cells"][:100] for n in row[5:]))
+
+
+class ExposureChecks(unittest.TestCase):
+    def test_event_probabilities(self):
+        result = exposure({"O2": 2}, {"O2": np.log(2)}, 1.0)
+        self.assertAlmostEqual(result["expected_direct_dissociations"], 1.0)
+        self.assertAlmostEqual(result["probability_at_least_one"], 0.75)
+        tiny = exposure({"A": 17}, {"A": 1.0e-12}, 1.0e-13)
+        self.assertAlmostEqual(tiny["probability_at_least_one"] / 1.7e-24, 1.0)
+        self.assertEqual(exposure({"A": 10}, {"A": 0.0}, 1.0)["probability_at_least_one"], 0.0)
+        with self.assertRaises(ValueError):
+            exposure({"X": 1}, {"O2": 0.5}, 0.1)
+
+    def test_sample_replay(self):
+        expected = json.loads((ARCHIVE / "exposure.json").read_text())
+        paths = [ARCHIVE / row["sample"] for row in expected["samples"]]
+        actual = compare(ARCHIVE / "target", paths)
+        self.assertEqual(actual["cells_sha256"], expected["cells_sha256"])
+        self.assertEqual(len(actual["samples"]), 3)
+        for x, y in zip(actual["samples"], expected["samples"]):
+            self.assertEqual(x["summary_sha256"], y["summary_sha256"])
+            for key in (
+                "initial_events_per_s",
+                "expected_direct_dissociations",
+                "probability_at_least_one",
+            ):
+                self.assertAlmostEqual(x[key] / y[key], 1.0, places=7)
+        with self.assertRaisesRegex(ValueError, "different atmospheric cell"):
+            compare(ARCHIVE / "bar", paths[:1])
 
 
 class OpticalChecks(unittest.TestCase):

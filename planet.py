@@ -103,8 +103,7 @@ def verified(folder):
     return r, cells
 
 
-def export_cell(folder, out, ring, layer, frame="final"):
-    r, cells = verified(folder)
+def cell_bytes(r, cells, ring, layer, frame="final"):
     key = (ring, layer), frame
     if key not in cells:
         raise ValueError("Cell outside atmosphere")
@@ -123,10 +122,14 @@ def export_cell(folder, out, ring, layer, frame="final"):
         cells_sha256=r["sha256"]["cells.csv"],
         particles=pop,
     )
+    return (json.dumps(payload, indent=2, allow_nan=False) + "\n").encode()
+
+
+def export_cell(folder, out, ring, layer, frame="final"):
+    raw = cell_bytes(*verified(folder), ring, layer, frame)
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("x") as stream:
-        json.dump(payload, stream, indent=2, allow_nan=False)
-        stream.write("\n")
+    with out.open("xb") as stream:
+        stream.write(raw)
 
 
 def main():

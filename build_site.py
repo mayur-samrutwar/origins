@@ -43,13 +43,9 @@ def histories():
 def build(dest):
     (dest/'study').mkdir(parents=True,exist_ok=True)
     styles=web('style.css')+web('lab.css')
-    from planet_web import build_atmosphere
+    from planet_web import build_atmosphere, build_gas
     build_atmosphere(dest,template,styles,web)
-    (dest/'gas').mkdir(exist_ok=True)
-    snapshot = Path('native/results/rich/view.json').read_text().strip()
-    viewer = template('gas').replace('/*STYLE*/',styles+web('gas.css'))
-    viewer = viewer.replace('/*CODE*/','const DATA='+snapshot+';\n'+web('gas.js'))
-    (dest/'gas/index.html').write_text(viewer)
+    build_gas(dest,template,styles,web)
     live=template('lab').replace('/*STYLE*/',styles).replace('/*CODE*/',web('player.js')+web('lab.js'))
     (dest/'index.html').write_text(live)
     (dest/'batch').mkdir(exist_ok=True)

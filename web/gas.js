@@ -18,7 +18,8 @@ const chem=s=>s.replace(/[0-9]/g,k=>'₀₁₂₃₄₅₆₇₈₉'[Number(k)])
 for(const s of tags.slice().sort((a,b)=>DATA.counts[b]-DATA.counts[a])){
   el('species').add(new Option(chem(s)+' · '+fmt(DATA.counts[s]),tags.indexOf(s)));
 }
-let frame=0,center=first[ids[tags.indexOf('CH4')][0]],visible=[];
+const initialTag=tags.includes('CH4')?'CH4':tags.includes('H2O')?'H2O':tags[0];
+let frame=0,center=first[ids[tags.indexOf(initialTag)][0]],visible=[];
 const coord=(i,k)=>(xyz[3*(frame*N+i)+k]+.5)/65536;
 const wrap=x=>x-Math.round(x);
 function surface(id){
