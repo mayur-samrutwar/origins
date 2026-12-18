@@ -2,6 +2,8 @@
 
 Origins simulates how lightning and solar UV affect early Earth's atmosphere, then tracks individual collisions between nitrogen and oxygen species.
 
+[**Run a collision in your browser**](https://mrsr.in/projects/origins) · [Lightning, UV and saved runs](https://mrsr.in/projects/origins/study)
+
 ## Results
 
 Of 32,768 simulated N + O₂ collisions under shock conditions, [**179 formed nitric oxide (NO)**](revised/evidence/replication/heldout.json) with the same oxygen atom at both time steps.

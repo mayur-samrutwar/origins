@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origins · Early Earth collision simulator</title>
+<meta name="description" content="Run a nitrogen atom into an oxygen molecule. Change the energy, impact parameter and spin, and see if nitric oxide forms. Calculated in your browser.">
+<style>/*STYLE*/</style></head>
+<body>
+<header><div class="row shell">
+<!--brand-->
+<nav aria-label="Origins"><a href="/projects/origins" aria-current="page">Collision lab</a><a href="/projects/origins/study">Study &amp; replays</a><a href="https://github.com/mayur-samrutwar/origins">GitHub ↗</a></nav>
+<a class="rightnote" href="/projects">← mrsr.in</a>
+</div></header>
+<main class="shell">
+<div class="title"><div><div class="eyebrow">Early Earth chemistry &nbsp; / &nbsp; N + O₂</div>
+<h1>Will a new bond form?</h1></div><span class="tag">Runs in your browser</span></div>
+<noscript>Enable JavaScript to calculate a trajectory. <a href="https://github.com/mayur-samrutwar/origins/blob/main/REPORT.md">Read the report</a></noscript>
+<div class="split">
+<!--stage-->
+<aside class="card">
+<fieldset id="controls" disabled>
+<div class="row"><label for="trial">Starting conditions</label><button class="textbtn" id="sample">Random collision ↻</button></div>
+<div class="picker"><select id="trial">
+<option value="248">#248 · Selected exchange</option>
+<option value="0">#0 · Flyby</option>
+<option value="1074">#1074 · Long contact</option>
+<option value="random" id="random">Random draw</option>
+</select><select aria-label="Spin multiplicity" id="spin"><option value="2">Doublet</option><option value="4">Quartet</option><option value="6">Sextet</option></select></div>
+<div class="row"><label for="energy">Incident energy</label><output id="ev" for="energy"></output></div>
+<input type="range" id="energy" min="0.01" max="2.5" step="0.001">
+<div class="row"><label for="offset">Impact parameter</label><output id="ang" for="offset"></output></div>
+<input type="range" id="offset" min="0" max="5.999" step="0.001" aria-describedby="offset-help">
+<p class="caption" id="offset-help">0 Å is head-on. Larger offsets give a glancing approach.</p>
+<button id="run">Run collision →</button>
+</fieldset>
+<div id="verdict" aria-live="polite"><h2>Calculating trajectory…</h2></div>
+</aside></div>
+<div class="split second">
+<div class="card">
+<!--chart-->
+<div class="actions"><button id="contact">Contact onset</button><button id="end">Endpoint</button><button id="export" class="export">Export XYZ ↓</button><button id="share" class="export">Copy run link</button></div>
+</div>
+<div class="card"><h2>Run details</h2><div class="metrics" id="metrics"></div>
+<a class="textbtn" href="/projects/origins/study">Explore lightning, solar UV and validation →</a></div>
+</div>
+<p class="scope">The opening example was selected because it formed nitric oxide. Try a random collision to sample the modeled gas behind a lightning shock. Blue is nitrogen, orange is oxygen. Lines show proximity. A positive result requires at least 20 fs of N–O contact within 1.55 Å and a bound pair after the other oxygen departs. Both time steps must agree on the partner.</p>
+<p class="scope">This classical model uses fitted energy surfaces. At 1,200 K the predicted reaction rate was 2.98× the laboratory estimate. Nitric oxide can form without life. <a href="https://github.com/mayur-samrutwar/origins/blob/main/GUIDE.md">Methods and limits</a></p>
+<footer><span>Origins 0.2 &nbsp; / &nbsp; <a href="/projects">Mayur Samrutwar</a></span><span>Surfaces adapted from <a href="https://doi.org/10.1063/5.0039771">Varga et al.</a> via <a href="https://github.com/shuyinan/chempotpy/tree/c1a0e5b2afff84828019a2b19a4fb012ecf8704a">ChemPotPy</a> · <a href="/projects/origins/LICENSE.txt">Apache 2.0</a></span></footer>
+</main>
+<script>/*CODE*/</script>
+</body></html>

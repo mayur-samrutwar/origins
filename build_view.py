@@ -22,6 +22,12 @@ def frame(file):
         s,a,b=(2,0,1) if meta['group'].endswith('O2') else (0,1,2)
         r=np.stack([np.linalg.norm(xyz[:,u]-xyz[:,v],axis=1) for u,v in [(s,meta['partner']),(a,b)]],axis=1)
         return dict(m=meta,x=compact(xyz),time=compact(ids*meta['dt_fs']),r=compact(r))
+def template(page):
+    html=Path(f'web/{page}.html').read_text()
+    for slot in ('brand','stage','chart'):
+        html=html.replace('<!--'+slot+'-->',Path(f'web/{slot}.html').read_text().strip())
+    return html
+
 def main():
     rev=Path('revised/evidence');old=Path('evidence')
     products=[numeric(q) for q in rows(rev/'products.csv')]
@@ -51,8 +57,8 @@ def main():
         controls=[numeric(r) for r in rows(old/'flash/reactant_controls.csv')],
         lab=[obj(old/f'benchmarks/{T}.json') for T in (1200,2880)],
         delayed=obj(rev/'replication/delayed.json'),force=obj(old/'derivative_test.json'))
-    script=Path('web/view.js').read_text()
-    view=Path('web/index.html').read_text().replace('/*STYLE*/',Path('web/style.css').read_text()).replace('/*CODE*/',script).replace('/*DATA*/',json.dumps(data,separators=(',',':'),allow_nan=False))
+    script=Path('web/player.js').read_text()+Path('web/view.js').read_text()
+    view=template('index').replace('/*STYLE*/',Path('web/style.css').read_text()).replace('/*CODE*/',script).replace('/*DATA*/',json.dumps(data,separators=(',',':'),allow_nan=False))
     Path('Origins.html').write_text(view)
     print(len(cases),'traces,',len(view),'characters')
 if __name__=='__main__':main()

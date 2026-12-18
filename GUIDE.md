@@ -2,6 +2,16 @@
 
 [Overview](README.md) · [Experiment report](REPORT.md) · [Data sources](SOURCES.md)
 
+## Run a collision in your browser
+
+[Open the collision lab](https://mrsr.in/projects/origins). The browser integrates N + O₂ trajectories on one fitted potential at a time. The default #248 is a deliberately selected exchange. **Random collision** draws fresh initial conditions from the archived shock distribution and runs both time steps. The browser uses its own seeded random stream, so its seeds differ from the Python trial numbers. **Copy run link** preserves the draw and any edits.
+
+Adjusting the energy or impact parameter keeps the oxygen molecule’s initial geometry, internal velocity and approach azimuth fixed. The impact parameter is the miss distance for a straight flight from the 6 Å launch surface. Changing the multiplicity selects the doublet, quartet or sextet surface. Edited trials do not represent an unbiased sample.
+
+The worker uses velocity Verlet at 0.05 and 0.025 fs with a 1,200 fs limit. Both runs must pass conservation checks and agree on the oxygen partner for an exchange. The player and XYZ export show the finer run sampled every 0.5 fs plus contact onsets and the endpoint. The analysis checks every integration step. Small floating-point differences can grow in long encounters. Agreement between step sizes alone cannot validate the underlying force model.
+
+To rebuild the static site from this checkout, run `python build_view.py` then `python build_site.py runs/site/projects/origins`. Serve `runs/site` as the web root with directory index support. The study page contains the saved lightning, UV and collision calculations. `tests/test_browser.py` compares the worker with compiled Fortran, using Node.js 22 and no npm packages.
+
 ## Start with a replay
 
 Open `Origins.html` in a modern browser. Everything is embedded. No server, account, network connection or Python is required to view the study.

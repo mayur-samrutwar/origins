@@ -3,7 +3,7 @@
 <title>Origins · Early Earth chemistry</title><style>/*STYLE*/</style></head>
 <body>
 <header><div class="row shell">
-<div class="wordmark"><svg width="31" height="32" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 24L15 7L28 23" stroke="#24766b" stroke-width="3" fill="none"/><circle cx="15" cy="7" r="6" fill="#123c36"/><circle cx="6" cy="24" r="5" fill="#ef7549"/><circle cx="28" cy="23" r="5.7" fill="#24766b"/></svg>Origins <small>0.2</small></div>
+<!--brand-->
 <nav aria-label="Study sections"><button data-tab="bond" aria-current="page">Bond replay</button><button data-tab="flash">Lightning</button><button data-tab="sky">Young Sun</button><button data-tab="checks">Validation</button></nav>
 <div class="rightnote">3.9 Ga &nbsp; / &nbsp; EARTH</div>
 </div></header>
@@ -11,13 +11,7 @@
 <section id="bond">
 <div class="title"><div><div class="eyebrow">01 &nbsp; / &nbsp; Molecular trajectories</div><h1>Did a new bond form?</h1></div><span class="tag">Recorded calculations</span></div>
 <div class="split">
-<div class="stage">
-<div class="stagetop row"><div id="reaction"></div><div class="row"><button class="plain" id="trails" aria-pressed="true">Trails on</button><button class="plain" id="reset">Reset view</button></div></div>
-<div class="space"><canvas id="scene" aria-label="Three atom trajectory. Drag to rotate the view." role="img"></canvas>
-<div class="hint">Drag to rotate</div><div id="instant"></div></div>
-<div class="player"><button id="play">Play</button><input aria-label="Trajectory time" id="time" type="range" min="0" step="1" value="0"><output id="now"></output>
-<select aria-label="Playback speed" id="speed"><option value=".4">0.4×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
-</div>
+<!--stage-->
 <aside class="card">
 <div class="row"><label for="case">Encounter</label><label for="step">Time step</label></div>
 <div class="picker"><select id="case"></select><select id="step"><option value="0.05">0.05 fs</option><option value="0.1">0.10 fs</option></select></div>
@@ -26,7 +20,7 @@
 <div class="actions"><button id="contact">Contact onset</button><button id="end">Endpoint</button><button id="export" class="export">Export XYZ ↓</button></div>
 </aside></div>
 <div class="split second">
-<div class="card"><div class="row"><h2>Pair distances <small>Å</small></h2><div class="legend" id="distkey"></div></div><canvas class="chart" id="distances" role="img" aria-label="Pair separation in angstroms over time"></canvas><p class="caption">Time in femtoseconds · Click the plot to inspect a frame. The dashed line marks 1.55 Å.</p></div>
+<!--chart-->
 <div class="card"><h2>What repeated?</h2><div id="recap"></div><button class="textbtn" data-go="checks">View accuracy checks →</button></div>
 </div>
 <p class="scope">The trajectories start with an atom and a molecule sampled from modeled conditions. The force calculation has no target product. Lines show proximity and the end-state test checks binding. These are examples of abiotic chemistry.</p>

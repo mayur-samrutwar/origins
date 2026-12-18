@@ -1,0 +1,37 @@
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible{outline:3px solid #4eb7aa;outline-offset:3px}
+nav a{display:flex;align-items:center;height:100%;font-size:14px;padding:3px 9px 0;border-bottom:3px solid transparent;color:var(--muted);font-weight:550}
+nav a,.rightnote,a.textbtn{text-decoration:none}
+nav a[aria-current],nav a:hover{color:var(--green);border-color:var(--green)}
+.textbtn,fieldset{margin:0}
+fieldset{min-width:0;padding:0;border:0}
+fieldset .textbtn{font-size:13px}
+fieldset label{color:var(--ink);font-size:14px;font-weight:550}
+fieldset output{font:600 13px var(--mono);color:var(--green)}
+fieldset input{width:100%;accent-color:var(--green);margin:6px 0 10px}
+.picker{grid-template-columns:minmax(0,1fr) 104px}
+#offset-help{margin:-5px 0 12px}
+#run{width:100%;background:var(--green);border-color:var(--green);color:white;font-size:15px;margin-bottom:16px}
+#run:hover{background:#094f44}
+#verdict{min-height:85px}
+.stage{min-height:420px}
+.second>.card:first-child{display:flex;flex-direction:column}
+.second>.card:first-child>.card{padding:0;border:0;border-radius:0}
+.second .actions{margin-top:auto;padding-top:12px}
+.second>.card:last-child .textbtn{display:inline-block;margin-top:4px}
+.scope+.scope{margin-top:10px}
+body.pending .stage,body.pending .second{opacity:.55}
+@media(max-width:760px){
+  nav a{font-size:13px;padding:3px 4px 0}
+  .stage{min-height:330px}
+  .actions button{min-height:35px}
+  .second .row{flex-wrap:wrap;gap:5px}
+}
+@media(max-width:390px){
+  .player{padding:11px 8px;gap:6px}
+  .picker{grid-template-columns:minmax(0,1fr) 87px}
+  select{font-size:12px;padding-left:6px}
+  .plain{font-size:10px}
+  fieldset label{font-size:13px}
+  .hint{right:10px}
+}

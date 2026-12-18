@@ -110,40 +110,7 @@ function plot(id,lines,xmax,ymax,opt={}){
 const fraction=(e,id)=>{const [l,r]=$(id).bounds;return clamp((e.clientX-$(id).getBoundingClientRect().left-l)/(r-l),0,1)};
 let request=0;
 let tab='bond',frame=0,current,wasPlaying=false,yaw=.08,pitch=1.07,drag=null,paths=true;
-function go(id){
-  stop();tab=id;document.querySelectorAll('section').forEach(x=>x.hidden=x.id!==id);
-  document.querySelectorAll('nav button').forEach(x=>{if(x.dataset.tab===id)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-  window.scrollTo(0,0);redraw()
-}
-document.querySelectorAll('[data-tab],[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.tab||b.dataset.go));
-function redraw(){if(tab==='bond')render();if(tab==='sky')solar();if(tab==='flash')pulse()}
-window.addEventListener('resize',redraw);
-function options(id,items){$(id).replaceChildren(...items.map(([v,k])=>new Option(k,v)))}
-const P=DATA.primary,prods=DATA.products;
-options('case',[[248,'#248 · Exchange'],[1074,'#1074 · Rejected'],[1461,'#1461 · Delayed'],[0,'#0 · No exchange'],[1,'#1 · No exchange'],[2,'#2 · No exchange'],['shock_O_N2','O + N₂ · Shock'],['solar_O_N2','O + N₂ · UV'],...prods.slice(1).map(p=>[p.trial,'#'+p.trial+' · Exchange'])]);
 function nearest(t){let a=current.time;let i=0;while(i<a.length-1 && (a[i]+a[i+1])/2<t)i++;return i}
-function choose(resetTime=true){
-  stop();
-  const old=current?current.time[frame]:null;
-  current=DATA.cases[$('case').value+'_'+$('step').value];
-  const m=current.m,s=m.group.endsWith('O2'),p=prods.find(x=>x.trial===m.number && s);
-  current.s=s?2:0;current.old=s?[0,1]:[1,2];current.atoms=s?['O₀','O₁','N']:['O','N₁','N₂'];
-  
-  $('time').max=current.time.length-1;
-  frame=nearest(!resetTime?old:(m.contact_start_fs!=null?m.contact_start_fs+Math.min(39,.53*m.duration_fs):m.elapsed_fs*.45));
-  put('reaction',s?'N + O₂   /   #'+m.number:'O + N₂   /   '+(m.group.startsWith('solar')?'UV':'Shock'));
-  let result='No exchange',note='The incoming atom departed. The original molecule remained intact.';
-  if(p){result='Bound N–O at exit';note=(p.alternate_match==='True'?'Both fits identified the same oxygen partner.':'The alternate fit did not reproduce this partner.')+' All four time steps agreed on the primary surface.'}
-  if(m.number===1074){result='Excluded from the count';note=m.exchange?'This time step gave NO, but the 0.05 fs replay returned O₂.':'The finer time steps returned O₂. Switch to 0.10 fs to see the conflicting result.'}
-  if(m.number===1461){result='Unresolved at 1.2 ps';note='A longer run produced an exchange after this replay ends. It stays outside the primary count.'}
-  if(!m.resolved&&m.number!==1461){result='Still interacting';note='The longer check found no exchange. This view ends at 1.2 ps.'}
-  html('verdict','<h2>'+result+'</h2><p>'+note+'</p>');
-  const value=p && m.dt_fs===.05?p.signed_triple_eV:m.internal_eV;
-  metrics('metrics',[['Sample temperature',fixed(m.T_K,1)+' K'],['Incident energy',fixed(m.incoming_eV,3)+' eV'],['Impact parameter',fixed(m.offset_A,3)+' Å'],['Longest N–O contact',fixed(m.duration_fs,1)+' fs'],['Max energy drift',sci(m.drift_eV)+' eV'],[p&&m.dt_fs===.05?'NO energy · CCSD(T)':'NO energy · force model',value==null?'—':fixed(value,3)+' eV']]);
-  $('contact').disabled=m.contact_start_fs==null;
-  current.series=[0,1].map(j=>[j?amber:teal,current.r.map((x,i)=>[current.time[i],x[j]])]);
-  render();
-}
 function scene(){
   const {g,w,h}=canvas('scene');if(!w||!h)return;
   const x=current.x[frame],m=current.m,cx=w/2,cy=h*.49;
@@ -207,7 +174,6 @@ $('play').onclick=()=>{
   request=requestAnimationFrame(advance)
 };
 function move(i){stop();frame=i;render()}
-$('case').onchange=()=>choose();$('step').onchange=()=>choose(false);
 $('time').oninput=e=>move(+e.target.value);$('end').onclick=()=>move(current.time.length-1);
 $('contact').onclick=()=>move(current.time.findIndex(t=>t>=current.m.contact_start_fs));
 $('distances').onclick=e=>move(nearest(current.m.elapsed_fs*fraction(e,'distances')));
@@ -217,9 +183,43 @@ $('scene').onlostpointercapture=()=>drag=null;
 $('reset').onclick=()=>{pitch=1.07;yaw=.08;scene()};
 $('trails').onclick=()=>{paths=!paths;put('trails',paths?'Trails on':'Trails off');$('trails').setAttribute('aria-pressed',paths);scene()};
 $('export').onclick=()=>{
-  let text=current.x.map((f,i)=>'3\n'+current.m.group+' #'+current.m.number+'   '+current.time[i]+' fs   angstrom, rounded display sample\n'+f.map((p,k)=>current.atoms[k][0]+' '+p.join(' ')).join('\n')).join('\n')+'\n';
+  let text=current.x.map((f,i)=>'3\n'+current.m.group+' #'+current.m.number+'   '+current.time[i]+' fs   angstrom, '+(current.exportNote||'rounded display sample')+'\n'+f.map((p,k)=>current.atoms[k][0]+' '+p.join(' ')).join('\n')).join('\n')+'\n';
   let a=document.createElement('a');a.download=current.m.group+'_'+current.m.number+'_'+current.m.dt_fs+'.xyz';a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 };
+function go(id){
+  stop();tab=id;document.querySelectorAll('section').forEach(x=>x.hidden=x.id!==id);
+  document.querySelectorAll('nav button').forEach(x=>{if(x.dataset.tab===id)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+  window.scrollTo(0,0);redraw()
+}
+document.querySelectorAll('[data-tab],[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.tab||b.dataset.go));
+function redraw(){if(tab==='bond')render();if(tab==='sky')solar();if(tab==='flash')pulse()}
+window.addEventListener('resize',redraw);
+function options(id,items){$(id).replaceChildren(...items.map(([v,k])=>new Option(k,v)))}
+const P=DATA.primary,prods=DATA.products;
+options('case',[[248,'#248 · Exchange'],[1074,'#1074 · Rejected'],[1461,'#1461 · Delayed'],[0,'#0 · No exchange'],[1,'#1 · No exchange'],[2,'#2 · No exchange'],['shock_O_N2','O + N₂ · Shock'],['solar_O_N2','O + N₂ · UV'],...prods.slice(1).map(p=>[p.trial,'#'+p.trial+' · Exchange'])]);
+function choose(resetTime=true){
+  stop();
+  const old=current?current.time[frame]:null;
+  current=DATA.cases[$('case').value+'_'+$('step').value];
+  const m=current.m,s=m.group.endsWith('O2'),p=prods.find(x=>x.trial===m.number && s);
+  current.s=s?2:0;current.old=s?[0,1]:[1,2];current.atoms=s?['O₀','O₁','N']:['O','N₁','N₂'];
+
+  $('time').max=current.time.length-1;
+  frame=nearest(!resetTime?old:(m.contact_start_fs!=null?m.contact_start_fs+Math.min(39,.53*m.duration_fs):m.elapsed_fs*.45));
+  put('reaction',s?'N + O₂   /   #'+m.number:'O + N₂   /   '+(m.group.startsWith('solar')?'UV':'Shock'));
+  let result='No exchange',note='The incoming atom departed. The original molecule remained intact.';
+  if(p){result='Bound N–O at exit';note=(p.alternate_match==='True'?'Both fits identified the same oxygen partner.':'The alternate fit did not reproduce this partner.')+' All four time steps agreed on the primary surface.'}
+  if(m.number===1074){result='Excluded from the count';note=m.exchange?'This time step gave NO, but the 0.05 fs replay returned O₂.':'The finer time steps returned O₂. Switch to 0.10 fs to see the conflicting result.'}
+  if(m.number===1461){result='Unresolved at 1.2 ps';note='A longer run produced an exchange after this replay ends. It stays outside the primary count.'}
+  if(!m.resolved&&m.number!==1461){result='Still interacting';note='The longer check found no exchange. This view ends at 1.2 ps.'}
+  html('verdict','<h2>'+result+'</h2><p>'+note+'</p>');
+  const value=p && m.dt_fs===.05?p.signed_triple_eV:m.internal_eV;
+  metrics('metrics',[['Sample temperature',fixed(m.T_K,1)+' K'],['Incident energy',fixed(m.incoming_eV,3)+' eV'],['Impact parameter',fixed(m.offset_A,3)+' Å'],['Longest N–O contact',fixed(m.duration_fs,1)+' fs'],['Max energy drift',sci(m.drift_eV)+' eV'],[p&&m.dt_fs===.05?'NO energy · CCSD(T)':'NO energy · force model',value==null?'—':fixed(value,3)+' eV']]);
+  $('contact').disabled=m.contact_start_fs==null;
+  current.series=[0,1].map(j=>[j?amber:teal,current.r.map((x,i)=>[current.time[i],x[j]])]);
+  render();
+}
+$('case').onchange=()=>choose();$('step').onchange=()=>choose(false);
 metrics('recap',[['Sampled N + O₂ encounters','4,096'],['Same partner at four time steps',P.primary],['Same partner on both fits',P.alternate_match],['Independent sample',P.heldout+' / 32,768'],['Conditional share',fixed(100*P.fraction,3)+'%']]);
 const shells=[...new Set(DATA.grid.map(r=>r.energy_J_m+'|'+r.radius_mm))];
 options('shell',shells.map(t=>{const [E,r]=t.split('|');return [t,E/1000+' kJ/m · '+r+' mm']}));
