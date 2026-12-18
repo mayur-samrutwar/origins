@@ -19,7 +19,7 @@ CUTS = (2.55, 2.85, 3.1, 3.35, 3.6, 3.85, 4.1, 4.5, 5.2, 6.2)
 STEP = 0.004
 
 
-def solve(x, basis, mode, buf, ao_cache=None):
+def solve(x, basis, mode, buf, ao_cache=None, correlation=None):
     from pyscf import df, fci, gto, mcscf, mrpt, scf
 
     labels = [
@@ -60,7 +60,7 @@ def solve(x, basis, mode, buf, ao_cache=None):
     mc.conv_tol = 1.0e-9
     mc.conv_tol_grad = 1.0e-5
     mc.max_cycle_macro = 90
-    if ao_cache is None:
+    if ao_cache is None and correlation is None:
         mc.kernel(hf.mo_coeff)
     else:
         # The density-fitted CASSCF transform otherwise writes a large
@@ -87,7 +87,10 @@ def solve(x, basis, mode, buf, ao_cache=None):
             ao_cache.append(m.intor("int2e", aosym="s8"))
         mc._scf._eri = ao_cache[0]
         mc.mol.incore_anyway = True
-    correction = float(mrpt.NEVPT(mc, density_fit=False).kernel())
+    if correlation is None:
+        correction = float(mrpt.NEVPT(mc, density_fit=False).kernel())
+    else:
+        correction = float(correlation(mc))
     if not (math.isfinite(mc.e_tot + correction) and correction < 0):
         raise ArithmeticError("Invalid electronic energy")
     return {
