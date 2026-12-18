@@ -1,0 +1,56 @@
+{
+  "seed": 9201,
+  "replicas": 256,
+  "gas_molecules": 8,
+  "temperature_K": 290.5,
+  "pressure_bar": 0.9435480297295105,
+  "density_A3": 2.3525268708428236e-05,
+  "side_A": 69.79941746752307,
+  "species": [
+    "N2",
+    "CO2",
+    "H2O",
+    "CH4"
+  ],
+  "probabilities": [
+    0.8838983499989574,
+    0.10000000000096256,
+    0.016100000000079936,
+    1.650000000016071e-06
+  ],
+  "omitted_fraction": 9.828249325494198e-12,
+  "gas_sha256": "8831eac457aaa138a4cbf10e66b3082b1bc9d882f5089a0a825ea1f4fb828773",
+  "modes_sha256": "bd8321921a9ff2dfe6d3e4343e31fdbe790fdf788ab57a1cb24530eded3001bf",
+  "sources": {
+    "hydrogen": {
+      "trial": 17,
+      "sha256": "9431b9ad3a6a3f4a8b28456d15b97753c5308ed0ae9c06ecafe94236bc3cab78",
+      "symbols": "CHHHH"
+    },
+    "methyl": {
+      "trial": 53,
+      "sha256": "69c95d7bd989d821235758979f692ce2eedd458e3cf8c8b78e30df40fed62232",
+      "symbols": "CHHHCHHH"
+    }
+  },
+  "numpy": "2.5.5",
+  "device": "Apple M3 Pro",
+  "weights_sha256": "4fdbd7b4943154e96c5cbe0ba0b4ea06fde73a310ad963dee674833ba73ff835",
+  "models": 8,
+  "atoms": 11989,
+  "steps": 10000,
+  "dt_fs": 0.2,
+  "cache": true,
+  "duration_fs": 2000.0,
+  "input_sha256": "b71b0126d5ac19e267c9759b1a65bd67f5688c8bd6725ea74a0a2ce88e01ea73",
+  "elapsed_s": 372.6364964582026,
+  "output_sha256": "1c004d93ee755d22f9c9b578f19d3db9a7f8a7a86936d047cffb52467cf1e9ba",
+  "history_sha256": "a647701d2e9ab2b0774a754d778eb0ad59080124f12ee85a5a5ccbb331407674",
+  "fields": [
+    "target_A",
+    "nearest_capped_5.2_A",
+    "internal_if_detached_eV",
+    "translation_eV",
+    "total_drift_eV"
+  ]
+}

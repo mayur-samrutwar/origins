@@ -1,0 +1,7 @@
+-r requirements.txt
+pyscf==2.15.0
+# TorchANI 2.2.4 still imports pkg_resources.
+setuptools==80.9.0
+torch==2.9.1
+torchani==2.2.4
+ase==3.30.0

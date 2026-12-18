@@ -50,6 +50,59 @@ def track(root, name):
     return series
 
 
+def bath_view(folder):
+    """Only observed endpoint changes and checks. Keep the scientific records unrounded."""
+    results = obj(folder / "results.json")
+    data = {}
+    for name in ("primary", "half"):
+        run = results[name]
+        cells = run["channels"]
+        data[name] = {
+            "dt": run["dt_fs"],
+            "total": sum(c["cells"] for c in cells.values()),
+            "flags": sum(c["flagged_for_review"] for c in cells.values()),
+            "exposed": len(run["exposures"]),
+            "completed": sum(c["bracketed"] for c in cells.values()),
+            "free": sum(c["detached_end"] for c in cells.values()),
+            "smallest": min(
+                (
+                    c["min_end_excess_eV"]
+                    for c in cells.values()
+                    if c["min_end_excess_eV"] is not None
+                ),
+                default=None,
+            ),
+            "loss": [
+                [
+                    e["id"],
+                    e["channel"],
+                    e["gas"],
+                    e["loss_vs_vacuum_eV"],
+                    e["end_excess_eV"],
+                    e["drift_eV"],
+                ]
+                for e in run["exposures"]
+                if e["bracketed"]
+            ],
+        }
+        forces = {r["id"]: r for r in obj(folder / name / "forces.json")["rows"]}
+        data[name]["energies"] = [
+            [
+                r["id"],
+                r["channel"],
+                r["gas"],
+                r["separation_A"],
+                r["ani_mean_eV"],
+                r["mp2_eV"],
+                r["coupled_cluster"]["ccsd_t_eV"],
+                forces[r["id"]]["ani_radial_eV_A"],
+                forces[r["id"]]["mp2_radial_eV_A"],
+            ]
+            for r in obj(folder / name / "electronic.json")
+        ]
+    return data
+
+
 def payload(root=ROOT, preview=False):
     data = dict(pairs={}, table=[])
     labels = ("CH₃ + O", "CH₃ + CH₃", "CH₃ + H", "CH₄ + OH")
@@ -129,6 +182,9 @@ def payload(root=ROOT, preview=False):
                     closest["correlated"]["ccsd_W"],
                 ]
             )
+    bath = root.parent / "bath"
+    if (bath / "results.json").exists():
+        data["bath"] = bath_view(bath)
     return data
 
 

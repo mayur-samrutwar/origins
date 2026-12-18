@@ -8,6 +8,8 @@ The [near-surface run](../ATMOSPHERE.md#local-gpu-checks) uses a separate atmosp
 
 [Long trajectories and restarts](../TIMESCALES.md) use the same eight networks with tiled evaluation and optional reuse of exact nitrogen-pair energies and gradients.
 
+[Gas cooling](../BATH.md) adds independent periodic boxes. In this mode the solver tracks the closest approach to a tagged group and can reuse unchanged copies until the gas comes within range.
+
 [Molecular encounters](../ENCOUNTERS.md) add independent nonperiodic groups, Metal Coulomb and exchange calculations, spin-resolved trajectories and a replay of the eight close pairs in the near-surface gas. The periodic gas still uses the original neighbour search.
 
 ## Measurements

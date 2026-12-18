@@ -7,6 +7,7 @@
 #include <array>
 #include <cmath>
 #include <cstring>
+#include <map>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -73,6 +74,13 @@ struct Solver {
     // The default periodic solver has an empty group array and is unchanged.
     vector<unsigned> group;
     vector<double> groupE;
+    // Periodic boxes are mutually isolated. Each contains a tagged subsystem.
+    vector<unsigned> tagged;
+    vector<double> taggedE;
+    vector<Close> bathNear;
+    vector<vector<unsigned>> boxes, targets;
+    vector<unsigned> prototype, same;
+    bool reuse = false;
     unsigned trials = 0;
     bool compress = true;
     vector<Close> close;
@@ -207,9 +215,9 @@ struct Solver {
             partner.resize(cap);
         }
     }
-    void trialsSetup(const unsigned *ids, unsigned count) {
-        require(count > 0 && count <= n && !trials && !rebuilds && !memo,
-                "Group trials once before evaluation, without a radial table");
+    void trialsSetup(const unsigned *ids, unsigned count, const unsigned *core = nullptr) {
+        require(count > 0 && count <= n && !trials && !rebuilds && (!memo || core),
+                "Group trials once before evaluation. Radial cache requires periodic boxes");
         vector<vector<unsigned>> clusters(count);
         for (unsigned i = 0; i < n; i++) {
             require(ids[i] < count, "Invalid trial id");
@@ -228,6 +236,24 @@ struct Solver {
                         candidates[i].push_back(j);
         group.assign(ids, ids + n);
         groupE.resize(size_t(count) * m);
+        if (core) {
+            tagged.assign(core, core + n);
+            taggedE.resize(size_t(count) * m);
+            bathNear.resize(count);
+            boxes = std::move(clusters);
+            targets.resize(count);
+            prototype.resize(count);
+            std::map<vector<unsigned>, unsigned> firstTarget;
+            for (unsigned t = 0; t < count; t++) {
+                vector<unsigned> composition;
+                for (unsigned i : boxes[t])
+                    if (tagged[i]) {
+                        targets[t].push_back(i);
+                        composition.push_back(type[i]);
+                    }
+                prototype[t] = firstTarget.emplace(composition, t).first->second;
+            }
+        }
         trials = count;
     }
     // Rebuild before any missed pair can enter the 5.2 A interaction range.
@@ -274,18 +300,33 @@ struct Solver {
             if (!ref.empty())
                 motion = std::max(motion, norm2(minusv(x[i], ref[i])));
         }
-        if (!trials && (always || ref.empty() || motion >= SKIN * SKIN / 4))
-            rebuild(x);
+        if (always || ref.empty() || motion >= SKIN * SKIN / 4) {
+            if (!trials) {
+                rebuild(x);
+            } else if (reuse) {
+                ref.assign(x, x + n);
+                rebuilds++;
+                for (const auto &cell : boxes)
+                    for (unsigned i : cell) {
+                        auto &v = candidates[i];
+                        v.clear();
+                        for (unsigned j : cell)
+                            if (i != j && norm2(delta(x[i], x[j], box)) < (R + SKIN) * (R + SKIN))
+                                v.push_back(j);
+                    }
+            }
+        }
         auto offset = (unsigned *)first.contents;
         auto src = (unsigned *)owner.contents;
         auto e = (Edge *)edges.contents;
         nedges = 0;
         close.clear();
+        std::fill(bathNear.begin(), bathNear.end(), Close{-1, -1, R});
         minDist = R;
         for (unsigned i = 0; i < n; i++) {
             offset[i] = nedges;
             for (unsigned j : candidates[i]) {
-                Vec d = trials ? minusv(x[j], x[i]) : delta(x[j], x[i], box);
+                Vec d = trials && tagged.empty() ? minusv(x[j], x[i]) : delta(x[j], x[i], box);
                 double rr = norm2(d);
                 if (rr >= R * R)
                     continue;
@@ -296,6 +337,9 @@ struct Solver {
                 partner[k] = j;
                 if (i < j) {
                     const double r = std::sqrt(rr);
+                    if (!tagged.empty() && tagged[i] != tagged[j] && r < bathNear[group[i]].r)
+                        bathNear[group[i]] =
+                            tagged[i] ? Close{int(i), int(j), r} : Close{int(j), int(i), r};
                     minDist = std::min(minDist, r);
                     if (r < 2.5)
                         close.push_back({int(i), int(j), r});
@@ -303,6 +347,26 @@ struct Solver {
             }
         }
         offset[n] = nedges;
+        // Reuse only an entire disconnected component with byte-identical
+        // positions, species and neighbour ordering. Never approximate a match.
+        if (reuse) {
+            same.assign(n, n);
+            for (unsigned t = 0; t < trials; t++) {
+                unsigned p = prototype[t];
+                if (p == t || bathNear[t].r < R || bathNear[p].r < R)
+                    continue;
+                const auto &v = targets[t], &u = targets[p];
+                bool match = true;
+                for (unsigned k = 0; k < v.size(); k++)
+                    if (v[k] <= u[k] || std::memcmp(&x[v[k]], &x[u[k]], sizeof(Vec))) {
+                        match = false;
+                        break;
+                    }
+                if (match)
+                    for (unsigned k = 0; k < v.size(); k++)
+                        same[v[k]] = u[k];
+            }
+        }
     }
     // An isolated homonuclear pair has two identical radial environments.
     // Evaluate one row, then include its energy and both force contributions
@@ -320,6 +384,10 @@ struct Solver {
             if (a.capacity) {
                 unsigned low = a.b.first, rows = 0;
                 for (unsigned i = low; i < low + a.capacity; i++) {
+                    if (reuse && same[i] != n) {
+                        which[i] = which[same[i]];
+                        continue;
+                    }
                     unsigned start = offsets[i], stop = offsets[i + 1];
                     bool dimer = false;
                     if (compress && start + 1 == stop) {
@@ -467,6 +535,7 @@ struct Solver {
         const Edge *cache = memo ? (Edge *)memoResult.contents : nullptr;
         std::fill(energy, energy + m, 0.);
         std::fill(groupE.begin(), groupE.end(), 0.);
+        std::fill(taggedE.begin(), taggedE.end(), 0.);
         std::fill(force, force + size_t(m) * n, Vec{0., 0., 0.});
         for (Net &a : nets)
             if (a.capacity) {
@@ -479,6 +548,8 @@ struct Solver {
                         energy[k] += val * EV;
                         if (trials)
                             groupE[k * trials + group[a.b.first + j]] += val * EV;
+                        if (!tagged.empty() && tagged[a.b.first + j])
+                            taggedE[k * trials + group[a.b.first + j]] += val * EV;
                     }
             }
         auto d = (Edge *)der.contents;
@@ -502,6 +573,11 @@ struct Solver {
                 force[k * n + isolated[i][0]] = f;
                 force[k * n + isolated[i][1]] = {-f.x, -f.y, -f.z};
             }
+        if (reuse)
+            for (unsigned i = 0; i < n; i++)
+                if (same[i] != n)
+                    for (unsigned k = 0; k < m; k++)
+                        force[k * n + i] = force[k * n + same[i]];
         timing[4] = isolated.size();
         timing[0] = cmd.GPUEndTime - cmd.GPUStartTime;
         timing[1] = nedges;
@@ -561,4 +637,23 @@ extern "C" int metal_trials(Solver *s, const unsigned *ids, unsigned count) {
 }
 extern "C" void metal_trial_energy(Solver *s, double *dest) {
     std::copy(s->groupE.begin(), s->groupE.end(), dest);
+}
+extern "C" int metal_bath(Solver *s, const unsigned *ids, unsigned count, const unsigned *core) {
+    @autoreleasepool {
+        try {
+            s->trialsSetup(ids, count, core);
+            return 0;
+        } catch (const std::exception &exc) {
+            why = exc.what();
+            return -1;
+        }
+    }
+}
+extern "C" void metal_bath_output(Solver *s, double *energy, Close *nearest) {
+    std::copy(s->taggedE.begin(), s->taggedE.end(), energy);
+    std::copy(s->bathNear.begin(), s->bathNear.end(), nearest);
+}
+extern "C" void metal_bath_reuse(Solver *s) {
+    if (!s->tagged.empty())
+        s->reuse = true;
 }

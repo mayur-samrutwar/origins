@@ -2,6 +2,8 @@
 
 [Compare trajectories](https://mrsr.in/projects/origins/encounters) · [Measured results](evidence/encounters/results.json) · [All records](evidence/encounters)
 
+[Follow-up with surrounding gas](BATH.md) tests whether collisions remove enough energy to prevent separation. The gas runs restart from the original incident states on a learned potential.
+
 **The selected singlet trajectories show transient C–H and C–C bonding. Neither matched triplet made contact. No new covalent bond was apparent in the original box.** The evidence concerns isolated, selected encounters in a model atmosphere. It cannot establish atmospheric yields, stabilization, self-replication or life.
 
 ## Two different samples

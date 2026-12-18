@@ -219,6 +219,37 @@ if(STUDY.gas){
   for(const v of [name,fix(t,1),fix(r,3),fix(hf,5),fix(cc,5)])tr.insertCell().textContent=v
  }
 }
+if(STUDY.bath){
+ by('bath').hidden=false;
+ const label=(pair,gas)=>(pair==='hydrogen'?'C–H':'C–C')+' · '+({N2:'N₂',H2O:'H₂O',CO2:'CO₂',CH4:'CH₄'}[gas]||gas);
+ const insert=(body,values)=>{
+  const row=by(body).insertRow();
+  for(const v of values)row.insertCell().textContent=v
+ };
+ function showBath(){
+  const r=STUDY.bath[by('bathRun').value];
+  by('frozen').replaceChildren();
+  by('bathCheck').textContent='';
+  for(const [id,name,gas,gap,ani,mp2,cc] of r.energies){
+   insert('frozen',[label(name,gas),id,fix(gap,2),fix(ani,3),fix(mp2,3),fix(cc,3)])
+  }
+  const worst=r.energies.slice().sort((a,b)=>Math.abs(b[4]-b[6])-Math.abs(a[4]-a[6]))[0];
+  if(worst){
+   const [id,name,gas,,ani,,cc,learnedForce,mp2Force]=worst;
+   const force=value=>fix(Math.abs(value),3)+' eV/Å '+(value>=0?'outward':'inward');
+   by('bathCheck').textContent='The largest difference from CCSD(T) was '+fix(Math.abs(cc-ani),3)+' eV in sample '+id+' ('+label(name,gas)+'). The learned model gave a radial force of '+force(learnedForce)+' on the gas molecule. MP2 gave '+force(mp2Force)+'.'
+  }
+  const excess=r.smallest===null?'':' Among the '+r.free+' samples outside that range at the end, the lowest energy relative to separated fragments was '+fix(r.smallest,3)+' eV.';
+  const result=r.flags>0?' Further checks needed for '+r.flags+' samples.':' No complete sample met the energy and contact tests for stabilization.';
+  by('bathTotals').textContent=r.exposed+' of '+r.total+' samples reached the 5.2 Å interaction range. '+r.completed+' of those started and finished outside it.'+excess+result;
+  by('losses').replaceChildren();
+  for(const [id,name,gas,loss,left,drift] of r.loss){
+   insert('losses',[label(name,gas),id,fix(loss,4),fix(drift,4),fix(left,4)])
+  }
+ }
+ by('bathRun').onchange=showBath;
+ showBath();
+}
 choose(STUDY.pairs.direct?'direct':'h');
 window.addEventListener('resize',()=>show(step));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})

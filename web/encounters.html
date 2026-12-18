@@ -58,6 +58,26 @@
 <canvas id="history" aria-label="One picosecond of hydrogen singlet motion"></canvas>
 <div class="row sweep"><span>0 fs</span><input type="range" id="longStep" aria-label="Inspect time during the full picosecond" min="0" max="5000" value="5000" step="1"><span>1,000 fs</span></div>
 </details>
+<section class="results" id="bath" hidden>
+<div class="eyebrow">Surrounding gas &nbsp; / &nbsp; 2 ps</div>
+<h2>Did collisions cool the pair enough?</h2>
+<p class="lead">We put each of the two incoming pairs from 8 Å into 256 different samples of gas at 290.5 K and about 0.94 bar. A learned potential moved all the atoms, including the gas. Both pairs also spent time close together in vacuum. A long contact alone cannot establish stabilization.</p>
+<div class="row wrap instrument"><label for="bathRun">Integration step</label>
+<select id="bathRun"><option value="primary">0.2 fs</option><option value="half">0.1 fs · same starts</option></select></div>
+<p id="bathTotals" aria-live="polite"></p>
+<details>
+<summary>Inspect energy changes for complete encounters</summary>
+<div class="dataWrap"><table><thead><tr><th>Pair · gas</th><th>ID</th><th>Loss vs vacuum</th><th>Peak drift</th><th>Excess left</th></tr></thead><tbody id="losses"></tbody></table></div>
+<p class="caption">All energies are in eV. A positive loss means the pair lost more internal energy than in vacuum. Drift measures numerical error in the whole cell. Positive excess means there is enough energy to separate into the original radicals on the mean potential. It does not predict when they will separate.</p>
+</details>
+<details>
+<summary>Check the learned potential against electronic calculations</summary>
+<p id="bathCheck"></p>
+<div class="dataWrap"><table><thead><tr><th>Pair · gas</th><th>ID</th><th>Gap (Å)</th><th>Learned</th><th>MP2</th><th>CCSD(T)</th></tr></thead><tbody id="frozen"></tbody></table></div>
+<p class="caption">Energy in eV relative to the same two fragments far apart, at fixed internal geometry. MP2 and CCSD(T) are independent approximations. Each snapshot includes the target and its nearest gas molecule.</p>
+</details>
+<p><a href="https://github.com/mayur-samrutwar/origins/blob/main/BATH.md">Methods, limitations and data ↗</a></p>
+</section>
 <section class="results">
 <div class="eyebrow">Before the quantum calculation</div>
 <h2>Which encounters stayed close?</h2>

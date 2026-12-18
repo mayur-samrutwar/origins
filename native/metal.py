@@ -102,9 +102,10 @@ class Engine:
         self.pairs = np.empty(self.n, CONTACT)
 
         self.trial_energy = None
+        self.tagged_energy = None
 
-    def split_trials(self, groups):
-        """Use independent, nonperiodic clusters in one batch. No cross-trial edges."""
+    def split_trials(self, groups, *, periodic_tags=None, reuse=False):
+        """Separate groups. With a tag mask, use a periodic box for each group."""
         ids = np.asarray(groups)
         if (
             not self.obj
@@ -120,7 +121,28 @@ class Engine:
         self.lib.metal_trials.restype = c_int
         self.lib.metal_trial_energy.argtypes = [c_void_p, c_void_p]
         self.lib.metal_trial_energy.restype = None
-        if self.lib.metal_trials(self.obj, ptr(ids), count):
+        if periodic_tags is None:
+            if reuse:
+                raise ValueError("Reuse requires periodic tags")
+            code = self.lib.metal_trials(self.obj, ptr(ids), count)
+        else:
+            tags = np.asarray(periodic_tags)
+            if tags.shape != (self.n,) or not np.isin(tags, [0, 1]).all():
+                raise ValueError("Expected a binary tag for each atom")
+            tags = np.ascontiguousarray(tags, dtype=np.uint32)
+            self.lib.metal_bath.argtypes = [c_void_p, c_void_p, c_uint, c_void_p]
+            self.lib.metal_bath.restype = c_int
+            self.lib.metal_bath_output.argtypes = [c_void_p] * 3
+            self.lib.metal_bath_output.restype = None
+            code = self.lib.metal_bath(self.obj, ptr(ids), count, ptr(tags))
+            if not code:
+                if reuse:
+                    self.lib.metal_bath_reuse.argtypes = [c_void_p]
+                    self.lib.metal_bath_reuse.restype = None
+                    self.lib.metal_bath_reuse(self.obj)
+                self.tagged_energy = np.empty((self.m, count))
+                self.nearest = np.empty(count, CONTACT)
+        if code:
             raise ValueError(self.lib.metal_error().decode())
         self.trial_energy = np.empty((self.m, count))
 
@@ -138,6 +160,13 @@ class Engine:
             raise ArithmeticError("Non-finite energies or forces")
         if self.trial_energy is not None:
             self.lib.metal_trial_energy(self.obj, ptr(self.trial_energy))
+            if self.tagged_energy is not None:
+                self.lib.metal_bath_output(self.obj, ptr(self.tagged_energy), ptr(self.nearest))
+                if (
+                    not np.isfinite(self.tagged_energy).all()
+                    or not np.isfinite(self.nearest["r"]).all()
+                ):
+                    raise ArithmeticError("Non-finite periodic result")
             if not np.isfinite(self.trial_energy).all():
                 raise ArithmeticError("Non-finite trial energy")
         if n > len(self.pairs):

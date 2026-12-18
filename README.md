@@ -6,6 +6,7 @@ Explore possible early Earth atmospheres, sunlight and lightning.
 
 ## Results
 
+- [Gas cooling](BATH.md) — 512 gas samples around two selected incoming pairs. **No stabilization confirmed.** The learned potential missed the sign of one interaction energy.
 - [Electronic checks](ENCOUNTERS.md) — The gas model supplied reactants for 2,048 independent encounters. Two selected singlet trajectories showed transient C–H and C–C bonding. Both matched triplets stayed apart. No stable product was established.
 - [Molecular dynamics](TIMESCALES.md#molecular-dynamics) — 138,681 atoms moved together for 1 ps. Eight pairs of starting molecules came within 2.5 Å. **No new bond candidates appeared.** A separate 20 fs test reached one million atoms.
 - [Gas kinetics](TIMESCALES.md#stochastic-gas-chemistry) — 32 one-hour runs in 1 nL of modeled sunlit gas ended with 71–99 ethane molecules. Dark and methane-free controls gave zero ethane. The network already includes this pathway.
