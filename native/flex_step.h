@@ -92,7 +92,11 @@ static inline void simulate(DATA const Real *in,DATA Real *out,PARAM const Real 
         n=s+1;
         if(ms>Real(.40) || mh>Real(.60))status=-1;
         else if(r<=Real(2.60)) status=2;
+#ifdef PIVOT
+        else if(r>Real(9.60) && length3(com(x,4)-com(x,0))>=Real(10.05)) status=1;
+#else
         else if(r>Real(7.60) && length3(com(x,4)-com(x,0))>=Real(8.05)) status=1;
+#endif
         if(status || (s%8==0) || n==limit){
             err=abs1(val+motion(x,v,flex,p)-E0);
             if(err>peak)peak=err;
@@ -107,6 +111,19 @@ static inline void simulate(DATA const Real *in,DATA Real *out,PARAM const Real 
 kernel void methyl(device const float *in [[buffer(0)]],device float *out [[buffer(1)]],
                    constant float *p [[buffer(2)]],constant uint &mode [[buffer(3)]],
                    uint i [[thread_position_in_grid]]){
+#ifdef PIVOT
+    // Equilibrium surface samples need only the pair energy.
+    if(mode==2){
+        Vec x[8],g[8];
+        for(int k=0;k<8;k++){
+            uint j=24*i+3*k;
+            x[k]=Vec{in[j],in[j+1],in[j+2]};
+        }
+        Real h=0,s=0;
+        out[i]=potential(x,g,p,false,h,s);
+        return;
+    }
+#endif
     simulate(in+48*i,out+8*i,p,mode!=0,out+8*i,0);
 }
 #endif

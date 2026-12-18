@@ -27,9 +27,16 @@ extern "C" const char *methyl_gpu(const char *code, const float *x, float *y,
                                        error:&error];
             if(!pipeline) { error_text=error.localizedDescription.UTF8String;return nullptr; }
         }
-        auto in=[device newBufferWithBytes:x length:count*48*sizeof(float) options:MTLResourceStorageModeShared];
-        auto out=[device newBufferWithLength:count*8*sizeof(float) options:MTLResourceStorageModeShared];
-        auto params=[device newBufferWithBytes:c length:612*sizeof(float) options:MTLResourceStorageModeShared];
+#ifdef PIVOT
+        constexpr unsigned width=649;
+        unsigned input=mode==2?24:48,output=mode==2?1:8;
+#else
+        constexpr unsigned width=612;
+        constexpr unsigned input=48,output=8;
+#endif
+        auto in=[device newBufferWithBytes:x length:count*input*sizeof(float) options:MTLResourceStorageModeShared];
+        auto out=[device newBufferWithLength:count*output*sizeof(float) options:MTLResourceStorageModeShared];
+        auto params=[device newBufferWithBytes:c length:width*sizeof(float) options:MTLResourceStorageModeShared];
         if(!in||!out||!params) {error_text="Buffer allocation failed";return nullptr;}
         auto cmd=[queue commandBuffer];
         auto enc=[cmd computeCommandEncoder];
@@ -47,7 +54,7 @@ extern "C" const char *methyl_gpu(const char *code, const float *x, float *y,
             return nullptr;
         }
         *timer+=cmd.GPUEndTime-cmd.GPUStartTime;
-        memcpy(y,out.contents,count*8*sizeof(float));
+        memcpy(y,out.contents,count*output*sizeof(float));
         return device_name.c_str();
     }
 }

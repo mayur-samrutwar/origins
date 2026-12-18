@@ -5,6 +5,38 @@ import numpy as np
 from flex_electronic import interaction, solve
 
 
+def blocked_cas(mc, mo, fit):
+    """Contract each auxiliary block once. No full (L,p,q) scratch dataset."""
+    from types import SimpleNamespace
+
+    from pyscf.ao2mo import _ao2mo
+
+    n = mo.shape[1]
+    c, a = mc.ncore, mc.ncas
+    active = slice(c, c + a)
+    j = np.zeros((n, c))
+    k = np.zeros_like(j)
+    ppaa = np.zeros((n * n, a * a))
+    papa = np.zeros((n * a, n * a))
+    for batch in fit.loop(32):
+        b = _ao2mo.nr_e2(batch, mo, (0, n, 0, n), aosym="s2")
+        block = b.reshape(-1, n, n)
+        diag = block.diagonal(axis1=1, axis2=2)
+        j += diag.T @ diag[:, :c]
+        k += np.einsum("kij,kij->ij", block[:, :, :c], block[:, :, :c])
+        pa = block[:, :, active].reshape(-1, n * a)
+        papa += pa.T @ pa
+        ppaa += b.T @ block[:, active, active].reshape(-1, a * a)
+    vj, vk = mc.get_jk(mc.mol, mo[:, :c] @ mo[:, :c].T)
+    return SimpleNamespace(
+        j_pc=j,
+        k_pc=k,
+        ppaa=ppaa.reshape(n, n, a, a),
+        papa=papa.reshape(n, a, n, a),
+        vhf_c=mo.T @ (2 * vj - vk) @ mo,
+    )
+
+
 def fitted_point(job):
     import pyscf
     from pyscf import df, lib, mrpt
@@ -31,10 +63,17 @@ def fitted_point(job):
         with lib.temporary_env(nevpt2, _ERIS=transform):
             return mrpt.NEVPT(mc, density_fit=False).kernel()
 
-    row = {**job, "pyscf": pyscf.__version__, "correlation_fit": "RI"}
+    import gc
+
+    from pyscf.mcscf import df as casdf
+
+    row = {**job, "pyscf": pyscf.__version__, "correlation_fit": "RI", "cas_block": 32}
     buf = None
-    for label in ("pair", "A", "B"):
-        row[label], buf = solve(job["xyz_A"], job["basis"], label, buf, correlation=correlation)
+    gc.collect()
+    with lib.temporary_env(casdf, _ERIS=blocked_cas):
+        for label in ("pair", "A", "B"):
+            row[label], buf = solve(job["xyz_A"], job["basis"], label, buf, correlation=correlation)
+            gc.collect()
     row["interaction_eV"] = interaction(row)
     return row
 

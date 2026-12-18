@@ -160,7 +160,7 @@ def cartesian(q):
     return out
 
 
-def thermal(mol, T, n, rng, iterations=48):
+def thermal(mol, T, n, rng, iterations=48, energy_fn=None):
     # Independence Metropolis in internal coordinates, with exact Cartesian volume.
     r = mol["r0_A"]
     k = np.asarray(mol["elastic"])
@@ -176,7 +176,8 @@ def thermal(mol, T, n, rng, iterations=48):
         good = (lengths > 0).all(axis=1) & (sin > 0).all(axis=1) & (abs(q[:, 5]) < np.pi)
         xyz = cartesian(q)
         log_jac = 2 * np.log(abs(lengths)).sum(axis=1) + np.log(abs(sin)).sum(axis=1)
-        log_w = log_jac + 0.5 * np.sum(z * z, axis=1) - (features(xyz, r) @ k) / (KB * T)
+        potential = features(xyz, r) @ k if energy_fn is None else energy_fn(xyz)
+        log_w = log_jac + 0.5 * np.sum(z * z, axis=1) - potential / (KB * T)
         return xyz, np.where(good, log_w, -np.inf)
 
     xyz, w = proposal()

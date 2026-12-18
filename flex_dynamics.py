@@ -51,14 +51,14 @@ def coefficients(learned, mode, dt=DT, duration=TMAX):
     return np.ascontiguousarray(p, dtype=np.float64)
 
 
-def launch(T, n=N, seed=SEED):
+def launch(T, n=N, seed=SEED, *, radius=RADIUS, energy_fn=None):
     if not 100 <= T <= 1000:
         raise ValueError("Outside supported temperatures")
     rng = np.random.default_rng(seed)
     # Repeat the same scaled draws across temperatures and all three models.
-    b = RADIUS * np.sqrt(rng.random(n))
+    b = radius * np.sqrt(rng.random(n))
     speed = np.sqrt(2 * rng.gamma(2.0, KB * T, size=n) / (0.5 * MASS.sum() * CONV))
-    center = np.stack((b, np.zeros(n), np.sqrt(RADIUS**2 - b * b)), axis=1)
+    center = np.stack((b, np.zeros(n), np.sqrt(radius**2 - b * b)), axis=1)
     relative = np.stack((np.zeros(n), np.zeros(n), -speed), axis=1)
     rot = Rotation.random(2 * n, random_state=rng).as_matrix()
     raw = rng.normal(size=(2 * n, 4, 3)) * np.sqrt((KB * T / CONV) / MASS)[None, :, None]
@@ -69,7 +69,7 @@ def launch(T, n=N, seed=SEED):
     v_rig = np.zeros_like(velocity)
     v_rig[:, 1] = L
     mol = read()
-    config, acceptance = thermal(mol, T, 2 * n, rng)
+    config, acceptance = thermal(mol, T, 2 * n, rng, energy_fn=energy_fn)
     xyz = config @ rot
     xyz -= np.einsum("i,nij->nj", MASS, xyz)[:, None, :] / MASS.sum()
     out = {}
@@ -97,8 +97,13 @@ def buffer(dtype):
 
 
 class Engine:
+    library = "flex"
+    width = 612
+
     def __init__(self):
-        self.lib = ct.CDLL("build/flex." + ("dylib" if sys.platform == "darwin" else "so"))
+        self.lib = ct.CDLL(
+            "build/" + self.library + "." + ("dylib" if sys.platform == "darwin" else "so")
+        )
         v = buffer(np.float64)
         self.lib.methyl_field.argtypes = [v, v, v, ct.c_uint]
         self.lib.methyl_field.restype = None
@@ -125,7 +130,7 @@ class Engine:
             )
 
     def field(self, x, p, flex=True):
-        if x.shape != (8, 3) or p.shape != (612,):
+        if x.shape != (8, 3) or p.shape != (self.width,):
             raise ValueError("Invalid energy buffers")
         y = np.empty(25)
         self.lib.methyl_field(np.ascontiguousarray(x, dtype=np.float64), y, p, flex)
@@ -137,7 +142,7 @@ class Engine:
             or initial.shape[1] != 48
             or not 0 < len(initial) < 2**24
             or not 0 < batch <= 16384
-            or p.shape != (612,)
+            or p.shape != (self.width,)
             or not np.isfinite(initial).all()
         ):
             raise ValueError("Invalid inputs")
@@ -162,7 +167,7 @@ class Engine:
         return y.astype(np.float64, copy=False), timer.value
 
     def trace(self, x, p, flex=True, stride=4):
-        if x.shape != (48,) or p.shape != (612,) or stride < 1 or p[9] <= 0:
+        if x.shape != (48,) or p.shape != (self.width,) or stride < 1 or p[9] <= 0:
             raise ValueError("Invalid trace input")
         track = np.empty((math.ceil(p[10] / p[9] / stride) + 1, 8, 3))
         out = np.empty(8)

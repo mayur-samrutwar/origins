@@ -46,6 +46,9 @@ static inline Group describe_group(LOCAL const Vec *x, int i, int j, Real R) {
     return t;
 }
 
+#ifdef PIVOT
+#include "pivot.h"
+#endif
 static inline Real internal(LOCAL const Vec *x, LOCAL Vec *grad, int i, LOCAL const Group &t,
                             Vec dnormal,Real dh,Real dl,PARAM const Real *p,bool flex) {
     Real energy=0;
@@ -59,12 +62,20 @@ static inline Real internal(LOCAL const Vec *x, LOCAL Vec *grad, int i, LOCAL co
         Real sum=t.stretch-3*p[0],h2=t.h*t.h;
         energy=Real(.5)*(p[2]*sum*sum+p[5]*h2)+p[6]*h2*h2+p[7]*sum*h2;
         dh+=t.h*(p[5]+4*p[6]*h2+2*p[7]*sum);
+#ifdef PIVOT
+        Real db[3];
+        energy+=anharmonic(t,edges,mean,p,ds,db,dh);
+#endif
         for(int k=0;k<3;k++){
             Real s=t.l[k]-p[0],b=edges[k]-mean;
             energy+=Real(.5)*(p[1]*s*s+p[3]*b*b)+p[4]*s*b;
             ds[k]+=p[1]*s+p[2]*sum+p[4]*b+p[7]*h2;
             int u=i+1+(k+1)%3,v=i+1+(k+2)%3;
-            Vec de=(x[u]-x[v])*((p[3]*b+p[4]*(s-sum/Real(3)))/edges[k]);
+            Real dedge=p[3]*b+p[4]*(s-sum/Real(3));
+#ifdef PIVOT
+            dedge+=db[k];
+#endif
+            Vec de=(x[u]-x[v])*(dedge/edges[k]);
             grad[u]+=de;
             grad[v]-=de;
         }
@@ -114,6 +125,11 @@ static inline Real potential(LOCAL const Vec *x, LOCAL Vec *grad, PARAM const Re
     for(int i=0;i<15;i++)w[i]=0;
     Real z=exp(Real(-.9)*(R-Real(2.6))),E=0,dR=0;
     int id=12;
+#ifdef PIVOT
+    // The truncated Stage 4 interpolation has exactly zero weight outside
+    // these limits. Avoid all 120 polynomial evaluations during free flight.
+    if(R<(p[612]!=0?Real(5.8):Real(8)))
+#endif
     for(int i=0;i<15;i++){
         for(int j=i;j<15;j++,id+=5){
             Real u=p[id+4],du=0;
@@ -128,6 +144,10 @@ static inline Real potential(LOCAL const Vec *x, LOCAL Vec *grad, PARAM const Re
             w[j]+=t*f[i];
         }
     }
+#ifdef PIVOT
+    if(p[612]!=0)outer_field(R,f,w,p,E,dR);
+    else
+#endif
     if(R>6){
         Real t=(R>=8)?Real(1):(R-6)*Real(.5);
         Real scale=1-t*t*t*(10+t*(-15+6*t));
