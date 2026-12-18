@@ -19,47 +19,7 @@ CUTS = (2.55, 2.85, 3.1, 3.35, 3.6, 3.85, 4.1, 4.5, 5.2, 6.2)
 STEP = 0.004
 
 
-def fast_eri(df):
-    """Transform just the needed orbital pairs from the real DF factors."""
-    from pyscf import lib
-
-    original = df.ao2mo
-
-    def ao2mo(coeff, compact=True):
-        if compact or not isinstance(coeff, (list, tuple)) or len(coeff) != 4:
-            return original(coeff, compact=compact)
-        a, b, c, d = coeff
-        # L[P,mu,nu] symmetric. Avoid forming every virtual-virtual pair
-        # when the other side is an active pair.
-        buf = df._cderi
-        if not isinstance(buf, np.ndarray):
-            return original(coeff, compact=compact)
-        if min(a.shape[1], b.shape[1]) > 8 and max(c.shape[1], d.shape[1]) <= 2:
-            x = np.empty((len(buf), c.shape[1] * d.shape[1]))
-            for i in range(0, len(buf), 64):
-                end = min(i + 64, len(buf))
-                x[i:end] = (c.T @ lib.unpack_tril(buf[i:end]) @ d).reshape(end - i, -1)
-            return (
-                (a.T @ lib.unpack_tril(np.ascontiguousarray(x.T @ buf)) @ b)
-                .reshape(x.shape[1], -1)
-                .T.copy()
-            )
-        out = np.zeros((a.shape[1] * b.shape[1], c.shape[1] * d.shape[1]))
-
-        def part(x, y, L):
-            return ((x.T @ L) @ y if x.shape[1] < y.shape[1] else x.T @ (L @ y)).reshape(len(L), -1)
-
-        for i in range(0, len(buf), 96):
-            L = lib.unpack_tril(buf[i : i + 96])
-            x = part(a, b, L)
-            out += x.T @ (x if a is c and b is d else part(c, d, L))
-        return out
-
-    df.ao2mo = ao2mo
-    return original
-
-
-def solve(x, basis, mode, buf, fast):
+def solve(x, basis, mode, buf):
     from pyscf import df, fci, gto, mcscf, mrpt, scf
 
     labels = [
@@ -107,14 +67,9 @@ def solve(x, basis, mode, buf, fast):
     if abs(ss - (0.0 if pair else 0.75)) > 1.0e-6:
         raise ArithmeticError("Spin error")
     occ = np.linalg.eigvalsh(mc.fcisolver.make_rdm1(mc.ci, mc.ncas, mc.nelecas))
-    fit = mc._scf.with_df
-    if fast:
-        save = fast_eri(fit)
-    try:
-        correction = float(mrpt.NEVPT(mc).kernel())
-    finally:
-        if fast:
-            fit.ao2mo = save
+    # Use the same conventional NEVPT2 transform on all platforms. The
+    # default branch in PySCF depends on available memory reporting.
+    correction = float(mrpt.NEVPT(mc, density_fit=False).kernel())
     if not (math.isfinite(mc.e_tot + correction) and correction < 0):
         raise ArithmeticError("Invalid electronic energy")
     return {
@@ -133,13 +88,13 @@ def interaction(row):
     return (total(row["pair"]) - total(row["A"]) - total(row["B"])) * HARTREE
 
 
-def point(job, fast=True):
+def point(job):
     import pyscf
 
-    result = {**job, "pyscf": pyscf.__version__, "optimized_transform": fast}
+    result = {**job, "pyscf": pyscf.__version__}
     buf = None
     for name in ("pair", "A", "B"):
-        result[name], buf = solve(job["xyz_A"], job["basis"], name, buf, fast)
+        result[name], buf = solve(job["xyz_A"], job["basis"], name, buf)
     result["interaction_eV"] = interaction(result)
     return result
 
@@ -229,7 +184,7 @@ def pack(path, out, kind):
         row = json.loads((path / (c["id"] + ".json")).read_text())
         if any(row[k] != v for k, v in c.items()):
             raise ValueError("Stale calculation")
-        rows.append(row)
+        rows.append({**c, **{k: row[k] for k in ("pyscf", "pair", "A", "B", "interaction_eV")}})
     with out.open("x") as f:
         for row in rows:
             f.write(json.dumps(row, allow_nan=False, separators=(",", ":")) + "\n")
