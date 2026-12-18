@@ -176,5 +176,103 @@ class Native(unittest.TestCase):
             self.engine.energies(mono, self.p)
 
 
+class Evidence(unittest.TestCase):
+    def test_crossing_counts(self):
+        from pivot_crossings import measure
+        from pivot_run import load
+
+        data = read(ROOT / "crossings.json")
+        with np.load(ROOT / "crossings.npz", allow_pickle=False) as saved:
+            for r in data["rows"]:
+                t = r["T_K"]
+                for kind in ("main", "half"):
+                    _, y, _ = load(ROOT, kind, t, "combined")
+                    counts = saved[f"{kind}_{t}"]
+                    self.assertEqual(measure(counts, y, t), r[kind])
+
+    def test_reversed_flux(self):
+        from pivot_fit import sha
+        from pivot_flux import summarize
+
+        follow = read(ROOT / "follow.json")
+        data = read(ROOT / "flux.json")
+        self.assertEqual(follow["flux_sha256"], sha(ROOT / "flux.json"))
+        self.assertEqual(data["vrc_sha256"], sha(ROOT / "vrc.json"))
+        with np.load(ROOT / "follow.npz", allow_pickle=False) as finished:
+            for row, long in zip(data["rows"], follow["rows"], strict=True):
+                t = row["T_K"]
+                with np.load(ROOT / f"flux-{t}.npz", allow_pickle=False) as stored:
+                    ids, w = stored["index"], stored["weights"]
+                    a, b = stored["inward"], stored["outward"]
+                    self.assertEqual(row["inputs_sha256"], str(stored["inputs"]))
+                for k, v in summarize(ids, w, a, b).items():
+                    self.assertEqual(v, row[k])
+                for i, y in enumerate((a, b)):
+                    indices = finished[f"ids_{t}_{i}"]
+                    np.testing.assert_array_equal(indices, np.flatnonzero(y[:, 2] == 0))
+                    y[indices] = finished[f"out_{t}_{i}"]
+                for k, v in summarize(ids, w, a, b).items():
+                    self.assertEqual(v, long[k])
+                self.assertAlmostEqual(
+                    long["signed_k"] / long["one_way"],
+                    -summarize(ids, w, b, a)["signed_over_one_way"],
+                    places=14,
+                )
+
+    def test_flux_velocities(self):
+        from flex_structure import CONV, KB, MASS
+        from pivot_flux import gradient, velocities
+
+        rng = np.random.default_rng(5607)
+        n = 16384
+        q = planar(1.089, 0.1) + rng.normal(0, 0.025, (n, 4, 3))
+        g = gradient(q, 0.4)
+
+        def height(x):
+            return x[:, 0, 2] + 0.4 * normal(x)[0][:, 2]
+
+        trial = rng.normal(size=q.shape)
+        fd = (height(q + 1e-5 * trial) - height(q - 1e-5 * trial)) / (2e-5)
+        np.testing.assert_allclose(fd, (g * trial).sum(axis=(1, 2)), atol=2e-8)
+        grad = np.concatenate((-g, g), axis=1)
+        v, metric = velocities(rng, 298, grad)
+        np.testing.assert_allclose(np.einsum("i,nij->nj", np.tile(MASS, 2), v), 0.0, atol=1e-14)
+        normal_speed = -(v * grad).sum(axis=(1, 2)) * np.sqrt(MU * CONV / (KB * 298)) / metric
+        self.assertGreater(normal_speed.min(), 0.0)
+        self.assertLess(abs(np.mean(normal_speed**2) - 2.0), 0.05)
+
+    def test_rates_and_areas(self):
+        from pivot_run import RADIUS
+        from pivot_score import assess
+
+        report = assess(ROOT)
+        rows = report["rows"]
+        for name, summary in report["summary"].items():
+            ratios = []
+            for row in rows:
+                if name == "vrc":
+                    item = row["vrc"]
+                    k = item["k"]
+                else:
+                    item = row["trajectories"][name]
+                    k = prefactor(row["T_K"], RADIUS) * item["primary"]["hits"] / item["n"]
+                    self.assertAlmostEqual(k / item["primary"]["k"], 1.0, places=12)
+                self.assertAlmostEqual(k / row["fit"], item["ratio"], places=12)
+                ratios.append(max(k / row["fit"], row["fit"] / k))
+            self.assertAlmostEqual(summary["mean_fold_error"], math.prod(ratios) ** 0.25, places=12)
+        self.assertEqual(report, read(ROOT / "results.json"))
+
+    def test_electronic_checks(self):
+        from pivot_validate import ri_controls
+
+        recorded = read(ROOT / "checks.json")
+        self.assertEqual(ri_controls(), recorded["ri_minus_conventional_eV"])
+        self.assertEqual(recorded["passes"], all(recorded["checks"].values()))
+        for data in recorded["models"].values():
+            self.assertEqual(data["pair"]["all_eV"]["n"], 16)
+            self.assertEqual(data["pair"]["radial_eV_A"]["n"], 4)
+            self.assertEqual(data["internal"]["all"]["force_eV_A"]["n"], 64 * 12)
+
+
 if __name__ == "__main__":
     unittest.main()

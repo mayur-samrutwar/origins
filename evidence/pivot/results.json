@@ -1,0 +1,2048 @@
+{
+  "units": "cm^3 molecule^-1 s^-1",
+  "model_sha256": "3877488eb6f8f0b1062cc6a440f46070caa8f81064713696a2073e05b7dae8db",
+  "electronic_checks": {
+    "ri": true,
+    "weak": true,
+    "radial": true,
+    "outer": true,
+    "vibrations": true
+  },
+  "seed": 5962107,
+  "summary": {
+    "stage4": {
+      "endpoint_exponent": -0.19152373767434533,
+      "paired95": [
+        -0.25167241506291976,
+        -0.1313750602857709
+      ],
+      "mean_fold_error": 1.575611002743221,
+      "inside": 0
+    },
+    "outer": {
+      "endpoint_exponent": -0.21379299896488307,
+      "paired95": [
+        -0.26851808377418696,
+        -0.1590679141555792
+      ],
+      "mean_fold_error": 1.3475140516631452,
+      "inside": 0
+    },
+    "combined": {
+      "endpoint_exponent": -0.20029779156867458,
+      "paired95": [
+        -0.2552049258404097,
+        -0.14539065729693948
+      ],
+      "mean_fold_error": 1.34906140605906,
+      "inside": 0
+    },
+    "vrc": {
+      "mean_fold_error": 1.2198148601724947,
+      "endpoint_exponent": -0.29587235894785324,
+      "mc95": [
+        -0.316538888169491,
+        -0.2752058297262155
+      ],
+      "inside": 0
+    }
+  },
+  "quantitative": {
+    "combined": false,
+    "vrc": false
+  },
+  "rows": [
+    {
+      "T_K": 292,
+      "fit": 5.702756049175403e-11,
+      "trajectories": {
+        "stage4": {
+          "primary": {
+            "hits": 1570,
+            "unresolved": 275,
+            "k": 3.413877797294794e-11,
+            "if_all_unresolved_cross": 4.011850022935602e-11,
+            "wilson95": [
+              3.256663470993704e-11,
+              3.577842716507181e-11
+            ],
+            "upper95_with_unresolved": 4.1875407945359764e-11
+          },
+          "n": 16384,
+          "ratio": 0.5986364781969638,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.0001262277364730835,
+            "p99_eV": 0.00033486902713775635,
+            "max_eV": 0.0005521178245544434,
+            "max_end_eV": 0.0004119277000427246,
+            "median_max_height_A": 0.16462408751249313,
+            "median_max_stretch_A": 0.0701858401298523
+          },
+          "acceptance": 0.7580223083496094,
+          "surfaces": {
+            "2.75": {
+              "hits": 1570,
+              "unresolved": 275,
+              "k": 3.413877797294794e-11,
+              "if_all_unresolved_cross": 4.011850022935602e-11,
+              "wilson95": [
+                3.256663470993704e-11,
+                3.577842716507181e-11
+              ],
+              "upper95_with_unresolved": 4.1875407945359764e-11
+            },
+            "2.9": {
+              "hits": 1570,
+              "unresolved": 275,
+              "k": 3.413877797294794e-11,
+              "if_all_unresolved_cross": 4.011850022935602e-11,
+              "wilson95": [
+                3.256663470993704e-11,
+                3.577842716507181e-11
+              ],
+              "upper95_with_unresolved": 4.1875407945359764e-11
+            },
+            "3.12": {
+              "hits": 1580,
+              "unresolved": 275,
+              "k": 3.43562224186355e-11,
+              "if_all_unresolved_cross": 4.033594467504358e-11,
+              "wilson95": [
+                3.2779468898586e-11,
+                3.600037992589356e-11
+              ],
+              "upper95_with_unresolved": 4.2096871527676354e-11
+            },
+            "3.65": {
+              "hits": 2415,
+              "unresolved": 247,
+              "k": 5.251283363354731e-11,
+              "if_all_unresolved_cross": 5.78837114420302e-11,
+              "wilson95": [
+                5.060841029668396e-11,
+                5.4476148808599365e-11
+              ],
+              "upper95_with_unresolved": 5.992418980032607e-11
+            },
+            "4.0": {
+              "hits": 3456,
+              "unresolved": 156,
+              "k": 7.514880042962298e-11,
+              "if_all_unresolved_cross": 7.854093378234901e-11,
+              "wilson95": [
+                7.294751188690735e-11,
+                7.739836865827625e-11
+              ],
+              "upper95_with_unresolved": 8.082559836547414e-11
+            },
+            "5.0": {
+              "hits": 4785,
+              "unresolved": 89,
+              "k": 1.0404716726150057e-10,
+              "if_all_unresolved_cross": 1.0598242282811991e-10,
+              "wilson95": [
+                1.0158427184201552e-10,
+                1.0654479428782459e-10
+              ],
+              "upper95_with_unresolved": 1.0849293014710619e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 1590,
+            "unresolved": 0,
+            "k": 3.457366686432307e-11,
+            "if_all_unresolved_cross": 3.457366686432307e-11,
+            "wilson95": [
+              3.299232281958461e-11,
+              3.622231295436566e-11
+            ],
+            "upper95_with_unresolved": 3.622231295436566e-11
+          },
+          "followup_n": 275,
+          "followup_new": 20,
+          "device": "Apple M3 Pro",
+          "gpu_s": 3.9485818748362362,
+          "wall_s": 4.019709499552846,
+          "steps": 174442870,
+          "max_height_A": 0.37440547347068787,
+          "max_stretch_A": 0.14287030696868896
+        },
+        "outer": {
+          "primary": {
+            "hits": 1842,
+            "unresolved": 273,
+            "k": 4.005326689564974e-11,
+            "if_all_unresolved_cross": 4.598950026292031e-11,
+            "wilson95": [
+              3.836230115822846e-11,
+              4.1808965742383535e-11
+            ],
+            "upper95_with_unresolved": 4.784962718558911e-11
+          },
+          "n": 16384,
+          "ratio": 0.7023492948017879,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.0001264140009880066,
+            "p99_eV": 0.0003297632932662964,
+            "max_eV": 0.0005543828010559082,
+            "max_end_eV": 0.0004729628562927246,
+            "median_max_height_A": 0.16581745445728302,
+            "median_max_stretch_A": 0.07016217708587646
+          },
+          "acceptance": 0.7580223083496094,
+          "surfaces": {
+            "2.75": {
+              "hits": 1842,
+              "unresolved": 273,
+              "k": 4.005326689564974e-11,
+              "if_all_unresolved_cross": 4.598950026292031e-11,
+              "wilson95": [
+                3.836230115822846e-11,
+                4.1808965742383535e-11
+              ],
+              "upper95_with_unresolved": 4.784962718558911e-11
+            },
+            "2.9": {
+              "hits": 1842,
+              "unresolved": 273,
+              "k": 4.005326689564974e-11,
+              "if_all_unresolved_cross": 4.598950026292031e-11,
+              "wilson95": [
+                3.836230115822846e-11,
+                4.1808965742383535e-11
+              ],
+              "upper95_with_unresolved": 4.784962718558911e-11
+            },
+            "3.12": {
+              "hits": 1853,
+              "unresolved": 273,
+              "k": 4.029245578590607e-11,
+              "if_all_unresolved_cross": 4.622868915317663e-11,
+              "wilson95": [
+                3.859695245374648e-11,
+                4.205258009128329e-11
+              ],
+              "upper95_with_unresolved": 4.809280137826774e-11
+            },
+            "3.65": {
+              "hits": 2705,
+              "unresolved": 232,
+              "k": 5.881872255848673e-11,
+              "if_all_unresolved_cross": 6.386343369843827e-11,
+              "wilson95": [
+                5.682139781636547e-11,
+                6.087198282356826e-11
+              ],
+              "upper95_with_unresolved": 6.598257598546684e-11
+            },
+            "4.0": {
+              "hits": 3630,
+              "unresolved": 152,
+              "k": 7.893233378458663e-11,
+              "if_all_unresolved_cross": 8.223748935903764e-11,
+              "wilson95": [
+                7.66902387079959e-11,
+                8.122093475797793e-11
+              ],
+              "upper95_with_unresolved": 8.455842676559417e-11
+            },
+            "5.0": {
+              "hits": 4774,
+              "unresolved": 97,
+              "k": 1.0380797837124424e-10,
+              "if_all_unresolved_cross": 1.0591718949441364e-10,
+              "wilson95": [
+                1.0134681660301487e-10,
+                1.063039838824075e-10
+              ],
+              "upper95_with_unresolved": 1.0842726954100109e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 1868,
+            "unresolved": 0,
+            "k": 4.061862245443742e-11,
+            "if_all_unresolved_cross": 4.061862245443742e-11,
+            "wilson95": [
+              3.891696262180595e-11,
+              4.238475034742987e-11
+            ],
+            "upper95_with_unresolved": 4.238475034742987e-11
+          },
+          "followup_n": 273,
+          "followup_new": 26,
+          "device": "Apple M3 Pro",
+          "gpu_s": 2.3679216662421823,
+          "wall_s": 2.376984333153814,
+          "steps": 173526150,
+          "max_height_A": 0.43163976073265076,
+          "max_stretch_A": 0.14287805557250977
+        },
+        "combined": {
+          "primary": {
+            "hits": 1833,
+            "unresolved": 280,
+            "k": 3.9857566894530933e-11,
+            "if_all_unresolved_cross": 4.59460113737828e-11,
+            "wilson95": [
+              3.817032822078527e-11,
+              4.160963042530309e-11
+            ],
+            "upper95_with_unresolved": 4.780541194846156e-11
+          },
+          "n": 16384,
+          "ratio": 0.6989176207229518,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.0001335740089416504,
+            "p99_eV": 0.0003569227457046509,
+            "max_eV": 0.0005664825439453125,
+            "max_end_eV": 0.00043845176696777344,
+            "median_max_height_A": 0.16683001071214676,
+            "median_max_stretch_A": 0.07467454671859741
+          },
+          "acceptance": 0.7116254170735677,
+          "surfaces": {
+            "2.75": {
+              "hits": 1833,
+              "unresolved": 280,
+              "k": 3.9857566894530933e-11,
+              "if_all_unresolved_cross": 4.59460113737828e-11,
+              "wilson95": [
+                3.817032822078527e-11,
+                4.160963042530309e-11
+              ],
+              "upper95_with_unresolved": 4.780541194846156e-11
+            },
+            "2.9": {
+              "hits": 1833,
+              "unresolved": 280,
+              "k": 3.9857566894530933e-11,
+              "if_all_unresolved_cross": 4.59460113737828e-11,
+              "wilson95": [
+                3.817032822078527e-11,
+                4.160963042530309e-11
+              ],
+              "upper95_with_unresolved": 4.780541194846156e-11
+            },
+            "3.12": {
+              "hits": 1845,
+              "unresolved": 278,
+              "k": 4.011850022935602e-11,
+              "if_all_unresolved_cross": 4.616345581947036e-11,
+              "wilson95": [
+                3.842629504009344e-11,
+                4.1875407945359764e-11
+              ],
+              "upper95_with_unresolved": 4.802648275378722e-11
+            },
+            "3.65": {
+              "hits": 2706,
+              "unresolved": 240,
+              "k": 5.88404670030555e-11,
+              "if_all_unresolved_cross": 6.405913369955708e-11,
+              "wilson95": [
+                5.684283700944961e-11,
+                6.08940223254312e-11
+              ],
+              "upper95_with_unresolved": 6.618073113261645e-11
+            },
+            "4.0": {
+              "hits": 3627,
+              "unresolved": 144,
+              "k": 7.886710045088036e-11,
+              "if_all_unresolved_cross": 8.199830046878132e-11,
+              "wilson95": [
+                7.662569042345802e-11,
+                8.115504695767461e-11
+              ],
+              "upper95_with_unresolved": 8.431695119087689e-11
+            },
+            "5.0": {
+              "hits": 4774,
+              "unresolved": 98,
+              "k": 1.0380797837124424e-10,
+              "if_all_unresolved_cross": 1.0593893393898239e-10,
+              "wilson95": [
+                1.0134681660301487e-10,
+                1.063039838824075e-10
+              ],
+              "upper95_with_unresolved": 1.084491564628733e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 1871,
+            "unresolved": 0,
+            "k": 4.068385578814369e-11,
+            "if_all_unresolved_cross": 4.068385578814369e-11,
+            "wilson95": [
+              3.898096893632519e-11,
+              4.245118011775185e-11
+            ],
+            "upper95_with_unresolved": 4.245118011775185e-11
+          },
+          "followup_n": 280,
+          "followup_new": 38,
+          "device": "Apple M3 Pro",
+          "gpu_s": 2.019414166919887,
+          "wall_s": 2.0286265411414206,
+          "steps": 173733253,
+          "max_height_A": 0.4036118686199188,
+          "max_stretch_A": 0.15807414054870605,
+          "half_n": 2048,
+          "half": {
+            "status_changes": 1,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "half_drift": {
+            "median_eV": 5.307793617248535e-05,
+            "p99_eV": 0.00013840645551681515,
+            "max_eV": 0.0001812577247619629,
+            "max_end_eV": 0.00012940168380737305,
+            "median_max_height_A": 0.16897130757570267,
+            "median_max_stretch_A": 0.07428699731826782
+          },
+          "matched_drift": {
+            "median_eV": 0.0001340806484222412,
+            "p99_eV": 0.00034557700157165515,
+            "max_eV": 0.0005090236663818359,
+            "max_end_eV": 0.0003160834312438965,
+            "median_max_height_A": 0.16893092542886734,
+            "median_max_stretch_A": 0.07429271936416626
+          }
+        }
+      },
+      "changes": {
+        "pair": {
+          "status_changes": 584,
+          "new": 347,
+          "lost": 75,
+          "delta_k": 5.914488922701808e-12,
+          "paired95": [
+            5.043666144993584e-12,
+            6.7853117004100324e-12
+          ]
+        },
+        "internal": {
+          "status_changes": 462,
+          "new": 175,
+          "lost": 184,
+          "delta_k": -1.9570000111880983e-13,
+          "paired95": [
+            -1.003221142179411e-12,
+            6.118211399417913e-13
+          ]
+        },
+        "total": {
+          "status_changes": 702,
+          "new": 399,
+          "lost": 136,
+          "delta_k": 5.718788921582999e-12,
+          "paired95": [
+            4.736891250205447e-12,
+            6.700686592960551e-12
+          ]
+        }
+      },
+      "vrc": {
+        "offset_A": 0.45,
+        "separation_A": 3.0,
+        "k": 6.843988002928647e-11,
+        "se": 3.9249721741535797e-13,
+        "mc95": [
+          6.76705996130522e-11,
+          6.920916044552074e-11
+        ],
+        "n": 32768,
+        "facets": 43144,
+        "min_energy_eV": -0.04668156320327202,
+        "min_CC_A": 2.9412769985368983,
+        "ess": 15771.408303506969,
+        "largest_weight_fraction": 0.00011137996563634884,
+        "selection_k": 6.879978496322625e-11,
+        "offset_boundary": false,
+        "distance_boundary": false,
+        "ratio": 1.2001193710395979,
+        "inside": false,
+        "metal_check": {
+          "device": "Apple M3 Pro",
+          "evaluations": 4849876,
+          "gpu_s": 1.3948440831154585,
+          "selected": {
+            "variable": {
+              "offset_A": 0.45,
+              "separation_A": 3.0,
+              "k": 6.879978099883481e-11
+            },
+            "carbon": {
+              "offset_A": 0.0,
+              "separation_A": 3.7,
+              "k": 8.834062668804359e-11
+            }
+          },
+          "shared_surfaces": 497,
+          "max_relative_flux_error": 1.46533225647838e-05,
+          "same_optima": true
+        },
+        "fixed_carbon": {
+          "offset_A": 0.0,
+          "separation_A": 3.7,
+          "k": 8.83283597702259e-11,
+          "se": 5.746886667525754e-13,
+          "mc95": [
+            8.720199067218286e-11,
+            8.945472886826895e-11
+          ],
+          "n": 32768,
+          "facets": 32768,
+          "min_energy_eV": -0.07673717037608548,
+          "min_CC_A": 3.7,
+          "ess": 13727.229667551965,
+          "largest_weight_fraction": 0.00039798112475597405,
+          "selection_k": 8.83406323519325e-11,
+          "offset_boundary": true,
+          "distance_boundary": false
+        },
+        "passage_over_flux": 0.5823734185021259
+      }
+    },
+    {
+      "T_K": 298,
+      "fit": 5.66e-11,
+      "trajectories": {
+        "stage4": {
+          "primary": {
+            "hits": 1531,
+            "unresolved": 252,
+            "k": 3.3631033661669966e-11,
+            "if_all_unresolved_cross": 3.9166644688933736e-11,
+            "wilson95": [
+              3.20611778693323e-11,
+              3.526948704786534e-11
+            ],
+            "upper95_with_unresolved": 4.0915970805181963e-11
+          },
+          "n": 16384,
+          "ratio": 0.5941878738810948,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.00012946128845214844,
+            "p99_eV": 0.00033809781074523927,
+            "max_eV": 0.0005365610122680664,
+            "max_end_eV": 0.0003724098205566406,
+            "median_max_height_A": 0.16580664366483688,
+            "median_max_stretch_A": 0.07096517086029053
+          },
+          "acceptance": 0.7562255859375,
+          "surfaces": {
+            "2.75": {
+              "hits": 1531,
+              "unresolved": 252,
+              "k": 3.3631033661669966e-11,
+              "if_all_unresolved_cross": 3.9166644688933736e-11,
+              "wilson95": [
+                3.20611778693323e-11,
+                3.526948704786534e-11
+              ],
+              "upper95_with_unresolved": 4.0915970805181963e-11
+            },
+            "2.9": {
+              "hits": 1531,
+              "unresolved": 252,
+              "k": 3.3631033661669966e-11,
+              "if_all_unresolved_cross": 3.9166644688933736e-11,
+              "wilson95": [
+                3.20611778693323e-11,
+                3.526948704786534e-11
+              ],
+              "upper95_with_unresolved": 4.0915970805181963e-11
+            },
+            "3.12": {
+              "hits": 1541,
+              "unresolved": 252,
+              "k": 3.385070076592647e-11,
+              "if_all_unresolved_cross": 3.938631179319024e-11,
+              "wilson95": [
+                3.227610819682019e-11,
+                3.5493787944963326e-11
+              ],
+              "upper95_with_unresolved": 4.1139800680361134e-11
+            },
+            "3.65": {
+              "hits": 2405,
+              "unresolved": 230,
+              "k": 5.2829938573687963e-11,
+              "if_all_unresolved_cross": 5.7882281971587435e-11,
+              "wilson95": [
+                5.0909449953309307e-11,
+                5.4810023992693633e-11
+              ],
+              "upper95_with_unresolved": 5.993541333291392e-11
+            },
+            "4.0": {
+              "hits": 3440,
+              "unresolved": 156,
+              "k": 7.556548386423559e-11,
+              "if_all_unresolved_cross": 7.899229069063697e-11,
+              "wilson95": [
+                7.33455979869126e-11,
+                7.78343077037282e-11
+              ],
+              "upper95_with_unresolved": 8.129675413931273e-11
+            },
+            "5.0": {
+              "hits": 4762,
+              "unresolved": 91,
+              "k": 1.0460547504694473e-10,
+              "if_all_unresolved_cross": 1.0660444569567888e-10,
+              "wilson95": [
+                1.0212107407997645e-10,
+                1.0712519950091674e-10
+              ],
+              "upper95_with_unresolved": 1.0913758310200553e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 1552,
+            "unresolved": 0,
+            "k": 3.409233458060862e-11,
+            "if_all_unresolved_cross": 3.409233458060862e-11,
+            "wilson95": [
+              3.251255535886474e-11,
+              3.574049512996324e-11
+            ],
+            "upper95_with_unresolved": 3.574049512996324e-11
+          },
+          "followup_n": 252,
+          "followup_new": 21,
+          "device": "Apple M3 Pro",
+          "gpu_s": 4.123771875165403,
+          "wall_s": 4.134892625268549,
+          "steps": 172775620,
+          "max_height_A": 0.3834560811519623,
+          "max_stretch_A": 0.1422196626663208
+        },
+        "outer": {
+          "primary": {
+            "hits": 1822,
+            "unresolved": 244,
+            "k": 4.0023346395534085e-11,
+            "if_all_unresolved_cross": 4.5383223739392653e-11,
+            "wilson95": [
+              3.832348110403308e-11,
+              4.1788812448613474e-11
+            ],
+            "upper95_with_unresolved": 4.724422866264205e-11
+          },
+          "n": 16384,
+          "ratio": 0.7071262614051959,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.00012928247451782227,
+            "p99_eV": 0.0003389030694961548,
+            "max_eV": 0.000553429126739502,
+            "max_end_eV": 0.00042814016342163086,
+            "median_max_height_A": 0.16704095155000687,
+            "median_max_stretch_A": 0.07094734907150269
+          },
+          "acceptance": 0.7562255859375,
+          "surfaces": {
+            "2.75": {
+              "hits": 1822,
+              "unresolved": 244,
+              "k": 4.0023346395534085e-11,
+              "if_all_unresolved_cross": 4.5383223739392653e-11,
+              "wilson95": [
+                3.832348110403308e-11,
+                4.1788812448613474e-11
+              ],
+              "upper95_with_unresolved": 4.724422866264205e-11
+            },
+            "2.9": {
+              "hits": 1822,
+              "unresolved": 244,
+              "k": 4.0023346395534085e-11,
+              "if_all_unresolved_cross": 4.5383223739392653e-11,
+              "wilson95": [
+                3.832348110403308e-11,
+                4.1788812448613474e-11
+              ],
+              "upper95_with_unresolved": 4.724422866264205e-11
+            },
+            "3.12": {
+              "hits": 1834,
+              "unresolved": 244,
+              "k": 4.028694692064188e-11,
+              "if_all_unresolved_cross": 4.564682426450045e-11,
+              "wilson95": [
+                3.858204274298763e-11,
+                4.2057328279161964e-11
+              ],
+              "upper95_with_unresolved": 4.7512301322786254e-11
+            },
+            "3.65": {
+              "hits": 2698,
+              "unresolved": 209,
+              "k": 5.926618472840338e-11,
+              "if_all_unresolved_cross": 6.385722720736421e-11,
+              "wilson95": [
+                5.7250605281187056e-11,
+                6.133834354518196e-11
+              ],
+              "upper95_with_unresolved": 6.598971000139437e-11
+            },
+            "4.0": {
+              "hits": 3629,
+              "unresolved": 132,
+              "k": 7.971719213468341e-11,
+              "if_all_unresolved_cross": 8.26167979108692e-11,
+              "wilson95": [
+                7.745240957819035e-11,
+                8.202896625712346e-11
+              ],
+              "upper95_with_unresolved": 8.495704198210826e-11
+            },
+            "5.0": {
+              "hits": 4762,
+              "unresolved": 93,
+              "k": 1.0460547504694473e-10,
+              "if_all_unresolved_cross": 1.0664837911653017e-10,
+              "wilson95": [
+                1.0212107407997645e-10,
+                1.0712519950091674e-10
+              ],
+              "upper95_with_unresolved": 1.0918180627339529e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 1844,
+            "unresolved": 0,
+            "k": 4.050661402489838e-11,
+            "if_all_unresolved_cross": 4.050661402489838e-11,
+            "wilson95": [
+              3.87975287811216e-11,
+              4.2281073465613873e-11
+            ],
+            "upper95_with_unresolved": 4.2281073465613873e-11
+          },
+          "followup_n": 244,
+          "followup_new": 22,
+          "device": "Apple M3 Pro",
+          "gpu_s": 2.511907583568245,
+          "wall_s": 2.52212354214862,
+          "steps": 171914051,
+          "max_height_A": 0.3913290500640869,
+          "max_stretch_A": 0.1422739028930664
+        },
+        "combined": {
+          "primary": {
+            "hits": 1811,
+            "unresolved": 249,
+            "k": 3.9781712580851936e-11,
+            "if_all_unresolved_cross": 4.525142347683875e-11,
+            "wilson95": [
+              3.808648713886637e-11,
+              4.154265206673571e-11
+            ],
+            "upper95_with_unresolved": 4.711018477165109e-11
+          },
+          "n": 16384,
+          "ratio": 0.7028571127359,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.00013571977615356445,
+            "p99_eV": 0.0003651532530784607,
+            "max_eV": 0.0005611181259155273,
+            "max_end_eV": 0.0004299283027648926,
+            "median_max_height_A": 0.16803386807441711,
+            "median_max_stretch_A": 0.07553398609161377
+          },
+          "acceptance": 0.7094211578369141,
+          "surfaces": {
+            "2.75": {
+              "hits": 1811,
+              "unresolved": 249,
+              "k": 3.9781712580851936e-11,
+              "if_all_unresolved_cross": 4.525142347683875e-11,
+              "wilson95": [
+                3.808648713886637e-11,
+                4.154265206673571e-11
+              ],
+              "upper95_with_unresolved": 4.711018477165109e-11
+            },
+            "2.9": {
+              "hits": 1812,
+              "unresolved": 248,
+              "k": 3.980367929127758e-11,
+              "if_all_unresolved_cross": 4.525142347683875e-11,
+              "wilson95": [
+                3.8108031215499005e-11,
+                4.156503111256168e-11
+              ],
+              "upper95_with_unresolved": 4.711018477165109e-11
+            },
+            "3.12": {
+              "hits": 1823,
+              "unresolved": 247,
+              "k": 4.004531310595973e-11,
+              "if_all_unresolved_cross": 4.5471090581095254e-11,
+              "wilson95": [
+                3.834502700247606e-11,
+                4.181118967262907e-11
+              ],
+              "upper95_with_unresolved": 4.7333588451666855e-11
+            },
+            "3.65": {
+              "hits": 2701,
+              "unresolved": 212,
+              "k": 5.933208485968032e-11,
+              "if_all_unresolved_cross": 6.39890274699181e-11,
+              "wilson95": [
+                5.7315578491320936e-11,
+                6.140513970242384e-11
+              ],
+              "upper95_with_unresolved": 6.612318101460564e-11
+            },
+            "4.0": {
+              "hits": 3616,
+              "unresolved": 137,
+              "k": 7.943162489914996e-11,
+              "if_all_unresolved_cross": 8.2441064227464e-11,
+              "wilson95": [
+                7.716984682835373e-11,
+                8.174052841499844e-11
+              ],
+              "upper95_with_unresolved": 8.477961751436592e-11
+            },
+            "5.0": {
+              "hits": 4765,
+              "unresolved": 91,
+              "k": 1.0467137517822168e-10,
+              "if_all_unresolved_cross": 1.0667034582695582e-10,
+              "wilson95": [
+                1.0218649393859491e-10,
+                1.0719154900967405e-10
+              ],
+              "upper95_with_unresolved": 1.0920391777826516e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 1842,
+            "unresolved": 0,
+            "k": 4.046268060404708e-11,
+            "if_all_unresolved_cross": 4.046268060404708e-11,
+            "wilson95": [
+              3.8754430270212364e-11,
+              4.223632573160592e-11
+            ],
+            "upper95_with_unresolved": 4.223632573160592e-11
+          },
+          "followup_n": 249,
+          "followup_new": 31,
+          "device": "Apple M3 Pro",
+          "gpu_s": 2.411687625106424,
+          "wall_s": 2.427267082966864,
+          "steps": 171958852,
+          "max_height_A": 0.4106975197792053,
+          "max_stretch_A": 0.1600172519683838,
+          "half_n": 2048,
+          "half": {
+            "status_changes": 1,
+            "new": 1,
+            "lost": 0,
+            "delta_k": 1.7573368340519905e-13,
+            "paired95": [
+              -1.6869800965638847e-13,
+              5.201653764667866e-13
+            ]
+          },
+          "half_drift": {
+            "median_eV": 5.535781383514404e-05,
+            "p99_eV": 0.0001468414068222046,
+            "max_eV": 0.0002378225326538086,
+            "max_end_eV": 0.0001696944236755371,
+            "median_max_height_A": 0.16961229592561722,
+            "median_max_stretch_A": 0.07522600889205933
+          },
+          "matched_drift": {
+            "median_eV": 0.0001357942819595337,
+            "p99_eV": 0.0003497606515884399,
+            "max_eV": 0.0005398392677307129,
+            "max_end_eV": 0.0003396272659301758,
+            "median_max_height_A": 0.16955439001321793,
+            "median_max_stretch_A": 0.07520061731338501
+          }
+        }
+      },
+      "changes": {
+        "pair": {
+          "status_changes": 575,
+          "new": 358,
+          "lost": 67,
+          "delta_k": 6.392312733864116e-12,
+          "paired95": [
+            5.5101191914545626e-12,
+            7.274506276273669e-12
+          ]
+        },
+        "internal": {
+          "status_changes": 485,
+          "new": 183,
+          "lost": 194,
+          "delta_k": -2.416338146821487e-13,
+          "paired95": [
+            -1.077607861393566e-12,
+            5.943402320292686e-13
+          ]
+        },
+        "total": {
+          "status_changes": 697,
+          "new": 410,
+          "lost": 130,
+          "delta_k": 6.1506789191819666e-12,
+          "paired95": [
+            5.1546075699123136e-12,
+            7.14675026845162e-12
+          ]
+        }
+      },
+      "vrc": {
+        "offset_A": 0.425,
+        "separation_A": 3.025,
+        "k": 6.68974878366519e-11,
+        "se": 3.954861368452745e-13,
+        "mc95": [
+          6.612234924593608e-11,
+          6.767262642736771e-11
+        ],
+        "n": 32768,
+        "facets": 42328,
+        "min_energy_eV": -0.05059348130932649,
+        "min_CC_A": 2.9871991143056196,
+        "ess": 15275.065443988486,
+        "largest_weight_fraction": 0.00012463300867092105,
+        "selection_k": 6.75369311195681e-11,
+        "offset_boundary": false,
+        "distance_boundary": false,
+        "ratio": 1.1819344140751218,
+        "inside": false,
+        "metal_check": {
+          "device": "Apple M3 Pro",
+          "evaluations": 4840941,
+          "gpu_s": 1.5171032128855586,
+          "selected": {
+            "variable": {
+              "offset_A": 0.425,
+              "separation_A": 3.025,
+              "k": 6.753692594449644e-11
+            },
+            "carbon": {
+              "offset_A": 0.0,
+              "separation_A": 3.675,
+              "k": 8.66063631890837e-11
+            }
+          },
+          "shared_surfaces": 497,
+          "max_relative_flux_error": 1.6875705365460014e-05,
+          "same_optima": true
+        },
+        "fixed_carbon": {
+          "offset_A": 0.0,
+          "separation_A": 3.675,
+          "k": 8.575658837921402e-11,
+          "se": 6.01047206506844e-13,
+          "mc95": [
+            8.457855749216004e-11,
+            8.693461926626799e-11
+          ],
+          "n": 32768,
+          "facets": 32768,
+          "min_energy_eV": -0.081226736087371,
+          "min_CC_A": 3.675,
+          "ess": 12556.697744597232,
+          "largest_weight_fraction": 0.00045759782855801085,
+          "selection_k": 8.66063728258185e-11,
+          "offset_boundary": true,
+          "distance_boundary": false
+        },
+        "passage_over_flux": 0.5946667635411007
+      }
+    },
+    {
+      "T_K": 500,
+      "fit": 4.6736646510782246e-11,
+      "trajectories": {
+        "stage4": {
+          "primary": {
+            "hits": 1067,
+            "unresolved": 91,
+            "k": 3.0360317890656463e-11,
+            "if_all_unresolved_cross": 3.294962335274619e-11,
+            "wilson95": [
+              2.8646042132002593e-11,
+              3.216963906790657e-11
+            ],
+            "upper95_with_unresolved": 3.482640427709544e-11
+          },
+          "n": 16384,
+          "ratio": 0.6496041149133854,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.00021517276763916016,
+            "p99_eV": 0.0005605143308639527,
+            "max_eV": 0.0008772611618041992,
+            "max_end_eV": 0.0006690025329589844,
+            "median_max_height_A": 0.20303405821323395,
+            "median_max_stretch_A": 0.09344625473022461
+          },
+          "acceptance": 0.7085412343343099,
+          "surfaces": {
+            "2.75": {
+              "hits": 1067,
+              "unresolved": 91,
+              "k": 3.0360317890656463e-11,
+              "if_all_unresolved_cross": 3.294962335274619e-11,
+              "wilson95": [
+                2.8646042132002593e-11,
+                3.216963906790657e-11
+              ],
+              "upper95_with_unresolved": 3.482640427709544e-11
+            },
+            "2.9": {
+              "hits": 1071,
+              "unresolved": 91,
+              "k": 3.047413351536371e-11,
+              "if_all_unresolved_cross": 3.306343897745343e-11,
+              "wilson95": [
+                2.8756765266103835e-11,
+                3.22864938243883e-11
+              ],
+              "upper95_with_unresolved": 3.4943107496988983e-11
+            },
+            "3.12": {
+              "hits": 1124,
+              "unresolved": 91,
+              "k": 3.198219054273465e-11,
+              "if_all_unresolved_cross": 3.457149600482437e-11,
+              "wilson95": [
+                3.022449711921053e-11,
+                3.383416902150621e-11
+              ],
+              "upper95_with_unresolved": 3.648884347548585e-11
+            },
+            "3.65": {
+              "hits": 2216,
+              "unresolved": 80,
+              "k": 6.305385608781137e-11,
+              "if_all_unresolved_cross": 6.533016858195618e-11,
+              "wilson95": [
+                6.065238701918265e-11,
+                6.553504325069005e-11
+              ],
+              "upper95_with_unresolved": 6.784745477432215e-11
+            },
+            "4.0": {
+              "hits": 3136,
+              "unresolved": 45,
+              "k": 8.923144977047674e-11,
+              "if_all_unresolved_cross": 9.051187554843319e-11,
+              "wilson95": [
+                8.645700114279159e-11,
+                9.207334396116855e-11
+              ],
+              "upper95_with_unresolved": 9.336873248470521e-11
+            },
+            "5.0": {
+              "hits": 4516,
+              "unresolved": 20,
+              "k": 1.284978402944748e-10,
+              "if_all_unresolved_cross": 1.2906691841801098e-10,
+              "wilson95": [
+                1.2533296831240653e-10,
+                1.3171174904268474e-10
+              ],
+              "upper95_with_unresolved": 1.3228505264512654e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 1075,
+            "unresolved": 0,
+            "k": 3.0587949140070945e-11,
+            "if_all_unresolved_cross": 3.0587949140070945e-11,
+            "wilson95": [
+              2.886749543388002e-11,
+              3.240334154719511e-11
+            ],
+            "upper95_with_unresolved": 3.240334154719511e-11
+          },
+          "followup_n": 91,
+          "followup_new": 8,
+          "device": "Apple M3 Pro",
+          "gpu_s": 2.3783903336152434,
+          "wall_s": 2.389210000168532,
+          "steps": 136574299,
+          "max_height_A": 0.4345031976699829,
+          "max_stretch_A": 0.1810896396636963
+        },
+        "outer": {
+          "primary": {
+            "hits": 1242,
+            "unresolved": 108,
+            "k": 3.533975147159825e-11,
+            "if_all_unresolved_cross": 3.8412773338693746e-11,
+            "wilson95": [
+              3.349632271023765e-11,
+              3.727589120267727e-11
+            ],
+            "upper95_with_unresolved": 4.042154562075561e-11
+          },
+          "n": 16384,
+          "ratio": 0.7561464955224225,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.0002149343490600586,
+            "p99_eV": 0.0005558955669403077,
+            "max_eV": 0.0008798837661743164,
+            "max_end_eV": 0.0007020831108093262,
+            "median_max_height_A": 0.2035929411649704,
+            "median_max_stretch_A": 0.09346020221710205
+          },
+          "acceptance": 0.7085412343343099,
+          "surfaces": {
+            "2.75": {
+              "hits": 1242,
+              "unresolved": 108,
+              "k": 3.533975147159825e-11,
+              "if_all_unresolved_cross": 3.8412773338693746e-11,
+              "wilson95": [
+                3.349632271023765e-11,
+                3.727589120267727e-11
+              ],
+              "upper95_with_unresolved": 4.042154562075561e-11
+            },
+            "2.9": {
+              "hits": 1250,
+              "unresolved": 108,
+              "k": 3.556738272101273e-11,
+              "if_all_unresolved_cross": 3.864040458810823e-11,
+              "wilson95": [
+                3.3718329650542254e-11,
+                3.750904004353863e-11
+              ],
+              "upper95_with_unresolved": 4.0654403599780253e-11
+            },
+            "3.12": {
+              "hits": 1312,
+              "unresolved": 106,
+              "k": 3.733152490397496e-11,
+              "if_all_unresolved_cross": 4.034763895871684e-11,
+              "wilson95": [
+                3.543963881216464e-11,
+                3.9315188185952574e-11
+              ],
+              "upper95_with_unresolved": 4.240020302829446e-11
+            },
+            "3.65": {
+              "hits": 2395,
+              "unresolved": 83,
+              "k": 6.814710529346039e-11,
+              "if_all_unresolved_cross": 7.050877950613563e-11,
+              "wilson95": [
+                6.566387977915036e-11,
+                7.070766109431108e-11
+              ],
+              "upper95_with_unresolved": 7.310447028023975e-11
+            },
+            "4.0": {
+              "hits": 3235,
+              "unresolved": 53,
+              "k": 9.204838648198095e-11,
+              "if_all_unresolved_cross": 9.355644350935187e-11,
+              "wilson95": [
+                8.923998587772467e-11,
+                9.492291201816443e-11
+              ],
+              "upper95_with_unresolved": 9.644801172034175e-11
+            },
+            "5.0": {
+              "hits": 4517,
+              "unresolved": 30,
+              "k": 1.285262942006516e-10,
+              "if_all_unresolved_cross": 1.293799113859559e-10,
+              "wilson95": [
+                1.2536119689833413e-10,
+                1.3174041492940292e-10
+              ],
+              "upper95_with_unresolved": 1.3260035697084582e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 1248,
+            "unresolved": 0,
+            "k": 3.551047490865911e-11,
+            "if_all_unresolved_cross": 3.551047490865911e-11,
+            "wilson95": [
+              3.366282577814386e-11,
+              3.745075497064553e-11
+            ],
+            "upper95_with_unresolved": 3.745075497064553e-11
+          },
+          "followup_n": 108,
+          "followup_new": 6,
+          "device": "Apple M3 Pro",
+          "gpu_s": 2.2819769163616,
+          "wall_s": 2.2983623747713864,
+          "steps": 136188670,
+          "max_height_A": 0.4345031976699829,
+          "max_stretch_A": 0.18007922172546387
+        },
+        "combined": {
+          "primary": {
+            "hits": 1241,
+            "unresolved": 107,
+            "k": 3.531129756542144e-11,
+            "if_all_unresolved_cross": 3.8355865526340124e-11,
+            "wilson95": [
+              3.346857344982918e-11,
+              3.7246745990439986e-11
+            ],
+            "upper95_with_unresolved": 4.0363327938373014e-11
+          },
+          "n": 16384,
+          "ratio": 0.7555376819189422,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.00022852420806884766,
+            "p99_eV": 0.0006159389019012452,
+            "max_eV": 0.000995039939880371,
+            "max_end_eV": 0.0006663799285888672,
+            "median_max_height_A": 0.20504570752382278,
+            "median_max_stretch_A": 0.1015855073928833
+          },
+          "acceptance": 0.6493721008300781,
+          "surfaces": {
+            "2.75": {
+              "hits": 1241,
+              "unresolved": 107,
+              "k": 3.531129756542144e-11,
+              "if_all_unresolved_cross": 3.8355865526340124e-11,
+              "wilson95": [
+                3.346857344982918e-11,
+                3.7246745990439986e-11
+              ],
+              "upper95_with_unresolved": 4.0363327938373014e-11
+            },
+            "2.9": {
+              "hits": 1246,
+              "unresolved": 107,
+              "k": 3.545356709630549e-11,
+              "if_all_unresolved_cross": 3.849813505722418e-11,
+              "wilson95": [
+                3.360732332853037e-11,
+                3.739246847496754e-11
+              ],
+              "upper95_with_unresolved": 4.050886974959152e-11
+            },
+            "3.12": {
+              "hits": 1302,
+              "unresolved": 107,
+              "k": 3.704698584220686e-11,
+              "if_all_unresolved_cross": 4.0091553803125546e-11,
+              "wilson95": [
+                3.5161919724996084e-11,
+                3.902396254666366e-11
+              ],
+              "upper95_with_unresolved": 4.213840322693657e-11
+            },
+            "3.65": {
+              "hits": 2387,
+              "unresolved": 84,
+              "k": 6.791947404404591e-11,
+              "if_all_unresolved_cross": 7.030960216289796e-11,
+              "wilson95": [
+                6.543979589708477e-11,
+                7.047658919521071e-11
+              ],
+              "upper95_with_unresolved": 7.290236875472563e-11
+            },
+            "4.0": {
+              "hits": 3250,
+              "unresolved": 50,
+              "k": 9.247519507463309e-11,
+              "if_all_unresolved_cross": 9.389789038347361e-11,
+              "wilson95": [
+                8.966174119125183e-11,
+                9.535457379432348e-11
+              ],
+              "upper95_with_unresolved": 9.679327678805397e-11
+            },
+            "5.0": {
+              "hits": 4521,
+              "unresolved": 30,
+              "k": 1.2864010982535884e-10,
+              "if_all_unresolved_cross": 1.2949372701066313e-10,
+              "wilson95": [
+                1.2547411198659288e-10,
+                1.3185507773172714e-10
+              ],
+              "upper95_with_unresolved": 1.3271501086778552e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 1246,
+            "unresolved": 1,
+            "k": 3.545356709630549e-11,
+            "if_all_unresolved_cross": 3.54820210024823e-11,
+            "wilson95": [
+              3.360732332853037e-11,
+              3.739246847496754e-11
+            ],
+            "upper95_with_unresolved": 3.742161190085072e-11
+          },
+          "followup_n": 107,
+          "followup_new": 5,
+          "device": "Apple M3 Pro",
+          "gpu_s": 2.3546580001711845,
+          "wall_s": 2.3684515422210097,
+          "steps": 136390616,
+          "max_height_A": 0.4626154601573944,
+          "max_stretch_A": 0.22228562831878662,
+          "half_n": 2048,
+          "half": {
+            "status_changes": 2,
+            "new": 1,
+            "lost": 0,
+            "delta_k": 2.2763124941448146e-13,
+            "paired95": [
+              -2.185178047129233e-13,
+              6.737803035418862e-13
+            ]
+          },
+          "half_drift": {
+            "median_eV": 7.781386375427246e-05,
+            "p99_eV": 0.00020135164260864257,
+            "max_eV": 0.00028324127197265625,
+            "max_end_eV": 0.0002582073211669922,
+            "median_max_height_A": 0.20659027248620987,
+            "median_max_stretch_A": 0.10174614191055298
+          },
+          "matched_drift": {
+            "median_eV": 0.0002281665802001953,
+            "p99_eV": 0.0006052410602569579,
+            "max_eV": 0.0008051395416259766,
+            "max_end_eV": 0.000611424446105957,
+            "median_max_height_A": 0.2065575122833252,
+            "median_max_stretch_A": 0.10159754753112793
+          }
+        }
+      },
+      "changes": {
+        "pair": {
+          "status_changes": 301,
+          "new": 201,
+          "lost": 26,
+          "delta_k": 4.979433580941782e-12,
+          "paired95": [
+            4.142635454189483e-12,
+            5.81623170769408e-12
+          ]
+        },
+        "internal": {
+          "status_changes": 398,
+          "new": 167,
+          "lost": 168,
+          "delta_k": -2.845390617681018e-14,
+          "paired95": [
+            -1.0492185231270937e-12,
+            9.923107107734732e-13
+          ]
+        },
+        "total": {
+          "status_changes": 452,
+          "new": 278,
+          "lost": 104,
+          "delta_k": 4.9509796747649714e-12,
+          "paired95": [
+            3.863598173709102e-12,
+            6.038361175820841e-12
+          ]
+        }
+      },
+      "vrc": {
+        "offset_A": 0.3875,
+        "separation_A": 2.875,
+        "k": 5.688608622043992e-11,
+        "se": 4.0417441211690446e-13,
+        "mc95": [
+          5.6093918922969624e-11,
+          5.767825351791022e-11
+        ],
+        "n": 32768,
+        "facets": 41777,
+        "min_energy_eV": -0.09193211701295542,
+        "min_CC_A": 2.829307819212428,
+        "ess": 12346.17359005907,
+        "largest_weight_fraction": 0.00019905184169748192,
+        "selection_k": 5.661749451523801e-11,
+        "offset_boundary": false,
+        "distance_boundary": false,
+        "ratio": 1.2171623440572739,
+        "inside": false,
+        "metal_check": {
+          "device": "Apple M3 Pro",
+          "evaluations": 4844961,
+          "gpu_s": 0.626874749083072,
+          "selected": {
+            "variable": {
+              "offset_A": 0.3875,
+              "separation_A": 2.875,
+              "k": 5.661749049557063e-11
+            },
+            "carbon": {
+              "offset_A": 0.0,
+              "separation_A": 3.475,
+              "k": 7.253492181756241e-11
+            }
+          },
+          "shared_surfaces": 497,
+          "max_relative_flux_error": 5.6825790015757605e-06,
+          "same_optima": true
+        },
+        "fixed_carbon": {
+          "offset_A": 0.0,
+          "separation_A": 3.475,
+          "k": 7.312546582727522e-11,
+          "se": 6.288227323463814e-13,
+          "mc95": [
+            7.189299590949467e-11,
+            7.435793574505576e-11
+          ],
+          "n": 32768,
+          "facets": 32768,
+          "min_energy_eV": -0.13873825621845365,
+          "min_CC_A": 3.475,
+          "ess": 9572.851170562271,
+          "largest_weight_fraction": 0.0006579115696032646,
+          "selection_k": 7.253491336877647e-11,
+          "offset_boundary": true,
+          "distance_boundary": false
+        },
+        "passage_over_flux": 0.6207369835320754
+      }
+    },
+    {
+      "T_K": 714,
+      "fit": 4.096454265113376e-11,
+      "trajectories": {
+        "stage4": {
+          "primary": {
+            "hits": 846,
+            "unresolved": 58,
+            "k": 2.8765793727256176e-11,
+            "if_all_unresolved_cross": 3.073791670146523e-11,
+            "wilson95": [
+              2.6935984235819258e-11,
+              3.0712704419025297e-11
+            ],
+            "upper95_with_unresolved": 3.274430586828404e-11
+          },
+          "n": 16384,
+          "ratio": 0.7022120073995269,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.00030750036239624023,
+            "p99_eV": 0.000795506238937378,
+            "max_eV": 0.0012677907943725586,
+            "max_end_eV": 0.0011420249938964844,
+            "median_max_height_A": 0.23498444259166718,
+            "median_max_stretch_A": 0.11308950185775757
+          },
+          "acceptance": 0.6736151377360026,
+          "surfaces": {
+            "2.75": {
+              "hits": 847,
+              "unresolved": 58,
+              "k": 2.8799795847501162e-11,
+              "if_all_unresolved_cross": 3.077191882171021e-11,
+              "wilson95": [
+                2.6968924726818793e-11,
+                3.074775222770436e-11
+              ],
+              "upper95_with_unresolved": 3.2779313215946956e-11
+            },
+            "2.9": {
+              "hits": 860,
+              "unresolved": 58,
+              "k": 2.9241823410685946e-11,
+              "if_all_unresolved_cross": 3.1213946384895e-11,
+              "wilson95": [
+                2.7397217152347614e-11,
+                3.120330769799729e-11
+              ],
+              "upper95_with_unresolved": 3.32343485690824e-11
+            },
+            "3.12": {
+              "hits": 966,
+              "unresolved": 58,
+              "k": 3.284604815665422e-11,
+              "if_all_unresolved_cross": 3.481817113086327e-11,
+              "wilson95": [
+                3.089374358272045e-11,
+                3.4913541033555655e-11
+              ],
+              "upper95_with_unresolved": 3.694070699541442e-11
+            },
+            "3.65": {
+              "hits": 2153,
+              "unresolved": 54,
+              "k": 7.320656488744982e-11,
+              "if_all_unresolved_cross": 7.504267938067894e-11,
+              "wilson95": [
+                7.037270122472957e-11,
+                7.613669511004023e-11
+              ],
+              "upper95_with_unresolved": 7.800274063088943e-11
+            },
+            "4.0": {
+              "hits": 2984,
+              "unresolved": 35,
+              "k": 1.0146232681103125e-10,
+              "if_all_unresolved_cross": 1.0265240101960567e-10,
+              "wilson95": [
+                9.821168720114295e-11,
+                1.0479598616654029e-10
+              ],
+              "upper95_with_unresolved": 1.0600069902833534e-10
+            },
+            "5.0": {
+              "hits": 4411,
+              "unresolved": 9,
+              "k": 1.4998335240062294e-10,
+              "if_all_unresolved_cross": 1.502893714828278e-10,
+              "wilson95": [
+                1.462301342254622e-10,
+                1.5379684278357786e-10
+              ],
+              "upper95_with_unresolved": 1.5410522345624309e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 849,
+            "unresolved": 0,
+            "k": 2.8867800087991127e-11,
+            "if_all_unresolved_cross": 2.8867800087991127e-11,
+            "wilson95": [
+              2.703480789934845e-11,
+              3.08178456545319e-11
+            ],
+            "upper95_with_unresolved": 3.08178456545319e-11
+          },
+          "followup_n": 58,
+          "followup_new": 3,
+          "device": "Apple M3 Pro",
+          "gpu_s": 2.3768336665816605,
+          "wall_s": 2.3862804998643696,
+          "steps": 115476122,
+          "max_height_A": 0.5071116089820862,
+          "max_stretch_A": 0.21865475177764893
+        },
+        "outer": {
+          "primary": {
+            "hits": 973,
+            "unresolved": 59,
+            "k": 3.30840629983691e-11,
+            "if_all_unresolved_cross": 3.5090188092823136e-11,
+            "wilson95": [
+              3.112489867465266e-11,
+              3.515830403937361e-11
+            ],
+            "upper95_with_unresolved": 3.7220164955055284e-11
+          },
+          "n": 16384,
+          "ratio": 0.8076268122928365,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.0003070831298828125,
+            "p99_eV": 0.0007919502258300782,
+            "max_eV": 0.001232743263244629,
+            "max_end_eV": 0.0008568763732910156,
+            "median_max_height_A": 0.2355085238814354,
+            "median_max_stretch_A": 0.11307984590530396
+          },
+          "acceptance": 0.6736151377360026,
+          "surfaces": {
+            "2.75": {
+              "hits": 976,
+              "unresolved": 59,
+              "k": 3.318606935910405e-11,
+              "if_all_unresolved_cross": 3.519219445355809e-11,
+              "wilson95": [
+                3.122397417196623e-11,
+                3.526319344109583e-11
+              ],
+              "upper95_with_unresolved": 3.732495254080002e-11
+            },
+            "2.9": {
+              "hits": 991,
+              "unresolved": 59,
+              "k": 3.3696101162778807e-11,
+              "if_all_unresolved_cross": 3.570222625723284e-11,
+              "wilson95": [
+                3.171943195600867e-11,
+                3.578756015223234e-11
+              ],
+              "upper95_with_unresolved": 3.784881648305908e-11
+            },
+            "3.12": {
+              "hits": 1123,
+              "unresolved": 58,
+              "k": 3.8184381035116654e-11,
+              "if_all_unresolved_cross": 4.0156504009325704e-11,
+              "wilson95": [
+                3.608485192729757e-11,
+                4.039659573851815e-11
+              ],
+              "upper95_with_unresolved": 4.241897691149022e-11
+            },
+            "3.65": {
+              "hits": 2312,
+              "unresolved": 49,
+              "k": 7.861290200640222e-11,
+              "if_all_unresolved_cross": 8.027900589840643e-11,
+              "wilson95": [
+                7.569002321491222e-11,
+                8.162951276875437e-11
+              ],
+              "upper95_with_unresolved": 8.332128908652838e-11
+            },
+            "4.0": {
+              "hits": 3066,
+              "unresolved": 27,
+              "k": 1.042505006711199e-10,
+              "if_all_unresolved_cross": 1.0516855791773446e-10,
+              "wilson95": [
+                1.0096451979508435e-10,
+                1.076181941462438e-10
+              ],
+              "upper95_with_unresolved": 1.0854725943091314e-10
+            },
+            "5.0": {
+              "hits": 4405,
+              "unresolved": 15,
+              "k": 1.4977933967915303e-10,
+              "if_all_unresolved_cross": 1.502893714828278e-10,
+              "wilson95": [
+                1.460277956364217e-10,
+                1.5359125157454677e-10
+              ],
+              "upper95_with_unresolved": 1.5410522345624309e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 976,
+            "unresolved": 0,
+            "k": 3.318606935910405e-11,
+            "if_all_unresolved_cross": 3.318606935910405e-11,
+            "wilson95": [
+              3.122397417196623e-11,
+              3.526319344109583e-11
+            ],
+            "upper95_with_unresolved": 3.526319344109583e-11
+          },
+          "followup_n": 59,
+          "followup_new": 3,
+          "device": "Apple M3 Pro",
+          "gpu_s": 2.4066673745401204,
+          "wall_s": 2.4165833331644535,
+          "steps": 115348233,
+          "max_height_A": 0.507111668586731,
+          "max_stretch_A": 0.21865379810333252
+        },
+        "combined": {
+          "primary": {
+            "hits": 980,
+            "unresolved": 54,
+            "k": 3.332207784008399e-11,
+            "if_all_unresolved_cross": 3.515819233331311e-11,
+            "wilson95": [
+              3.135608320591231e-11,
+              3.5403037605864146e-11
+            ],
+            "upper95_with_unresolved": 3.729002389754165e-11
+          },
+          "n": 16384,
+          "ratio": 0.8134370771294758,
+          "inside": false,
+          "guard": 0,
+          "drift": {
+            "median_eV": 0.00032901763916015625,
+            "p99_eV": 0.0008863818645477295,
+            "max_eV": 0.0014443397521972656,
+            "max_end_eV": 0.0009957551956176758,
+            "median_max_height_A": 0.23723069578409195,
+            "median_max_stretch_A": 0.12551194429397583
+          },
+          "acceptance": 0.6049938201904297,
+          "surfaces": {
+            "2.75": {
+              "hits": 983,
+              "unresolved": 54,
+              "k": 3.342408420081894e-11,
+              "if_all_unresolved_cross": 3.526019869404806e-11,
+              "wilson95": [
+                3.1455171229561424e-11,
+                3.550791448125082e-11
+              ],
+              "upper95_with_unresolved": 3.739480817507137e-11
+            },
+            "2.9": {
+              "hits": 1000,
+              "unresolved": 54,
+              "k": 3.400212024498366e-11,
+              "if_all_unresolved_cross": 3.583823473821278e-11,
+              "wilson95": [
+                3.20167700469562e-11,
+                3.610211675839217e-11
+              ],
+              "upper95_with_unresolved": 3.798849291204931e-11
+            },
+            "3.12": {
+              "hits": 1118,
+              "unresolved": 54,
+              "k": 3.801437043389173e-11,
+              "if_all_unresolved_cross": 3.985048492712085e-11,
+              "wilson95": [
+                3.591932945164449e-11,
+                4.022217671577825e-11
+              ],
+              "upper95_with_unresolved": 4.2105263004716936e-11
+            },
+            "3.65": {
+              "hits": 2294,
+              "unresolved": 45,
+              "k": 7.800086384199251e-11,
+              "if_all_unresolved_cross": 7.953095925301678e-11,
+              "wilson95": [
+                7.508781549845766e-11,
+                8.10079310909942e-11
+              ],
+              "upper95_with_unresolved": 8.256177116978038e-11
+            },
+            "4.0": {
+              "hits": 3078,
+              "unresolved": 26,
+              "k": 1.0465852611405971e-10,
+              "if_all_unresolved_cross": 1.0554258124042929e-10,
+              "wilson95": [
+                1.0136744950072965e-10,
+                1.0803112403674163e-10
+              ],
+              "upper95_with_unresolved": 1.0892573976506288e-10
+            },
+            "5.0": {
+              "hits": 4405,
+              "unresolved": 16,
+              "k": 1.4977933967915303e-10,
+              "if_all_unresolved_cross": 1.5032337360307276e-10,
+              "wilson95": [
+                1.460277956364217e-10,
+                1.5359125157454677e-10
+              ],
+              "upper95_with_unresolved": 1.5413948752106794e-10
+            }
+          },
+          "cpu_n": 256,
+          "cpu": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "followed": {
+            "hits": 982,
+            "unresolved": 0,
+            "k": 3.3390082080573954e-11,
+            "if_all_unresolved_cross": 3.3390082080573954e-11,
+            "wilson95": [
+              3.1422141294981455e-11,
+              3.547295611615218e-11
+            ],
+            "upper95_with_unresolved": 3.547295611615218e-11
+          },
+          "followup_n": 54,
+          "followup_new": 2,
+          "device": "Apple M3 Pro",
+          "gpu_s": 2.304903750307858,
+          "wall_s": 2.330982333049178,
+          "steps": 115444461,
+          "max_height_A": 0.530667245388031,
+          "max_stretch_A": 0.267314076423645,
+          "half_n": 2048,
+          "half": {
+            "status_changes": 0,
+            "new": 0,
+            "lost": 0,
+            "delta_k": 0.0,
+            "paired95": [
+              0.0,
+              0.0
+            ]
+          },
+          "half_drift": {
+            "median_eV": 0.00010210275650024414,
+            "p99_eV": 0.00025030612945556633,
+            "max_eV": 0.00037348270416259766,
+            "max_end_eV": 0.0002733469009399414,
+            "median_max_height_A": 0.23933500796556473,
+            "median_max_stretch_A": 0.12545627355575562
+          },
+          "matched_drift": {
+            "median_eV": 0.00032392144203186035,
+            "p99_eV": 0.000866631269454956,
+            "max_eV": 0.0012257099151611328,
+            "max_end_eV": 0.0006645917892456055,
+            "median_max_height_A": 0.23958133906126022,
+            "median_max_stretch_A": 0.12559819221496582
+          }
+        }
+      },
+      "changes": {
+        "pair": {
+          "status_changes": 188,
+          "new": 138,
+          "lost": 11,
+          "delta_k": 4.318269271112925e-12,
+          "paired95": [
+            3.5074556434314484e-12,
+            5.129082898794402e-12
+          ]
+        },
+        "internal": {
+          "status_changes": 336,
+          "new": 154,
+          "lost": 147,
+          "delta_k": 2.380148417148856e-13,
+          "paired95": [
+            -9.182263506999159e-13,
+            1.394256034129687e-12
+          ]
+        },
+        "total": {
+          "status_changes": 369,
+          "new": 234,
+          "lost": 100,
+          "delta_k": 4.556284112827811e-12,
+          "paired95": [
+            3.340302834466872e-12,
+            5.77226539118875e-12
+          ]
+        }
+      },
+      "vrc": {
+        "offset_A": 0.4,
+        "separation_A": 2.725,
+        "k": 5.2531216468605445e-11,
+        "se": 3.9310038328313944e-13,
+        "mc95": [
+          5.176075386898429e-11,
+          5.33016790682266e-11
+        ],
+        "n": 32768,
+        "facets": 42564,
+        "min_energy_eV": -0.134199767340197,
+        "min_CC_A": 2.6716393128225877,
+        "ess": 11558.848894995612,
+        "largest_weight_fraction": 0.0002445380816264318,
+        "selection_k": 5.2266094433967963e-11,
+        "offset_boundary": false,
+        "distance_boundary": false,
+        "ratio": 1.2823581826843993,
+        "inside": false,
+        "metal_check": {
+          "device": "Apple M3 Pro",
+          "evaluations": 4600424,
+          "gpu_s": 0.15167146222665906,
+          "selected": {
+            "variable": {
+              "offset_A": 0.4,
+              "separation_A": 2.725,
+              "k": 5.2266089602643393e-11
+            },
+            "carbon": {
+              "offset_A": 0.0,
+              "separation_A": 3.325,
+              "k": 6.687533964581261e-11
+            }
+          },
+          "shared_surfaces": 471,
+          "max_relative_flux_error": 4.554403244649841e-06,
+          "same_optima": true
+        },
+        "fixed_carbon": {
+          "offset_A": 0.0,
+          "separation_A": 3.325,
+          "k": 6.708828949892548e-11,
+          "se": 6.810710538653937e-13,
+          "mc95": [
+            6.575341475190724e-11,
+            6.842316424594371e-11
+          ],
+          "n": 32768,
+          "facets": 32768,
+          "min_energy_eV": -0.21344788750016785,
+          "min_CC_A": 3.325,
+          "ess": 7486.445744106149,
+          "largest_weight_fraction": 0.001006541813355079,
+          "selection_k": 6.687536958895247e-11,
+          "offset_boundary": true,
+          "distance_boundary": false
+        },
+        "passage_over_flux": 0.634329072885614
+      }
+    }
+  ]
+}

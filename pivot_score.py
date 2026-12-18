@@ -138,7 +138,8 @@ def assess(folder):
     summary = {}
     for mode in MODES:
         summary[mode] = dict(
-            **endpoint(hits[mode], fit), inside=sum(r["trajectories"][mode]["inside"] for r in rows)
+            **endpoint(hits[mode], fit, radius=RADIUS),
+            inside=sum(r["trajectories"][mode]["inside"] for r in rows),
         )
     k = np.array([r["vrc"]["k"] for r in rows])
     se = np.array([r["vrc"]["se"] for r in rows])

@@ -58,6 +58,21 @@ static inline Real motion(LOCAL const Vec *x,LOCAL const Vec *v,bool flex,PARAM 
     return value*Real(.5)*p[8];
 }
 
+#ifdef PIVOT_TRACK
+// Post-score diagnostic only. This Boolean is never used in the equations
+// of motion, timestep, first-passage criterion or termination checks.
+static inline bool enclosed(LOCAL const Vec *x,Real d,Real s){
+    Vec r=x[4]-x[0];
+    if(dot(r,r)>(s+2*d)*(s+2*d))return false;
+    Vec a=d*unit3(cross(x[2]-x[1],x[3]-x[1]));
+    Vec b=d*unit3(cross(x[6]-x[5],x[7]-x[5]));
+    for(int i=-1;i<=1;i+=2)for(int j=-1;j<=1;j+=2){
+        Vec t=r+Real(i)*a-Real(j)*b;
+        if(dot(t,t)<=s*s)return true;
+    }
+    return false;
+}
+#endif
 static inline void simulate(DATA const Real *in,DATA Real *out,PARAM const Real *p,
                            bool flex,DATA Real *track,int stride) {
     Vec x[8],v[8],g[8];
@@ -69,6 +84,10 @@ static inline void simulate(DATA const Real *in,DATA Real *out,PARAM const Real 
     Real E0=potential(x,g,p,flex,mh,ms)+motion(x,v,flex,p);
     Real rmin=length3(x[4]-x[0]),err=0,peak=0;
     int n=0,status=0;
+#ifdef PIVOT_TRACK
+    int entries=0,exits=0;
+    bool inside=enclosed(x,p[649],p[650]);
+#endif
     int limit=int(p[10]/dt);
     for(int s=0;s<limit;s++){
 #ifndef __METAL_VERSION__
@@ -88,6 +107,14 @@ static inline void simulate(DATA const Real *in,DATA Real *out,PARAM const Real 
         Real val=potential(x,g,p,flex,mh,ms);
         kick3(x,v,g,flex,scale);
         Real r=length3(x[4]-x[0]);
+#ifdef PIVOT_TRACK
+        bool next_inside=enclosed(x,p[649],p[650]);
+        if(inside!=next_inside){
+            if(next_inside)entries++;
+            else exits++;
+        }
+        inside=next_inside;
+#endif
         if(r<rmin) rmin=r;
         n=s+1;
         if(ms>Real(.40) || mh>Real(.60))status=-1;
@@ -104,7 +131,12 @@ static inline void simulate(DATA const Real *in,DATA Real *out,PARAM const Real 
         if(status) break;
     }
     out[0]=rmin; out[1]=n; out[2]=status; out[3]=peak;
-    out[4]=err; out[5]=E0; out[6]=mh; out[7]=ms;
+    out[4]=err;out[5]=E0;
+#ifdef PIVOT_TRACK
+    out[6]=Real(entries);out[7]=Real(exits);
+#else
+    out[6]=mh;out[7]=ms;
+#endif
 }
 
 #ifdef __METAL_VERSION__

@@ -1,0 +1,144 @@
+{
+  "model_sha256": "3877488eb6f8f0b1062cc6a440f46070caa8f81064713696a2073e05b7dae8db",
+  "vrc_sha256": "3147441a9ee704ca7d74476557a5dd2bdf2f27bf985e9b5cb2cfab29eb1fa731",
+  "device": "Apple M3 Pro",
+  "identical_first_six_columns": true,
+  "rows": [
+    {
+      "T_K": 292,
+      "offset_A": 0.45,
+      "separation_A": 3.0,
+      "main": {
+        "n": 16384,
+        "entered": 2264,
+        "inward": 2392,
+        "outward": 558,
+        "repeated": 100,
+        "crossed": 1833,
+        "returned": 411,
+        "pending": 20,
+        "entry_k": 4.9229422503665044e-11,
+        "all_inward_k": 5.2012711408465894e-11,
+        "fraction_passed_given_entry": 0.8096289752650176,
+        "counts_sha256": "51b44421669ca7ebf67e4c9afe3acb1885b042955dc57d4694c7ff50aea1aff3"
+      },
+      "half": {
+        "n": 2048,
+        "entered": 304,
+        "inward": 321,
+        "outward": 72,
+        "repeated": 9,
+        "crossed": 248,
+        "returned": 53,
+        "pending": 3,
+        "entry_k": 5.288248919121616e-11,
+        "all_inward_k": 5.583973365256706e-11,
+        "fraction_passed_given_entry": 0.8157894736842105,
+        "counts_sha256": "451915ee0f45549a5e45704c8e5883ae9125c762bdd945ae4a63c074f42b8d3e"
+      },
+      "counts_changed_at_half_step": 3
+    },
+    {
+      "T_K": 298,
+      "offset_A": 0.425,
+      "separation_A": 3.025,
+      "main": {
+        "n": 16384,
+        "entered": 2237,
+        "inward": 2336,
+        "outward": 522,
+        "repeated": 87,
+        "crossed": 1811,
+        "returned": 411,
+        "pending": 15,
+        "entry_k": 4.913953122217878e-11,
+        "all_inward_k": 5.1314235554318115e-11,
+        "fraction_passed_given_entry": 0.8095663835493965,
+        "counts_sha256": "b5755f76a396c5ee183ee3390e4013e49796374a99617070496b958c9b334918"
+      },
+      "half": {
+        "n": 2048,
+        "entered": 303,
+        "inward": 313,
+        "outward": 68,
+        "repeated": 9,
+        "crossed": 245,
+        "returned": 57,
+        "pending": 1,
+        "entry_k": 5.32473060717753e-11,
+        "all_inward_k": 5.500464290582729e-11,
+        "fraction_passed_given_entry": 0.8085808580858086,
+        "counts_sha256": "2b4c166ee8eae34c1e27537dd5f067ac9651a97538da41ee0a66074b52fc28f3"
+      },
+      "counts_changed_at_half_step": 1
+    },
+    {
+      "T_K": 500,
+      "offset_A": 0.3875,
+      "separation_A": 2.875,
+      "main": {
+        "n": 16384,
+        "entered": 1500,
+        "inward": 1555,
+        "outward": 314,
+        "repeated": 48,
+        "crossed": 1241,
+        "returned": 259,
+        "pending": 0,
+        "entry_k": 4.268085926521526e-11,
+        "all_inward_k": 4.4245824104939825e-11,
+        "fraction_passed_given_entry": 0.8273333333333334,
+        "counts_sha256": "fdf5fca54f054aa5d08f058de047c366ac713af1a11cd5570da9a277162ac4f2"
+      },
+      "half": {
+        "n": 2048,
+        "entered": 195,
+        "inward": 205,
+        "outward": 44,
+        "repeated": 6,
+        "crossed": 161,
+        "returned": 34,
+        "pending": 0,
+        "entry_k": 4.4388093635823873e-11,
+        "all_inward_k": 4.6664406129968687e-11,
+        "fraction_passed_given_entry": 0.8256410256410256,
+        "counts_sha256": "028b139ca2ea2803afdbda075c4990ff9448457fc93e4730ca7e9fcfef3f6629"
+      },
+      "counts_changed_at_half_step": 1
+    },
+    {
+      "T_K": 714,
+      "offset_A": 0.4,
+      "separation_A": 2.725,
+      "main": {
+        "n": 16384,
+        "entered": 1188,
+        "inward": 1220,
+        "outward": 240,
+        "repeated": 26,
+        "crossed": 980,
+        "returned": 207,
+        "pending": 1,
+        "entry_k": 4.039451885104058e-11,
+        "all_inward_k": 4.148258669888006e-11,
+        "fraction_passed_given_entry": 0.8249158249158249,
+        "counts_sha256": "bd240de0877a0d4026b3fa268b0a791f93bb77a3f9deba835391bd5e558e16e6"
+      },
+      "half": {
+        "n": 2048,
+        "entered": 162,
+        "inward": 168,
+        "outward": 32,
+        "repeated": 5,
+        "crossed": 136,
+        "returned": 26,
+        "pending": 0,
+        "entry_k": 4.406674783749882e-11,
+        "all_inward_k": 4.5698849609258034e-11,
+        "fraction_passed_given_entry": 0.8395061728395061,
+        "counts_sha256": "e8eff7852fb56c2e447a584ae1ec1e20a6403f15ac7700807a5c8355c77842d4"
+      },
+      "counts_changed_at_half_step": 1
+    }
+  ]
+}

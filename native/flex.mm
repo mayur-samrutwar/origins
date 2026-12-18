@@ -28,7 +28,11 @@ extern "C" const char *methyl_gpu(const char *code, const float *x, float *y,
             if(!pipeline) { error_text=error.localizedDescription.UTF8String;return nullptr; }
         }
 #ifdef PIVOT
+#ifdef PIVOT_TRACK
+        constexpr unsigned width=651;
+#else
         constexpr unsigned width=649;
+#endif
         unsigned input=mode==2?24:48,output=mode==2?1:8;
 #else
         constexpr unsigned width=612;

@@ -114,8 +114,9 @@ def deviation(y):
     }
 
 
-def endpoint(hits, ref):
+def endpoint(hits, ref, *, radius=RADIUS):
     k = np.array([full_rate(t) * h.mean() for t, h in zip(TEMPS, hits, strict=True)])
+    k *= (radius / RADIUS) ** 2
     den = math.log(TEMPS[-1] / TEMPS[0])
     exponent = math.log(k[-1] / k[0]) / den
     # Same scaled random numbers across T. Use paired influence values.

@@ -73,11 +73,15 @@ class Surfaces:
         self.dot = np.sum(self.a * self.b, axis=1)
 
     def facets(self, d, s):
+        for idx, r, _, _ in self.signed_facets(d, s):
+            yield idx, r
+
+    def signed_facets(self, d, s):
         if d < 0 or s < minimum_radius(d) - 1e-12:
             raise ValueError("Dividing surface does not enclose the capture region")
         # At zero offset all four facets coincide and must be counted once.
         if d == 0:
-            yield np.arange(len(self.x)), np.broadcast_to([0.0, 0.0, s], (len(self.x), 3))
+            yield np.arange(len(self.x)), np.broadcast_to([0.0, 0.0, s], (len(self.x), 3)), 1, 1
             return
         for i, j in itertools.product((-1, 1), repeat=2):
             za = i * self.a[:, 2]
@@ -92,7 +96,7 @@ class Surfaces:
             if len(index):
                 r = d * (i * self.a[index] - j * self.b[index])
                 r[:, 2] += s
-                yield index, r
+                yield index, r, i, j
 
     def flux(self, d, s, detail=False):
         # At contact the chosen pivot separation points along +z by isotropy.
